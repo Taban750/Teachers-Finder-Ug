@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Heart, CalendarClock, MessageSquare, FileText, Receipt, Settings, ChevronRight, Home, LogOut, Lock } from 'lucide-react';
+import { LayoutDashboard, Heart, CalendarClock, MessageSquare, FileText, Receipt, Settings, ChevronRight, Home, LogOut, Lock, Video } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { useEffect } from 'react';
 
@@ -7,6 +7,7 @@ const NAV = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/dashboard/shortlist', label: 'Shortlist', icon: Heart, end: false },
   { to: '/dashboard/interviews', label: 'Interviews', icon: CalendarClock, end: false },
+  { to: '/dashboard/tutoring', label: 'Tutoring sessions', icon: Video, end: false },
   { to: '/dashboard/messages', label: 'Messages', icon: MessageSquare, end: false },
   { to: '/dashboard/cv', label: 'CV & Profile', icon: FileText, end: false },
   { to: '/dashboard/billing', label: 'Billing & Receipts', icon: Receipt, end: false },

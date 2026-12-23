@@ -6,6 +6,8 @@ import Home from './pages/Home';
 
 /* Code-splitting: every non-critical route lazy-loads (Phase 7 performance) */
 const SearchPage = lazy(() => import('./pages/Search'));
+const Tutors = lazy(() => import('./pages/Tutors'));
+const TutoringSessions = lazy(() => import('./pages/TutoringSessions'));
 const TeacherProfile = lazy(() => import('./pages/TeacherProfile'));
 const Register = lazy(() => import('./pages/Register'));
 const Login = lazy(() => import('./pages/Login'));
@@ -64,6 +66,7 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route path="/search" element={<SearchPage />} />
+              <Route path="/tutors" element={<Tutors />} />
               <Route path="/teacher/:id" element={<TeacherProfile />} />
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
@@ -82,6 +85,7 @@ export default function App() {
                 <Route index element={<Dashboard />} />
                 <Route path="shortlist" element={<Shortlist />} />
                 <Route path="interviews" element={<Interviews />} />
+                <Route path="tutoring" element={<TutoringSessions />} />
                 <Route path="messages" element={<Messages />} />
                 <Route path="cv" element={<CVBuilder />} />
                 <Route path="billing" element={<Billing />} />

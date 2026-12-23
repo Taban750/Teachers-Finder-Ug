@@ -5,6 +5,7 @@ import { useApp } from '../lib/store';
 
 const NAV = [
   { to: '/search', label: 'Find Teachers' },
+  { to: '/tutors', label: 'Online Tutoring' },
   { to: '/how-it-works', label: 'How It Works' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/opportunities', label: 'Opportunities' },

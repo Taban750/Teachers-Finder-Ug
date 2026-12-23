@@ -29,6 +29,7 @@ export default function Footer() {
               <li><Link to="/search?level=secondary" className="hover:text-amber-glow">Secondary Teachers</Link></li>
               <li><Link to="/search?level=university" className="hover:text-amber-glow">Lecturers</Link></li>
               <li><Link to="/search?role=private_tutor" className="hover:text-amber-glow">Private Tutors</Link></li>
+              <li><Link to="/tutors" className="hover:text-amber-glow">Online tutoring</Link></li>
               <li><Link to="/search?role=intern_volunteer" className="hover:text-amber-glow">Interns & Volunteers</Link></li>
               <li><Link to="/opportunities" className="hover:text-amber-glow">Vacancies Board</Link></li>
             </ul>

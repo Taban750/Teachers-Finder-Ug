@@ -2,11 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Loader2, ArrowRight, Sparkles, KeyRound, Info } from 'lucide-react';
 import { useApp, type Role } from '../lib/store';
+import { SEED_TEACHERS } from '../lib/data';
 
 const DEMO_ACCOUNTS: { label: string; email: string; role: Role; level?: string; district?: string; organisation?: string; name: string }[] = [
   { label: 'Teacher · Sarah Namuli', email: 'sarah.namuli@teacherfinder.ug', role: 'teacher', level: 'nursery', district: 'Kampala', name: 'Sarah Namuli' },
   { label: 'Employer · Greenhill Academy', email: 'recruit@greenhill.ac.ug', role: 'employer', district: 'Kampala', organisation: 'Greenhill Academy', name: 'Greenhill Academy HR' },
   { label: 'Student / Parent', email: 'parent@nakato.family', role: 'student_parent', district: 'Wakiso', name: 'Maureen Nakato' },
+  ...SEED_TEACHERS.filter((t) => t.mode !== 'In-person' && t.status !== 'unavailable').map((t) => ({
+    label: 'Online tutor · ' + t.name, email: t.email,
+    role: (t.role === 'lecturer' ? 'teacher' : t.role) as Role,
+    level: t.level, district: t.district, name: t.name,
+  })),
 ];
 
 export default function Login() {
@@ -169,12 +175,20 @@ export default function Login() {
         <div className="mt-7 rounded-2xl border border-dashed border-amber-glow/60 bg-amber-glow/8 p-4">
           <p className="flex items-center gap-1.5 font-mono text-[9.5px] font-black uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><Sparkles size={12} /> One-click demo accounts</p>
           <div className="mt-2 grid grid-cols-2 gap-1.5">
-            {DEMO_ACCOUNTS.map((a) => (
+            {DEMO_ACCOUNTS.slice(0, 3).map((a) => (
               <button key={a.email} onClick={() => fillDemo(a)} className="rounded-xl border border-stone-900/10 bg-white px-2.5 py-2 text-left text-[10px] font-bold leading-tight transition hover:border-amber-deep hover:shadow dark:border-white/12 dark:bg-night-card">
                 {a.label}<span className="block font-mono text-[8.5px] font-medium text-stone-500">{a.email}</span>
               </button>
             ))}
           </div>
+          <label className="label-base mt-3" htmlFor="demo-tutor">Online tutor demo</label>
+          <select id="demo-tutor" className="input-base" defaultValue="" onChange={(event) => {
+            const account = DEMO_ACCOUNTS.find((a) => a.email === event.target.value);
+            if (account) fillDemo(account);
+          }}>
+            <option value="">Choose a tutor to fill sign-in details</option>
+            {DEMO_ACCOUNTS.slice(3).map((a) => <option key={a.email} value={a.email}>{a.label}</option>)}
+          </select>
           <p className="mt-2 text-[9.5px] text-stone-500">Password for all demos: <code className="font-mono font-bold">Teacher2026!</code></p>
         </div>
       </div>
