@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Phone, Mail, MessageCircle, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: 'General enquiry', message: '' });
@@ -26,8 +26,8 @@ export default function Contact() {
       <div className="mt-10 grid gap-8 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-2">
           {[
-            { icon: MapPin, title: 'Head office', lines: ['Plot 14, Ntinda Complex,', 'Ntinda Road, Kampala, Uganda'] },
-            { icon: Phone, title: 'Call us', lines: ['+256 414 660 660 (office)', '+256 772 660 660 (WhatsApp)'], href: 'tel:+256414660660' },
+            { icon: MapPin, title: 'Head office', lines: ['Bunga, Kampala, Uganda'] },
+            { icon: Phone, title: 'Call us', lines: ['0742259976', '0775566832'], href: 'tel:+256742259976' },
             { icon: Mail, title: 'Email', lines: ['hello@teacherfinder.ug', 'schools@teacherfinder.ug (bulk hiring)', 'support@teacherfinder.ug (account help)'], href: 'mailto:hello@teacherfinder.ug' },
             { icon: Clock, title: 'Hours', lines: ['Mon–Fri: 8:00 – 18:00 EAT', 'Saturday: 9:00 – 14:00 · PLE/UCE exam weeks: extended support'] },
           ].map(({ icon: Icon, title, lines, href }) => (
@@ -35,11 +35,11 @@ export default function Contact() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pine-800 text-amber-glow dark:bg-amber-glow dark:text-amber-950"><Icon size={20} /></span>
               <div className="text-[12.5px] leading-relaxed">
                 <p className="font-extrabold">{title}</p>
-                {lines.map((l, i) => href && i === 0 ? <a key={i} href={href} className="block text-pine-800 underline underline-offset-2 dark:text-amber-glow">{l}</a> : <p key={i} className="text-stone-600 dark:text-stone-300">{l}</p>)}
+                {lines.map((l, i) => title === 'Call us' ? <a key={i} href={i === 0 ? 'tel:+256742259976' : 'tel:+256775566832'} className="block text-pine-800 underline underline-offset-2 dark:text-amber-glow">{l}</a> : href && i === 0 ? <a key={i} href={href} className="block text-pine-800 underline underline-offset-2 dark:text-amber-glow">{l}</a> : <p key={i} className="text-stone-600 dark:text-stone-300">{l}</p>)}
               </div>
             </div>
           ))}
-          <a href="https://wa.me/256772660660" className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-4 text-[13px] font-black text-[#07301a] transition hover:brightness-105"><MessageCircle size={19} /> Chat on WhatsApp now</a>
+          <a href="tel:+256775566832" className="btn-primary flex items-center justify-center gap-2 rounded-2xl py-4 text-[13px] font-black"><Phone size={19} /> Call 0775566832</a>
         </div>
 
         <div className="lg:col-span-3">

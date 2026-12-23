@@ -18,7 +18,7 @@ export default function Billing() {
     const p = payments.find((x) => x.id === id);
     if (!p) return;
     const content = [
-      'ONLINE TEACHER FINDER UG LTD', 'Plot 14, Ntinda Complex · Ntinda Road · Kampala · Uganda', 'TIN 1023456789 · Reg 80020061184729', '─'.repeat(52), `RECEIPT ${p.id}`, `Date: ${p.date}`, `Customer: ${p.user}`, `Purpose: ${p.purpose}`, `Method: ${p.method}`, `Amount: $UGX ${p.amount.toLocaleString('en-UG')} (≈ ${fmtUGX(p.amount)})`, '─'.repeat(52), 'Thank you for supporting Uganda’s education sector.', 'DPPA 2019 · Questions: accounts@teacherfinder.ug',
+      'ONLINE TEACHER FINDER UG LTD', 'Bunga · Kampala · Uganda', 'TIN 1023456789 · Reg 80020061184729', '─'.repeat(52), `RECEIPT ${p.id}`, `Date: ${p.date}`, `Customer: ${p.user}`, `Purpose: ${p.purpose}`, `Method: ${p.method}`, `Amount: $UGX ${p.amount.toLocaleString('en-UG')} (≈ ${fmtUGX(p.amount)})`, '─'.repeat(52), 'Thank you for supporting Uganda’s education sector.', 'DPPA 2019 · Questions: accounts@teacherfinder.ug',
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);

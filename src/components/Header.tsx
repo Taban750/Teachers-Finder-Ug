@@ -42,7 +42,8 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
           <p className="flex items-center gap-2 font-medium"><span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />9,800+ verified educators · 134 districts covered · UNEB season support line open</p>
           <div className="flex items-center gap-4 font-mono">
-            <a href="tel:+256414660660" className="transition hover:text-amber-glow">+256 414 660 660</a>
+            <a href="tel:+256742259976" className="transition hover:text-amber-glow">0742259976</a>
+            <a href="tel:+256775566832" className="transition hover:text-amber-glow">0775566832</a>
             <a href="mailto:hello@teacherfinder.ug" className="transition hover:text-amber-glow">hello@teacherfinder.ug</a>
             <span className="text-pine-300">Kampala, Uganda</span>
           </div>

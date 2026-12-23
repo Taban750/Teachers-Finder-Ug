@@ -9,7 +9,7 @@ const TEAM = [
   { name: 'Patience Adoch', role: 'Head of Schools & Partnerships', hue: 20, bio: 'Former DEO. Manages relationships with 1,600+ schools and the annual national hiring calendar.' },
 ];
 const MILESTONES = [
-  { y: '2019', t: 'Founded in Ntinda, Kampala with 40 seed profiles' },
+  { y: '2019', t: 'Founded with 40 seed profiles' },
   { y: '2021', t: 'First 100 schools onboarded; launched contact-unlock model' },
   { y: '2022', t: 'Recorded platform interviews introduced; UNEB partnership for PLE season' },
   { y: '2023', t: 'Expanded to all 134 districts; launched visibility boosts' },
@@ -33,9 +33,9 @@ export default function About() {
       <section className="mx-auto max-w-7xl px-4 py-14">
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { icon: Target, title: 'Our mission', text: "Make excellent teaching talent visible and hireable everywhere in Uganda, from Kampala classrooms to Kasese community schools." },
-            { icon: Eye, title: 'Our vision', text: "A Uganda where no school or parent ever has to hire a teacher blind, where every hire starts with evidence: verified documents, recorded interviews and real reviews." },
-            { icon: ShieldCheck, title: 'Our promise', text: "Every educator ID checked. Every contact unlock permanent. Every interview recorded and private. Every shilling accounted for." },
+            { icon: Target, title: 'Our mission', text: "To connect educators, learners and institutions through a welcoming platform that makes teaching talent and learning opportunities easier to discover." },
+            { icon: Eye, title: 'Our vision', text: "A future where every learner can find inspiring educators and every educator has the opportunity to grow, connect and make a difference." },
+            { icon: ShieldCheck, title: 'Our promise', text: "We aim to make every connection clear, respectful and worthwhile, with helpful information, transparent pricing and support along the way." },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="card-surface rounded-3xl p-6">
               <Icon size={26} className="text-pine-600 dark:text-amber-glow" />
@@ -44,6 +44,27 @@ export default function About() {
             </div>
           ))}
         </div>
+
+        <section className="mt-12" aria-labelledby="values-heading">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">What guides us</p>
+          <h2 id="values-heading" className="mt-2 font-display text-3xl font-black tracking-tight">Our core values</h2>
+          <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-stone-600 dark:text-stone-300">These values shape how we serve educators, learners and the institutions that support them.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { icon: HeartHandshake, title: 'Integrity', text: 'We value honesty, clear information and responsible decisions in every interaction.' },
+              { icon: Users, title: 'Inclusion', text: 'We welcome diverse backgrounds, learning needs and teaching journeys.' },
+              { icon: BadgeCheck, title: 'Excellence', text: 'We strive for quality and keep improving the experience for our community.' },
+              { icon: Target, title: 'Opportunity', text: 'We help talent find pathways to teach, learn and grow.' },
+              { icon: ShieldCheck, title: 'Respect', text: 'We treat people and their information with care.' },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="card-surface rounded-3xl p-5">
+                <Icon size={24} className="text-pine-600 dark:text-amber-glow" />
+                <h3 className="mt-3 font-display text-lg font-bold">{title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600 dark:text-stone-300">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           <div>
@@ -94,7 +115,7 @@ export default function About() {
             <Link to="/search" className="btn-amber">Browse educators <ArrowRight size={15} /></Link>
             <Link to="/register" className="rounded-xl border border-white/30 px-5 py-3 text-[13px] font-bold text-paper hover:bg-white/10"><BadgeCheck size={15} className="mr-1.5 inline" />Register, UGX 10,000</Link>
           </div>
-          <p className="mt-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-pine-300"><MapPin size={11} /> Plot 14 Ntinda Complex · Kampala · Uganda</p>
+          <p className="mt-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-pine-300"><MapPin size={11} /> Bunga · Kampala · Uganda</p>
         </div>
       </section>
     </div>

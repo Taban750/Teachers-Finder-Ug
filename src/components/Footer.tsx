@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Facebook, MapPin, Phone, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Facebook, MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -57,10 +57,10 @@ export default function Footer() {
           <div className="md:col-span-3">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-glow">Head Office</p>
             <ul className="mt-3 space-y-2.5 text-[12px]">
-              <li className="flex items-start gap-2"><MapPin size={14} className="mt-0.5 shrink-0 text-amber-glow" />Plot 14, Ntinda Complex,<br />Ntinda Road, Kampala, Uganda</li>
-              <li><a href="tel:+256414660660" className="flex items-center gap-2 hover:text-amber-glow"><Phone size={14} className="shrink-0 text-amber-glow" />+256 414 660 660</a></li>
+              <li className="flex items-start gap-2"><MapPin size={14} className="mt-0.5 shrink-0 text-amber-glow" />Bunga, Kampala, Uganda</li>
+              <li><a href="tel:+256742259976" className="flex items-center gap-2 hover:text-amber-glow"><Phone size={14} className="shrink-0 text-amber-glow" />0742259976</a></li>
               <li><a href="mailto:hello@teacherfinder.ug" className="flex items-center gap-2 hover:text-amber-glow"><Mail size={14} className="shrink-0 text-amber-glow" />hello@teacherfinder.ug</a></li>
-              <li><a href="https://wa.me/256772660660" className="flex items-center gap-2 hover:text-amber-glow"><MessageCircle size={14} className="shrink-0 text-amber-glow" />WhatsApp: +256 772 660 660</a></li>
+              <li><a href="tel:+256775566832" className="flex items-center gap-2 hover:text-amber-glow"><Phone size={14} className="shrink-0 text-amber-glow" />0775566832</a></li>
               <li><a href="https://www.facebook.com/teacherfinderug" className="flex items-center gap-2 hover:text-amber-glow"><Facebook size={14} className="shrink-0 text-amber-glow" />facebook.com/teacherfinderug</a></li>
             </ul>
           </div>
