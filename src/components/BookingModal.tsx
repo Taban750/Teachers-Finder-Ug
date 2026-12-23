@@ -20,7 +20,7 @@ export default function BookingModal({ teacher, open, onClose }: { teacher: Teac
       return;
     }
     const startsAt = new Date(`${date}T${time}:00`).toISOString();
-    addMeeting({ teacherId: teacher.id, teacherName: teacher.name, startsAt, durationMin: duration, topic: topic.trim() });
+    addMeeting({ teacherId: teacher.id, teacherName: teacher.name, participantEmail: teacher.email, startsAt, durationMin: duration, topic: topic.trim() });
     setTopic('');
     setError('');
     onClose();
@@ -55,7 +55,7 @@ export default function BookingModal({ teacher, open, onClose }: { teacher: Teac
 
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-sky-600/25 bg-sky-50 p-3 text-[11px] leading-relaxed text-sky-900 dark:bg-sky-950/40 dark:text-sky-200">
                 <Info size={14} className="mt-0.5 shrink-0" />
-                All interviews happen on recorded in-platform video. Both parties consent before the camera starts. Recordings are private, access-logged and auto-deleted after 180 days.
+                Request a meeting with this educator. A Google Meet link can be added when the meeting is scheduled.
               </div>
 
               <div className="mt-4 grid gap-3">
@@ -91,7 +91,7 @@ export default function BookingModal({ teacher, open, onClose }: { teacher: Teac
                 {error && <p role="alert" className="rounded-lg border border-red-400/40 bg-red-50 px-3 py-2 text-[11.5px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{error}</p>}
 
                 <button onClick={submit} className="btn-primary !py-3">
-                  <Video size={16} /> Propose recorded interview
+                  <Video size={16} /> Request meeting
                 </button>
               </div>
             </motion.div>

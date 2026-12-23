@@ -18,7 +18,7 @@ export default function Billing() {
     const p = payments.find((x) => x.id === id);
     if (!p) return;
     const content = [
-      'ONLINE TEACHER FINDER UG LTD', 'Plot 14, Ntinda Complex · Ntinda Road · Kampala · Uganda', 'TIN 1023456789 · Reg 80020061184729', '─'.repeat(52), `RECEIPT ${p.id}`, `Date: ${p.date}`, `Customer: ${p.user}`, `Purpose: ${p.purpose}`, `Method: ${p.method}`, `Amount: $${p.amount.toFixed(2)} (≈ ${fmtUGX(p.amount)})`, '─'.repeat(52), 'Thank you for supporting Uganda’s education sector.', 'DPPA 2019 · Questions: accounts@teacherfinder.ug',
+      'ONLINE TEACHER FINDER UG LTD', 'Plot 14, Ntinda Complex · Ntinda Road · Kampala · Uganda', 'TIN 1023456789 · Reg 80020061184729', '─'.repeat(52), `RECEIPT ${p.id}`, `Date: ${p.date}`, `Customer: ${p.user}`, `Purpose: ${p.purpose}`, `Method: ${p.method}`, `Amount: $UGX ${p.amount.toLocaleString('en-UG')} (≈ ${fmtUGX(p.amount)})`, '─'.repeat(52), 'Thank you for supporting Uganda’s education sector.', 'DPPA 2019 · Questions: accounts@teacherfinder.ug',
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -38,7 +38,7 @@ export default function Billing() {
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="card-surface rounded-2xl p-5"><p className="font-display text-3xl font-black tabular">${total.toFixed(2)}</p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Lifetime spend</p></div>
         <div className="card-surface rounded-2xl p-5"><p className="font-display text-3xl font-black tabular">{successful.length}</p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Successful payments</p></div>
-        <div className="card-surface col-span-2 rounded-2xl p-5 sm:col-span-1"><p className="font-display text-3xl font-black tabular">${feeSettings.unlockFee}<span className="text-base">/unlock</span></p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Current contact-unlock fee</p></div>
+        <div className="card-surface col-span-2 rounded-2xl p-5 sm:col-span-1"><p className="font-display text-3xl font-black tabular">UGX {feeSettings.unlockFee.toLocaleString('en-UG')}<span className="text-base">/unlock</span></p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Current contact-unlock fee</p></div>
       </div>
 
       {lastReceipt && (
@@ -52,7 +52,7 @@ export default function Billing() {
         <div className="flex items-center justify-between border-b border-stone-900/8 bg-paper-dim px-5 py-3 dark:border-white/8 dark:bg-night-soft">
           <h2 className="font-display text-[15px] font-bold">Transaction history</h2>
           <button onClick={() => {
-            const csv = ['id,date,purpose,amount_usd,method,status', ...payments.map((p) => [p.id, p.date, `"${p.purpose}"`, p.amount, p.method, p.status].join(','))].join('\n');
+            const csv = ['id,date,purpose,amount_ugx,method,status', ...payments.map((p) => [p.id, p.date, `"${p.purpose}"`, p.amount, p.method, p.status].join(','))].join('\n');
             const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
             const a = document.createElement('a');
             a.href = url; a.download = 'teacherfinderug-statement.csv'; a.click(); URL.revokeObjectURL(url);
@@ -75,7 +75,7 @@ export default function Billing() {
                     <td className="px-3 py-3 font-mono text-[10px] text-stone-500">{p.date}</td>
                     <td className="max-w-[220px] truncate px-3 py-3 font-medium" title={p.purpose}>{p.purpose}</td>
                     <td className="px-3 py-3">{p.method}</td>
-                    <td className="px-3 py-3 text-right font-mono font-bold tabular">${p.amount.toFixed(2)}<span className="block text-[8.5px] font-normal text-stone-400">{fmtUGX(p.amount)}</span></td>
+                    <td className="px-3 py-3 text-right font-mono font-bold tabular">UGX {p.amount.toLocaleString('en-UG')}<span className="block text-[8.5px] font-normal text-stone-400">{fmtUGX(p.amount)}</span></td>
                     <td className="px-5 py-3"><span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-wide ${S.cls}`}><S.icon size={10} />{S.label}</span></td>
                   </tr>
                 );

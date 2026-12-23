@@ -193,7 +193,7 @@ export default function CVBuilder() {
                 <div><label className="label-base" htmlFor="cv-ref">Referee (name, role, phone)</label><input id="cv-ref" className="input-base" value={form.reference} onChange={(e) => set('reference', e.target.value)} placeholder="Headteacher Robinah Kintu · St. Mary's Namirembe · 0772 000 111" /></div>
                 <div className="rounded-2xl border border-stone-900/10 bg-paper-dim p-4 text-[11px] leading-relaxed text-stone-600 dark:border-white/10 dark:bg-night-soft dark:text-stone-300">
                   <p className="font-black uppercase tracking-wide text-stone-500">Your private contact stays private</p>
-                  <p className="mt-1">These details live in your private contact table (Phase 2) — only schools and parents who pay the $5 unlock fee ever see your phone and email. Your CV public view always shows "Contact unlocked via Teacher Finder UG".</p>
+                  <p className="mt-1">These details live in your private contact table (Phase 2) — only schools and parents who pay the UGX 10,000 unlock fee ever see your phone and email. Your CV public view always shows "Contact unlocked via Teacher Finder UG".</p>
                 </div>
               </div>
             )}
@@ -272,7 +272,7 @@ export default function CVBuilder() {
                 </div>
               )}
             </div>
-            <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-stone-400">Contact details appear only after a school/parent pays the $5 unlock</p>
+            <p className="mt-2 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-stone-400">Contact details appear only after a school/parent pays the UGX 10,000 unlock</p>
           </div>
         </div>
       </div>

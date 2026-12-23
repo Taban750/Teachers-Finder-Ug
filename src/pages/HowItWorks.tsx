@@ -12,9 +12,9 @@ export default function HowItWorks() {
     { icon: LockKeyhole, title: 'Unlock & appoint', text: `Pay ${fmtUGX(feeSettings.unlockFee)} to permanently unlock their phone and email. Interview, check references, appoint — that's it.` },
   ];
   const educatorSteps = [
-    { icon: FileText, title: 'Register for $2', text: 'Choose Teacher, Private Tutor or Intern — verify your phone by OTP, pay the one-time fee, and your account activates instantly.' },
+    { icon: FileText, title: 'Register for UGX 10,000', text: 'Choose Teacher, Private Tutor or Intern — verify your phone by OTP, pay the one-time fee, and your account activates instantly.' },
     { icon: ShieldCheck, title: 'Build & verify', text: 'Upload your ID and certificates, complete the multi-step profile with autosave, and let our Kampala desk verify you within 24–48 hours for the blue badge.' },
-    { icon: Star, title: 'Get discovered', text: 'Strong completeness, ratings and fresh activity move you up the ranking. Want the top spot? Boost your profile from $3 for a full week of visibility.' },
+    { icon: Star, title: 'Get discovered', text: 'Strong completeness, ratings and fresh activity move you up the ranking. Want the top spot? Boost your profile from UGX 11,100 for a full week of visibility.' },
     { icon: MessageSquare, title: 'Interview, get hired', text: 'Receive recorded-interview requests from real schools and parents, chat in-platform, and get reviewed after every completed engagement.' },
   ];
   const flow = (steps: typeof employerSteps, label: string) => (
@@ -65,10 +65,10 @@ export default function HowItWorks() {
           <div className="card-surface rounded-3xl p-6">
             <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><CreditCard size={12} /> Simple fees</p>
             <ul className="mt-3 space-y-2 text-[12.5px]">
-              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Registration (one-time)</span><strong className="font-mono">${feeSettings.registrationFee.toFixed(2)} ≈ {fmtUGX(feeSettings.registrationFee)}</strong></li>
-              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Contact unlock (per educator, forever)</span><strong className="font-mono">${feeSettings.unlockFee.toFixed(2)} ≈ {fmtUGX(feeSettings.unlockFee)}</strong></li>
-              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Visibility boost · 7 / 30 / 90 days</span><strong className="font-mono">$3 · $10 · $25</strong></li>
-              <li className="flex items-center justify-between"><span>Browsing, interviewing, reviewing</span><strong className="font-mono text-emerald-600 dark:text-emerald-400">FREE</strong></li>
+              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Registration (one-time)</span><strong className="font-mono">UGX {feeSettings.registrationFee.toLocaleString('en-UG')} one-time fee</strong></li>
+              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Contact unlock (per educator, forever)</span><strong className="font-mono">UGX {feeSettings.unlockFee.toLocaleString('en-UG')} per educator</strong></li>
+              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Visibility boost · 7 / 30 / 90 days</span><strong className="font-mono">UGX 11,100 · UGX 37,000 · UGX 92,500</strong></li>
+              <li className="flex items-center justify-between"><span>Browsing and reviewing</span><strong className="font-mono text-emerald-600 dark:text-emerald-400">FREE</strong></li>
             </ul>
             <Link to="/pricing" className="btn-ghost mt-4 w-full !py-2.5 text-[12px]">Full pricing details <ArrowRight size={13} /></Link>
           </div>

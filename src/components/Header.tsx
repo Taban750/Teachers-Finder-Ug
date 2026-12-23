@@ -100,7 +100,7 @@ export default function Header() {
             ) : (
               <>
                 <Link to="/login" className="hidden rounded-xl px-3 py-2.5 text-[12.5px] font-bold text-pine-800 transition hover:bg-pine-50 sm:block dark:text-pine-100 dark:hover:bg-white/5">Sign in</Link>
-                <Link to="/register" className="btn-amber !px-3 !py-2.5 !text-[12px] sm:!px-4"><GraduationCap size={15} /> Join · $2</Link>
+                <Link to="/register" className="btn-amber !px-3 !py-2.5 !text-[12px] sm:!px-4"><GraduationCap size={15} /> Join · UGX 10,000</Link>
               </>
             )}
 

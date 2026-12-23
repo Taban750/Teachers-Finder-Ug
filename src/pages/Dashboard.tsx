@@ -44,10 +44,10 @@ export default function Dashboard() {
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex flex-col items-start gap-3 rounded-3xl border-2 border-amber-glow bg-amber-glow/15 p-5 sm:flex-row sm:items-center">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-glow text-amber-950"><Lock size={22} /></span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-[16px] font-black">Activate your account — one-time ${feeSettings.registrationFee}</p>
+            <p className="font-display text-[16px] font-black">Activate your account — one-time UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</p>
             <p className="text-[11.5px] leading-snug text-stone-600 dark:text-stone-300">Your OTP is verified but payment hasn't landed yet. Full access — search results, contact unlocks, interviews — unlocks the moment your MTN/Airtel or card payment clears.</p>
           </div>
-          <button onClick={() => setPayOpen(true)} className="btn-amber shrink-0 !py-3"><CreditCard size={16} /> Pay ${feeSettings.registrationFee} now</button>
+          <button onClick={() => setPayOpen(true)} className="btn-amber shrink-0 !py-3"><CreditCard size={16} /> Pay UGX {feeSettings.registrationFee.toLocaleString('en-UG')} now</button>
         </motion.div>
       )}
 
@@ -93,7 +93,7 @@ export default function Dashboard() {
           <ol className="mt-4 space-y-0">
             {[
               { label: 'Account created & OTP verified', done: true },
-              { label: `Registration fee paid ($${feeSettings.registrationFee})`, done: activated },
+              { label: `Registration fee paid (UGX ${feeSettings.registrationFee.toLocaleString('en-UG')})`, done: activated },
               { label: isEducator ? 'CV built & published' : 'Browse educators at your level', done: myProfileComplete >= 80 },
               { label: isEducator ? 'First recorded interview received' : 'Shortlist 3+ educators', done: favorites.length >= 3 },
               { label: isEducator ? 'Get your first verified review' : 'Unlock a contact & appoint', done: unlocked.length > 0 },
@@ -152,8 +152,8 @@ export default function Dashboard() {
       <PaymentModal
         open={payOpen}
         title="Activate your account"
-        lines={[{ label: 'One-time registration fee', detail: 'OTP verified · full marketplace access', amountUsd: feeSettings.registrationFee }]}
-        ctaLabel={`Pay $${feeSettings.registrationFee.toFixed(2)} · Activate`}
+        lines={[{ label: 'One-time registration fee', detail: 'OTP verified · full marketplace access', amountUgx: feeSettings.registrationFee }]}
+        ctaLabel={`Pay UGX ${feeSettings.registrationFee.toLocaleString('en-UG')} · Activate`}
         onClose={() => setPayOpen(false)}
         onPaid={(method) => { activateAccount(method); }}
       />

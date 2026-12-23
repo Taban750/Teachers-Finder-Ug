@@ -42,7 +42,7 @@ export default function Footer() {
               <li><Link to="/pricing" className="hover:text-amber-glow">Pricing & Fees</Link></li>
               <li><Link to="/faq" className="hover:text-amber-glow">FAQ</Link></li>
               <li><Link to="/contact" className="hover:text-amber-glow">Contact</Link></li>
-              <li><Link to="/register" className="hover:text-amber-glow">Register — $2</Link></li>
+              <li><Link to="/register" className="hover:text-amber-glow">Register — UGX 10,000</Link></li>
             </ul>
           </nav>
 

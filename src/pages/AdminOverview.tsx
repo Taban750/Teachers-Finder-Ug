@@ -23,16 +23,16 @@ export default function AdminOverview() {
   const stats = [
     { icon: Users, label: 'Total users', value: '14,283', sub: '+312 this week', tone: 'text-pine-600 dark:text-pine-300' },
     { icon: BadgeCheck, label: 'Verified educators', value: '9,812', sub: '86.6% verification rate', tone: 'text-sky-600 dark:text-sky-400' },
-    { icon: CreditCard, label: 'Revenue · July–Oct', value: `$${Math.round(totalRevenue * 37).toFixed(0)}`, sub: fmtUGX(Math.round(totalRevenue * 37)), tone: 'text-emerald-600 dark:text-emerald-400' },
+    { icon: CreditCard, label: 'Revenue', value: fmtUGX(totalRevenue), sub: 'Successful demo payments', tone: 'text-emerald-600 dark:text-emerald-400' },
     { icon: Video, label: 'Recorded interviews', value: '1,247', sub: `${meetings.length} in your pipeline`, tone: 'text-violet-600 dark:text-violet-400' },
-    { icon: Zap, label: 'Active boosts', value: '184', sub: `$${boostRevenue} boost revenue tracked`, tone: 'text-amber-deep dark:text-amber-glow' },
-    { icon: Receipt, label: 'Unlock fees collected', value: `$${unlockRevenue}`, sub: 'permanent contact licenses', tone: 'text-emerald-600 dark:text-emerald-400' },
+    { icon: Zap, label: 'Boost revenue', value: fmtUGX(boostRevenue), sub: 'Successful demo payments', tone: 'text-amber-deep dark:text-amber-glow' },
+    { icon: Receipt, label: 'Unlock fees collected', value: fmtUGX(unlockRevenue), sub: 'permanent contact licenses', tone: 'text-emerald-600 dark:text-emerald-400' },
     { icon: AlertCircle, label: 'Pending verifications', value: String(pendingApprovals), sub: 'oldest: 9 hours — SLA 48h', tone: 'text-amber-deep dark:text-amber-glow' },
     { icon: ShieldCheck, label: 'Flagged / reported', value: String(flaggedReviews + openReports), sub: `${flaggedReviews} reviews · ${openReports} profiles`, tone: 'text-red-500 dark:text-red-400' },
   ];
 
-  const revenueSeries = [4.2, 5.1, 4.6, 6.8, 7.4, 8.9, 9.7, 7.2, 11.3, 13.8, 12.5, Math.round(monthRevenue * 10) / 10];
-  const maxRev = Math.max(...revenueSeries);
+  const revenueSeries = [4.2, 5.1, 4.6, 6.8, 7.4, 8.9, 9.7, 7.2, 11.3, 13.8, 12.5, monthRevenue / 1000];
+  const maxRev = Math.max(1, ...revenueSeries);
   const months = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
 
   const health = [
@@ -70,7 +70,7 @@ export default function AdminOverview() {
         {/* revenue chart */}
         <section className="card-surface rounded-3xl p-6 xl:col-span-7" aria-labelledby="rev-chart">
           <div className="flex items-center justify-between">
-            <h2 id="rev-chart" className="flex items-center gap-2 font-display text-[16px] font-bold"><TrendingUp size={17} className="text-pine-600 dark:text-amber-glow" /> Monthly revenue (USD ×100)</h2>
+            <h2 id="rev-chart" className="flex items-center gap-2 font-display text-[16px] font-bold"><TrendingUp size={17} className="text-pine-600 dark:text-amber-glow" /> Demo monthly revenue (UGX thousands)</h2>
             <span className="chip">Trailing 12 months</span>
           </div>
           <div className="mt-5 flex h-44 items-end gap-2 sm:gap-3" role="img" aria-label={`Revenue bar chart. October: $${(revenueSeries[11] * 100).toFixed(0)}. Peak September at $${(Math.max(...revenueSeries) * 100).toFixed(0)}.`}>
@@ -83,10 +83,10 @@ export default function AdminOverview() {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-stone-900/8 pt-3 text-[10.5px] font-semibold text-stone-500 dark:border-white/8">
-            <span>Unlocks: <strong className="text-pine-800 dark:text-pine-200">${unlockRevenue}</strong></span>
-            <span>Boosts: <strong className="text-pine-800 dark:text-pine-200">${boostRevenue}</strong></span>
-            <span>Registrations: <strong className="text-pine-800 dark:text-pine-200">${totalRevenue - unlockRevenue - boostRevenue}</strong></span>
-            <span>Avg. transaction: <strong className="text-pine-800 dark:text-pine-200">$3.94</strong></span>
+            <span>Unlocks: <strong className="text-pine-800 dark:text-pine-200">UGX {unlockRevenue.toLocaleString('en-UG')}</strong></span>
+            <span>Boosts: <strong className="text-pine-800 dark:text-pine-200">UGX {boostRevenue.toLocaleString('en-UG')}</strong></span>
+            <span>Other payments: <strong className="text-pine-800 dark:text-pine-200">{fmtUGX(totalRevenue - unlockRevenue - boostRevenue)}</strong></span>
+            <span>Average: <strong className="text-pine-800 dark:text-pine-200">{fmtUGX(payments.filter((p) => p.status === 'success').length ? totalRevenue / payments.filter((p) => p.status === 'success').length : 0)}</strong></span>
           </div>
         </section>
 

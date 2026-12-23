@@ -78,8 +78,8 @@ export default function Shortlist() {
       <PaymentModal
         open={!!unlockFor}
         title={unlockFor ? `Unlock ${unlockFor.name}` : ''}
-        lines={unlockFor ? [{ label: 'Permanent contact unlock', detail: `${unlockFor.name} · ${unlockFor.district}`, amountUsd: feeSettings.unlockFee }] : []}
-        ctaLabel={`Pay $${feeSettings.unlockFee.toFixed(2)} · Unlock forever`}
+        lines={unlockFor ? [{ label: 'Permanent contact unlock', detail: `${unlockFor.name} · ${unlockFor.district}`, amountUgx: feeSettings.unlockFee }] : []}
+        ctaLabel={`Pay UGX ${feeSettings.unlockFee.toLocaleString('en-UG')} · Unlock forever`}
         onClose={() => setUnlockFor(null)}
         onPaid={(method) => unlockFor && unlockContact(unlockFor, method)}
       />

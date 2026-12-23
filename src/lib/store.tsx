@@ -36,6 +36,7 @@ export interface ChatMsg {
 export interface FeeSettings {
   registrationFee: number;
   unlockFee: number;
+  meetingFee: number;
 }
 
 export interface Toast {
@@ -51,6 +52,7 @@ interface BookingDraft {
   startsAt: string;
   durationMin: number;
   topic: string;
+  participantEmail?: string;
 }
 
 interface AppState {
@@ -92,7 +94,7 @@ const DEFAULT_STATE: AppState = {
     ],
   },
   reviewsGiven: {},
-  feeSettings: { registrationFee: 2, unlockFee: 5 },
+  feeSettings: { registrationFee: 10000, unlockFee: 10000, meetingFee: 35000 },
   boostPackages: BOOST_PACKAGES,
   auditLog: SEED_AUDIT,
   registeredTeachers: [],
@@ -101,14 +103,14 @@ const DEFAULT_STATE: AppState = {
   lastReceipt: null,
 };
 
-const STORAGE_KEY = 'otf-ug-state-v1';
+const STORAGE_KEY = 'otf-ug-state-v2';
 
 function loadPersisted(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<AppState>;
-    return { ...DEFAULT_STATE, ...parsed, boostPackages: parsed.boostPackages ?? DEFAULT_STATE.boostPackages };
+    return { ...DEFAULT_STATE, ...parsed, feeSettings: { ...DEFAULT_STATE.feeSettings, ...parsed.feeSettings }, boostPackages: parsed.boostPackages ?? DEFAULT_STATE.boostPackages };
   } catch {
     return DEFAULT_STATE;
   }
@@ -131,7 +133,8 @@ type Action =
   | { type: 'ADD_TEACHER'; teacher: Teacher }
   | { type: 'SET_TEACHER_VERIFIED'; teacherId: string; verified: boolean; actor: string }
   | { type: 'SET_CV_COMPLETE'; value: number }
-  | { type: 'SET_RECEIPT'; payment: PaymentRow | null };
+  | { type: 'SET_RECEIPT'; payment: PaymentRow | null }
+  | { type: 'MEETING_PAYMENT'; id: string; payment: PaymentRow };
 
 function auditEntry(entry: Omit<AuditRow, 'id' | 'ts'>): AuditRow {
   return { ...entry, id: `a-${Date.now().toString(36)}`, ts: new Date().toISOString().replace('T', ' ').slice(0, 19) };
@@ -207,6 +210,13 @@ function reducer(state: AppState, action: Action): AppState {
       return { ...state, myProfileComplete: action.value };
     case 'SET_RECEIPT':
       return { ...state, lastReceipt: action.payment };
+    case 'MEETING_PAYMENT':
+      return {
+        ...state,
+        meetings: state.meetings.map((m) => m.id === action.id ? { ...m, meetingPaid: true } : m),
+        payments: [action.payment, ...state.payments],
+        lastReceipt: action.payment,
+      };
     default:
       return state;
   }
@@ -227,6 +237,8 @@ export interface AppStore extends AppState {
   toggleFavorite: (id: string) => void;
   addMeeting: (draft: BookingDraft) => void;
   confirmMeeting: (id: string) => void;
+  scheduleMeeting: (id: string, meetUrl: string) => void;
+  payMeeting: (id: string, method: string) => void;
   giveConsent: (id: string) => void;
   completeMeeting: (id: string) => void;
   reviewMeeting: (id: string, teacherId: string, rating: number, text: string) => void;
@@ -333,11 +345,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         startsAt: draft.startsAt,
         durationMin: draft.durationMin,
         topic: draft.topic,
+        participantEmail: draft.participantEmail,
+        meetingPaid: false,
         status: 'proposed',
         consentGiven: false,
       },
     });
-    toast('success', 'Interview slot proposed', 'The educator has been notified. You will see the status change here once they confirm.');
+    toast('success', 'Meeting request saved', 'Open Meetings to view the request and prepare an email invitation.');
   }, [state.user, toast]);
 
   const confirmMeeting = useCallback((id: string) => {
@@ -345,14 +359,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toast('success', 'Meeting confirmed', 'A recorded interview link has been generated. Both parties must consent before joining.');
   }, [toast]);
 
+  const scheduleMeeting = useCallback((id: string, meetUrl: string) => {
+    dispatch({ type: 'UPDATE_MEETING', id, patch: { status: 'confirmed', meetUrl } });
+    toast('success', 'Meeting scheduled', 'The Google Meet link is saved in this demo.');
+  }, [toast]);
+
+  const payMeeting = useCallback((id: string, method: string) => {
+    if (!state.meetings.some((m) => m.id === id && !m.meetingPaid)) return;
+    const payment = makePayment(state.user, 'Video meeting', state.feeSettings.meetingFee, method);
+    dispatch({ type: 'MEETING_PAYMENT', id, payment });
+    toast('success', 'Demo meeting payment recorded');
+  }, [state.meetings, state.user, state.feeSettings.meetingFee, toast]);
+
   const giveConsent = useCallback((id: string) => {
     dispatch({ type: 'UPDATE_MEETING', id, patch: { consentGiven: true } });
     toast('info', 'Recording consent recorded', 'You may now join the recorded interview room.');
   }, [toast]);
 
   const completeMeeting = useCallback((id: string) => {
-    dispatch({ type: 'UPDATE_MEETING', id, patch: { status: 'completed', recordingId: `REC-${Math.floor(1000 + Math.random() * 9000)}` } });
-    toast('success', 'Interview completed', 'The recording has been stored privately (180-day retention). You can now leave a review.');
+    dispatch({ type: 'UPDATE_MEETING', id, patch: { status: 'completed' } });
+    toast('success', 'Meeting completed', 'You can now leave a review.');
   }, [toast]);
 
   const reviewMeeting = useCallback((id: string, teacherId: string, rating: number, text: string) => {
@@ -423,6 +449,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggleFavorite,
     addMeeting,
     confirmMeeting,
+    scheduleMeeting,
+    payMeeting,
     giveConsent,
     completeMeeting,
     reviewMeeting,

@@ -145,7 +145,7 @@ export default function Login() {
 
             <div className="flex items-center justify-between text-[11.5px]">
               <Link to="/forgot-password" className="font-bold text-pine-700 underline underline-offset-2 dark:text-amber-glow">Forgot password?</Link>
-              <Link to="/register" className="font-bold text-stone-600 hover:text-pine-800 dark:text-stone-300">New here? Create account — ${feeSettings.registrationFee}</Link>
+              <Link to="/register" className="font-bold text-stone-600 hover:text-pine-800 dark:text-stone-300">New here? Create account — UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</Link>
             </div>
           </form>
         ) : (

@@ -89,10 +89,10 @@ export default function About() {
         <div className="mt-12 flex flex-col items-center rounded-3xl border border-stone-900/10 bg-pine-950 px-6 py-12 text-center text-paper dark:border-white/10">
           <Users size={30} className="text-amber-glow" />
           <h2 className="mt-3 font-display text-3xl font-black">Ready to meet your next educator?</h2>
-          <p className="mt-2 max-w-md text-[13px] text-pine-200">Join free to browse, register for $2 to get listed or unlock interview leads, and hire with evidence.</p>
+          <p className="mt-2 max-w-md text-[13px] text-pine-200">Join free to browse, register for UGX 10,000 to get listed or unlock interview leads, and hire with evidence.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link to="/search" className="btn-amber">Browse educators <ArrowRight size={15} /></Link>
-            <Link to="/register" className="rounded-xl border border-white/30 px-5 py-3 text-[13px] font-bold text-paper hover:bg-white/10"><BadgeCheck size={15} className="mr-1.5 inline" />Register — $2</Link>
+            <Link to="/register" className="rounded-xl border border-white/30 px-5 py-3 text-[13px] font-bold text-paper hover:bg-white/10"><BadgeCheck size={15} className="mr-1.5 inline" />Register — UGX 10,000</Link>
           </div>
           <p className="mt-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-pine-300"><MapPin size={11} /> Plot 14 Ntinda Complex · Kampala · Uganda</p>
         </div>

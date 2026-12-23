@@ -300,7 +300,7 @@ export default function TeacherProfile() {
                     <p className="mt-2.5 font-display text-[15px] font-black">Contact hidden</p>
                     <p className="max-w-[26ch] text-[10.5px] leading-snug text-stone-600 dark:text-stone-300">Pay a one-time unlock fee and this educator's phone & email are yours <strong>forever</strong>.</p>
                     <button onClick={() => setPayOpen(true)} className="btn-amber mt-3 w-full !py-3 text-[13px]"><Lock size={15} /> Unlock contact · {fmtUGX(feeSettings.unlockFee)}</button>
-                    <p className="mt-1.5 font-mono text-[9px] text-stone-500">${feeSettings.unlockFee.toFixed(2)} ≈ {fmtUGX(feeSettings.unlockFee)} · MTN MoMo · Airtel · Card</p>
+                    <p className="mt-1.5 font-mono text-[9px] text-stone-500">UGX {feeSettings.unlockFee.toLocaleString('en-UG')} per educator · MTN MoMo · Airtel · Card</p>
                   </div>
                 </div>
               )}
@@ -339,16 +339,16 @@ export default function TeacherProfile() {
       <PaymentModal
         open={payOpen}
         title={`Unlock ${teacher.name}`}
-        lines={[{ label: 'Permanent contact unlock', detail: `${teacher.name} · ${roleLabel(teacher.role)} · ${teacher.district}`, amountUsd: feeSettings.unlockFee }]}
-        ctaLabel={`Pay $${feeSettings.unlockFee.toFixed(2)} · Unlock forever`}
+        lines={[{ label: 'Permanent contact unlock', detail: `${teacher.name} · ${roleLabel(teacher.role)} · ${teacher.district}`, amountUgx: feeSettings.unlockFee }]}
+        ctaLabel={`Pay UGX ${feeSettings.unlockFee.toLocaleString('en-UG')} · Unlock forever`}
         onClose={() => setPayOpen(false)}
         onPaid={(method) => unlockContact(teacher, method)}
       />
       <PaymentModal
         open={boostOpen}
         title="Boost your profile"
-        lines={[{ label: 'Spotlight · 7 days', detail: 'More profile visibility; employment is not guaranteed', amountUsd: 3 }]}
-        ctaLabel="Pay $3.00 · Activate Spotlight"
+        lines={[{ label: 'Spotlight · 7 days', detail: 'More profile visibility; employment is not guaranteed', amountUgx: 11100 }]}
+        ctaLabel="Pay UGX 11,100 · Activate Spotlight"
         onClose={() => setBoostOpen(false)}
         onPaid={() => toast('success', 'Spotlight activated', 'Your profile now leads search results for 7 days. Manage it from My Dashboard.')}
       />

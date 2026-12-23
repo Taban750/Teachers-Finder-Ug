@@ -160,36 +160,34 @@ export function statusMeta(s: AvailStatus): { label: string; dot: string; cls: s
   if (s === 'open') return { label: 'Open to offers', dot: '#d99a1f', cls: 'text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-600/30' };
   return { label: 'Not seeking', dot: '#a3a39a', cls: 'text-stone-500 bg-stone-400/10 border-stone-400/30' };
 }
-export const USD_TO_UGX = 3700;
-export const fmtUGX = (usd: number) => `UGX ${Math.round(usd * USD_TO_UGX).toLocaleString()}`;
-export const fmtUSD = (usd: number) => `$${usd.toFixed(2)}`;
+export const fmtUGX = (amount: number) => `UGX ${Math.round(amount).toLocaleString('en-UG')}`;
 
 /* ── Boost packages ─────────────────────────────────────────── */
 export interface BoostPackage { id: string; name: string; days: number; price: number; tagline: string; reach: string }
 export const BOOST_PACKAGES: BoostPackage[] = [
-  { id: 'boost-7', name: 'Spotlight · 7 days', days: 7, price: 3, tagline: 'Top of search for one week', reach: '~2,400 extra profile views' },
-  { id: 'boost-30', name: 'Momentum · 30 days', days: 30, price: 10, tagline: 'A full month at the top', reach: '~11,000 extra profile views' },
-  { id: 'boost-90', name: 'Term Pass · 90 days', days: 90, price: 25, tagline: 'One school term in the spotlight', reach: '~36,000 extra profile views' },
+  { id: 'boost-7', name: 'Spotlight · 7 days', days: 7, price: 11100, tagline: 'Top of search for one week', reach: '~2,400 extra profile views' },
+  { id: 'boost-30', name: 'Momentum · 30 days', days: 30, price: 37000, tagline: 'A full month at the top', reach: '~11,000 extra profile views' },
+  { id: 'boost-90', name: 'Term Pass · 90 days', days: 90, price: 92500, tagline: 'One school term in the spotlight', reach: '~36,000 extra profile views' },
 ];
 
 /* ── Seed payments (admin) ──────────────────────────────────── */
 export interface PaymentRow { id: string; date: string; user: string; purpose: string; amount: number; method: string; status: 'success' | 'pending' | 'refunded' | 'failed' }
 export const SEED_PAYMENTS: PaymentRow[] = [
-  { id: 'TXN-90417', date: '2026-10-28 09:12', user: 'Sarah Namuli (t-001)', purpose: 'Visibility boost · 30 days', amount: 10, method: 'MTN MoMo', status: 'success' },
-  { id: 'TXN-90416', date: '2026-10-28 08:47', user: 'Greenhill Academy (emp-114)', purpose: 'Contact unlock · Moses Kato', amount: 5, method: 'Airtel Money', status: 'success' },
-  { id: 'TXN-90415', date: '2026-10-27 22:03', user: 'Grace Atim (t-014)', purpose: 'Visibility boost · 7 days', amount: 3, method: 'Visa •• 4412', status: 'success' },
-  { id: 'TXN-90414', date: '2026-10-27 18:31', user: 'Maureen Asiimwe (new signup)', purpose: 'Registration · Private Tutor', amount: 2, method: 'MTN MoMo', status: 'success' },
-  { id: 'TXN-90413', date: '2026-10-27 15:19', user: 'Kawempe Christian School (emp-098)', purpose: 'Contact unlock · David Okello', amount: 5, method: 'MTN MoMo', status: 'success' },
-  { id: 'TXN-90412', date: '2026-10-27 13:02', user: 'Patrick Wasswa (t-015)', purpose: 'Visibility boost · 7 days', amount: 3, method: 'Airtel Money', status: 'failed' },
-  { id: 'TXN-90411', date: '2026-10-27 11:44', user: 'Faith Nakanwagi (t-026)', purpose: 'Visibility boost · 7 days', amount: 3, method: 'MTN MoMo', status: 'success' },
-  { id: 'TXN-90410', date: '2026-10-26 19:28', user: 'St. Noa Covenant PS (emp-141)', purpose: 'Contact unlock · Lilian Nakato', amount: 5, method: 'Visa •• 8834', status: 'success' },
-  { id: 'TXN-90409', date: '2026-10-26 16:37', user: 'Judith Byamukama (new signup)', purpose: 'Registration · Teacher', amount: 2, method: 'Airtel Money', status: 'success' },
-  { id: 'TXN-90408', date: '2026-10-26 10:11', user: 'Bugolobi Parents (emp-152)', purpose: 'Contact unlock · Sarah Namuli', amount: 5, method: 'MTN MoMo', status: 'refunded' },
-  { id: 'TXN-90407', date: '2026-10-25 17:52', user: 'Sophia Nabirye (t-016)', purpose: 'Visibility boost · 30 days', amount: 10, method: 'MTN MoMo', status: 'success' },
-  { id: 'TXN-90406', date: '2026-10-25 09:14', user: 'Adego Primary (emp-077)', purpose: 'Contact unlock · Joseph Mugisha', amount: 5, method: 'Airtel Money', status: 'success' },
-  { id: 'TXN-90405', date: '2026-10-24 20:40', user: 'Hellen Namusoso (new signup)', purpose: 'Registration · Intern/Volunteer', amount: 2, method: 'MTN MoMo', status: 'success' },
-  { id: 'TXN-90404', date: '2026-10-24 14:03', user: 'Leo Agaba (emp-163)', purpose: 'Contact unlock · Dr. Julius Musinguzi', amount: 5, method: 'Visa •• 1177', status: 'success' },
-  { id: 'TXN-90403', date: '2026-10-23 11:26', user: 'Dr. Julius Musinguzi (t-020)', purpose: 'Visibility boost · 90 days', amount: 25, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90417', date: '2026-10-28 09:12', user: 'Sarah Namuli (t-001)', purpose: 'Visibility boost · 30 days', amount: 37000, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90416', date: '2026-10-28 08:47', user: 'Greenhill Academy (emp-114)', purpose: 'Contact unlock · Moses Kato', amount: 10000, method: 'Airtel Money', status: 'success' },
+  { id: 'TXN-90415', date: '2026-10-27 22:03', user: 'Grace Atim (t-014)', purpose: 'Visibility boost · 7 days', amount: 11100, method: 'Visa •• 4412', status: 'success' },
+  { id: 'TXN-90414', date: '2026-10-27 18:31', user: 'Maureen Asiimwe (new signup)', purpose: 'Registration · Private Tutor', amount: 10000, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90413', date: '2026-10-27 15:19', user: 'Kawempe Christian School (emp-098)', purpose: 'Contact unlock · David Okello', amount: 10000, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90412', date: '2026-10-27 13:02', user: 'Patrick Wasswa (t-015)', purpose: 'Visibility boost · 7 days', amount: 11100, method: 'Airtel Money', status: 'failed' },
+  { id: 'TXN-90411', date: '2026-10-27 11:44', user: 'Faith Nakanwagi (t-026)', purpose: 'Visibility boost · 7 days', amount: 11100, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90410', date: '2026-10-26 19:28', user: 'St. Noa Covenant PS (emp-141)', purpose: 'Contact unlock · Lilian Nakato', amount: 10000, method: 'Visa •• 8834', status: 'success' },
+  { id: 'TXN-90409', date: '2026-10-26 16:37', user: 'Judith Byamukama (new signup)', purpose: 'Registration · Teacher', amount: 10000, method: 'Airtel Money', status: 'success' },
+  { id: 'TXN-90408', date: '2026-10-26 10:11', user: 'Bugolobi Parents (emp-152)', purpose: 'Contact unlock · Sarah Namuli', amount: 10000, method: 'MTN MoMo', status: 'refunded' },
+  { id: 'TXN-90407', date: '2026-10-25 17:52', user: 'Sophia Nabirye (t-016)', purpose: 'Visibility boost · 30 days', amount: 37000, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90406', date: '2026-10-25 09:14', user: 'Adego Primary (emp-077)', purpose: 'Contact unlock · Joseph Mugisha', amount: 10000, method: 'Airtel Money', status: 'success' },
+  { id: 'TXN-90405', date: '2026-10-24 20:40', user: 'Hellen Namusoso (new signup)', purpose: 'Registration · Intern/Volunteer', amount: 10000, method: 'MTN MoMo', status: 'success' },
+  { id: 'TXN-90404', date: '2026-10-24 14:03', user: 'Leo Agaba (emp-163)', purpose: 'Contact unlock · Dr. Julius Musinguzi', amount: 10000, method: 'Visa •• 1177', status: 'success' },
+  { id: 'TXN-90403', date: '2026-10-23 11:26', user: 'Dr. Julius Musinguzi (t-020)', purpose: 'Visibility boost · 90 days', amount: 92500, method: 'MTN MoMo', status: 'success' },
 ];
 
 /* ── Audit log seed ─────────────────────────────────────────── */
@@ -197,7 +195,7 @@ export interface AuditRow { id: string; ts: string; actor: string; action: strin
 export const SEED_AUDIT: AuditRow[] = [
   { id: 'a-1091', ts: '2026-10-28 09:12:04', actor: 'system', action: 'boost.activated', target: 't-001 · Spotlight 30d', ip: '—' },
   { id: 'a-1090', ts: '2026-10-28 08:47:33', actor: 'emp-114', action: 'contact.unlocked', target: 't-011', ip: '102.89.44.12' },
-  { id: 'a-1089', ts: '2026-10-27 23:15:52', actor: 'super_admin', action: 'fee.updated', target: 'unlock_fee $4.00 → $5.00', ip: '197.239.10.7' },
+  { id: 'a-1089', ts: '2026-10-27 23:15:52', actor: 'super_admin', action: 'fee.updated', target: 'unlock_fee $4.00 → UGX 10,000', ip: '197.239.10.7' },
   { id: 'a-1088', ts: '2026-10-27 22:03:10', actor: 't-014', action: 'boost.purchased', target: 'boost-7 · TXN-90415', ip: '172.69.21.90' },
   { id: 'a-1087', ts: '2026-10-27 19:48:01', actor: 'admin', action: 'review.moderated', target: 'review #5562 flagged → approved', ip: '197.239.10.7' },
   { id: 'a-1086', ts: '2026-10-27 18:31:40', actor: 'new_user', action: 'auth.signup.completed', target: 'Maureen Asiimwe · private_tutor', ip: '102.132.7.44' },
@@ -221,6 +219,9 @@ export interface Meeting {
   status: 'proposed' | 'confirmed' | 'completed' | 'reviewed';
   consentGiven: boolean;
   recordingId?: string;
+  participantEmail?: string;
+  meetUrl?: string;
+  meetingPaid?: boolean;
 }
 export const SEED_MEETINGS: Meeting[] = [
   { id: 'mt-3001', teacherId: 't-005', teacherName: 'David Okello', withName: 'You', startsAt: new Date(Date.now() + 2 * 864e5).toISOString(), durationMin: 30, topic: 'Interview · PLE Mathematics & Science position', status: 'confirmed', consentGiven: false },
@@ -230,12 +231,12 @@ export const SEED_MEETINGS: Meeting[] = [
 
 /* ── FAQ ────────────────────────────────────────────────────── */
 export const FAQS: { q: string; a: string }[] = [
-  { q: 'How much does it cost to use Online Teacher Finder UG?', a: 'Registration costs a one-time $2 (about UGX 7,400) per account. Browsing and searching teacher profiles is free. To reveal a teacher\'s phone number and email you pay a permanent contact-unlock fee of $5 (about UGX 18,500) per educator — you keep that contact forever. Visibility boosts for teachers start at $3.' },
+  { q: 'How much does it cost to use Online Teacher Finder UG?', a: 'Registration costs a one-time UGX 10,000 per account. Browsing and searching teacher profiles is free. To reveal a teacher\'s phone number and email you pay a permanent contact-unlock fee of UGX 10,000 per educator — you keep that contact forever. Visibility boosts for teachers start at $3.' },
   { q: 'How are teachers verified?', a: 'Every educator submits a national ID, their academic certificates and two referee contacts. Our Kampala team verifies documents within 24–48 hours and awards the blue verified badge. Phone numbers are confirmed by OTP at signup, and all interviews happen on recorded in-platform calls.' },
-  { q: 'Why can\'t I see a teacher\'s phone number directly?', a: 'Contact details are hidden by default to protect educators from spam and recruiter poaching. Once you pay the $5 unlock fee for a profile, that contact is revealed permanently to your account — including on future visits.' },
+  { q: 'Why can\'t I see a teacher\'s phone number directly?', a: 'Contact details are hidden by default to protect educators from spam and recruiter poaching. Once you pay the UGX 10,000 unlock fee for a profile, that contact is revealed permanently to your account — including on future visits.' },
   { q: 'Can I use the platform as a school, not an individual?', a: 'Yes. Schools, NGOs, tutoring centres and companies register as Employers. Employer accounts can unlock multiple contacts, manage vacancies, interview candidates on platform calls and keep a shortlist — all from one dashboard.' },
   { q: 'What payment methods are supported?', a: 'We accept MTN Mobile Money, Airtel Money, Visa, Mastercard and bank transfers via our Flutterwave integration. All fees are charged in US dollars and settled in Uganda shillings at the prevailing rate.' },
-  { q: 'What are visibility boosts?', a: 'Boosts push a teacher profile to the top of search results for the chosen level and district. Spotlight lasts 7 days ($3), Momentum 30 days ($10) and the Term Pass 90 days ($25). Boosted profiles carry a gold Boosted ribbon so parents know they paid for placement.' },
+  { q: 'What are visibility boosts?', a: 'Boosts push a teacher profile to the top of search results for the chosen level and district. Spotlight lasts 7 days (UGX 11,100), Momentum 30 days (UGX 37,000) and the Term Pass 90 days (UGX 92,500). Boosted profiles carry a gold Boosted ribbon so parents know they paid for placement.' },
   { q: 'How do recorded meetings work?', a: 'When you request a meeting, the teacher proposes up to three time slots. Once confirmed, a recorded platform call link is generated. Both sides must accept the recording consent before joining. Recordings are stored privately for 180 days and only the two participants and platform admins can ever access them.' },
   { q: 'Can I get a refund?', a: 'Yes — contact fees are refundable within 14 days if the educator is unreachable or their credentials were misrepresented. Boost purchases are non-refundable once activated. See the Refund & Fees section of our Terms & Conditions.' },
   { q: 'Is my data safe? What about Uganda\'s data protection law?', a: 'We are fully compliant with the Data Protection and Privacy Act, 2019. Data is stored on encrypted servers, contacts are hidden until paid unlocks, recordings auto-expire after 180 days, and you can export or delete your account data at any time from Settings.' },
@@ -246,7 +247,7 @@ export const FAQS: { q: string; a: string }[] = [
 export const TESTIMONIALS = [
   { name: 'Headteacher Robinah Kintu', org: 'St. Noa Covenant Primary, Wakiso', text: 'We needed three mathematics teachers before first term. Within one week of unlocking contacts we had interviewed and appointed two. The verified badges and recorded interviews made the decision easy.', rating: 5 },
   { name: 'Martin Okello', org: 'Parent · Ntinda, Kampala', text: 'My daughter\'s P.7 mock results worried us. Through the platform we found Mariam, a private tutor rated 4.8. Her PLE aggregate improved from 41 to 12. Worth every shilling.', rating: 5 },
-  { name: 'Sarah Namuli', org: 'ECD Teacher · Ntinda', text: 'As a teacher, this platform changed my career. Three schools shortlisted me within a month of my Term Pass boost. The CV generator alone is worth the $2 registration.', rating: 5 },
+  { name: 'Sarah Namuli', org: 'ECD Teacher · Ntinda', text: 'As a teacher, this platform changed my career. Three schools shortlisted me within a month of my Term Pass boost. The CV generator alone is worth the UGX 10,000 registration.', rating: 5 },
   { name: 'Director of Studies James Lwanga', org: 'Kawempe Christian Secondary', text: 'We post our vacancies here every intake. The applicant quality is excellent and the recorded-interview feature lets our board sit in remotely. Highly recommended.', rating: 5 },
 ];
 

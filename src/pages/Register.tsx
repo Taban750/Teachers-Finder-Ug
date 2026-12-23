@@ -155,7 +155,7 @@ export default function Register() {
       <aside className="hidden lg:col-span-4 lg:flex lg:flex-col">
         <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Registration · Phase 1</p>
         <h1 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight">Join 9,800+ educators & 1,600 schools.</h1>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-stone-600 dark:text-stone-300">One $2 registration unlocks the marketplace — profiles, recorded interviews, reviews and the CV builder. Educator contacts are $5 to unlock, permanently.</p>
+        <p className="mt-3 text-[13.5px] leading-relaxed text-stone-600 dark:text-stone-300">One UGX 10,000 registration unlocks the marketplace — profiles, recorded interviews, reviews and the CV builder. Educator contacts are UGX 10,000 to unlock, permanently.</p>
         <ol className="mt-8 space-y-0">
           {steps.map((s, i) => {
             const done = i < stepIndex;
@@ -321,8 +321,8 @@ export default function Register() {
         <PaymentModal
           open={payOpen}
           title="Activate your account"
-          lines={[{ label: 'One-time registration fee', detail: 'OTP verified · account created · awaiting activation', amountUsd: feeSettings.registrationFee }]}
-          ctaLabel={`Pay $${feeSettings.registrationFee.toFixed(2)} · Activate account`}
+          lines={[{ label: 'One-time registration fee', detail: 'OTP verified · account created · awaiting activation', amountUgx: feeSettings.registrationFee }]}
+          ctaLabel={`Pay UGX ${feeSettings.registrationFee.toLocaleString('en-UG')} · Activate account`}
           onClose={() => { setPayOpen(false); navigate('/dashboard'); }}
           onPaid={() => { activateAccount('MTN MoMo'); toast('success', 'Welcome aboard!', 'Your account is live. Build your CV next — it doubles your shortlisting rate.'); afterPayment(); }}
         />

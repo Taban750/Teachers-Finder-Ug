@@ -5,6 +5,7 @@ import { Search, MapPin, ShieldCheck, Users, Star, BadgeCheck, ArrowRight, Check
 import { ALL_DISTRICTS, LEVEL_META, SCHOOLS, SEED_TEACHERS, TESTIMONIALS, type Level, fmtUGX } from '../lib/data';
 import { useApp } from '../lib/store';
 import TeacherCard from '../components/TeacherCard';
+import { getVerifiedEducatorCount } from '../lib/supabase';
 
 const LEVEL_ICONS: Record<Level, typeof Baby> = { nursery: Baby, primary: BookOpen, secondary: Microscope, university: GraduationCap };
 
@@ -14,13 +15,15 @@ export default function Home() {
   const [level, setLevel] = useState<Level>('secondary');
   const [subject, setSubject] = useState('');
   const [district, setDistrict] = useState('');
-  const [count, setCount] = useState({ educators: 9812, unlocks: 31204, schools: 1687 });
+  const [verifiedCount, setVerifiedCount] = useState<number | null>(null);
+  const count = { educators: verifiedCount ?? SEED_TEACHERS.filter((t) => t.verified).length, unlocks: 0, schools: SCHOOLS.length };
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setCount((c) => ({ educators: c.educators + (Math.random() > 0.5 ? 1 : 0), unlocks: c.unlocks + (Math.random() > 0.3 ? 2 : 1), schools: c.schools }));
-    }, 2600);
-    return () => window.clearInterval(id);
+    const controller = new AbortController();
+    getVerifiedEducatorCount(controller.signal).then((value) => {
+      if (!controller.signal.aborted) setVerifiedCount(value);
+    }).catch(() => { /* Keep the demo count when the directory is unavailable. */ });
+    return () => controller.abort();
   }, []);
 
   const featured = SEED_TEACHERS.filter((t) => t.rating >= 4.8).slice(0, 3);
@@ -52,7 +55,7 @@ export default function Home() {
                 not just any teacher.
               </h1>
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-pine-100 sm:text-lg">
-                Search <strong className="text-paper">9,800+ ID-verified educators</strong> across Uganda's 134 districts — nursery to university. Read real reviews, interview on recorded in-platform calls, unlock contact for {fmtUGX(feeSettings.unlockFee)}.
+                Search educators across Uganda, from nursery to university. Request video meetings and unlock contact details for {fmtUGX(feeSettings.unlockFee)}.
               </p>
             </motion.div>
 
@@ -107,10 +110,10 @@ export default function Home() {
           <div className="mt-10 hidden lg:col-span-5 lg:mt-0 lg:flex lg:flex-col lg:justify-center">
             <div className="grid grid-cols-2 gap-3">
               {[
-                { n: count.educators.toLocaleString(), l: 'Verified educators', icon: Users },
-                { n: count.unlocks.toLocaleString(), l: 'Contacts unlocked', icon: BadgeCheck },
-                { n: count.schools.toLocaleString(), l: 'Schools & parents hired', icon: ShieldCheck },
-                { n: '4.8', l: 'Average educator rating', icon: Star },
+                { n: count.educators.toLocaleString(), l: verifiedCount === null ? 'Verified demo profiles' : 'Verified educators', icon: Users },
+                { n: SEED_TEACHERS.length.toLocaleString(), l: 'Demo profiles', icon: BadgeCheck },
+                { n: count.schools.toLocaleString(), l: 'Schools in examples', icon: ShieldCheck },
+                { n: '4.8', l: 'Example rating', icon: Star },
               ].map(({ n, l, icon: Icon }) => (
                 <div key={l} className="rounded-2xl border border-white/12 bg-night-card/80 p-5 backdrop-blur">
                   <Icon size={18} className="text-amber-glow" />
@@ -120,7 +123,7 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-3 rounded-2xl border border-amber-glow/30 bg-gradient-to-br from-amber-glow/15 to-transparent p-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-glow">Live placements this week</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-glow">Example placements</p>
               <ul className="mt-2 space-y-1.5 text-[11.5px] font-medium text-pine-100">
                 <li>• Greenhill Academy appointed 2 A-Level Physics teachers — Ntinda</li>
                 <li>• St. Noa Covenant PS shortlisted 4 PLE Math tutors — Wakiso</li>
@@ -215,19 +218,19 @@ export default function Home() {
           <div className="lg:col-span-4">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-glow">Transparent pricing</p>
             <h2 id="price-heading" className="mt-2 font-display text-3xl font-black tracking-tight sm:text-4xl">Cheaper than<br />one bad hire.</h2>
-            <p className="mt-3 text-[13px] leading-relaxed text-pine-200">One $2 registration, $5 per permanent contact unlock, and optional boosts for educators who want to rank first. No subscriptions, no hidden fees.</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-pine-200">One UGX 10,000 registration, UGX 10,000 per permanent contact unlock, and optional boosts for educators who want to rank first. No subscriptions, no hidden fees.</p>
             <Link to="/pricing" className="btn-amber mt-5">See full pricing <ArrowRight size={15} /></Link>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:col-span-8 lg:mt-0">
             {[
               { tag: 'Everyone', price: feeSettings.registrationFee, name: 'Registration', desc: 'One-time account fee. Includes OTP-verified mobile, profile & CV builder, recorded interviews, reviews.', cta: 'Register now', to: '/register' },
               { tag: 'Per educator', price: feeSettings.unlockFee, name: 'Contact Unlock', desc: 'Permanent phone + email access for one educator profile. Yours forever, re-viewable anytime.', cta: 'Find teachers', to: '/search', hot: true },
-              { tag: 'Educators', price: 3, name: 'Visibility Boost', desc: 'Rank above everyone at your level & district. Spotlight 7 days $3 · Momentum 30 days $10 · Term Pass $25.', cta: 'Boost your profile', to: '/register' },
+              { tag: 'Educators', price: 11100, name: 'Visibility Boost', desc: 'Rank above everyone at your level & district. Spotlight 7 days UGX 11,100 · Momentum 30 days UGX 37,000 · Term Pass $25.', cta: 'Boost your profile', to: '/register' },
             ].map((p) => (
               <div key={p.name} className={`relative flex flex-col rounded-3xl border p-5 ${p.hot ? 'border-amber-glow/60 bg-gradient-to-b from-amber-glow/15 to-transparent shadow-[var(--shadow-glow)]' : 'border-white/12 bg-white/5'}`}>
                 {p.hot && <span className="absolute -top-2.5 left-4 rounded-full bg-amber-glow px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-amber-950">Most popular</span>}
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-pine-300">{p.tag}</p>
-                <p className="mt-2 font-display text-4xl font-black tabular">${p.price.toFixed(2)}<span className="ml-1 align-middle font-sans text-[11px] font-semibold text-pine-300">≈ {fmtUGX(p.price)}</span></p>
+                <p className="mt-2 font-display text-4xl font-black tabular">UGX {p.price.toLocaleString('en-UG')}<span className="ml-1 align-middle font-sans text-[11px] font-semibold text-pine-300">per package</span></p>
                 <p className="mt-1 font-display text-base font-bold text-paper">{p.name}</p>
                 <p className="mt-1.5 flex-1 text-[11.5px] leading-relaxed text-pine-200">{p.desc}</p>
                 <Link to={p.to} className={`mt-4 rounded-xl py-2.5 text-center text-[12px] font-extrabold ${p.hot ? 'bg-amber-glow text-amber-950 hover:brightness-105' : 'border border-white/25 text-paper hover:bg-white/10'} transition`}>{p.cta}</Link>
@@ -266,13 +269,13 @@ export default function Home() {
             <h3 className="mt-2 font-display text-2xl font-black leading-tight text-paper sm:text-3xl">Your next classroom is one profile away.</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-pine-100">Build a verified profile, auto-generate a professional CV in minutes, and get discovered by 1,600+ schools actively hiring.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link to="/register" className="btn-amber">Create your profile · ${feeSettings.registrationFee}</Link>
+              <Link to="/register" className="btn-amber">Create your profile · UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</Link>
               <Link to="/how-it-works" className="rounded-xl border border-white/30 px-4 py-2.5 text-[12.5px] font-bold text-paper transition hover:bg-white/10">How it works</Link>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] font-semibold text-pine-200">
               <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> Blue verified badge</span>
               <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> CV generator, 3 templates</span>
-              <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> Boosts from $3</span>
+              <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> Boosts from UGX 11,100</span>
               <span className="flex items-center gap-1"><TrendingUp size={12} className="text-amber-glow" /> 76% profile-view uplift</span>
             </div>
           </div>
