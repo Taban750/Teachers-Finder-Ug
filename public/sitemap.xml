@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://teacherfinder.ug/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/search?level=nursery</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/search?level=primary</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/search?level=secondary</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/search?level=university</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/opportunities</loc><priority>0.8</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/how-it-works</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/pricing</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/faq</loc><priority>0.6</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/about</loc><priority>0.6</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/register</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/contact</loc><priority>0.5</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/terms</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://teacherfinder.ug/#/privacy</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+</urlset>

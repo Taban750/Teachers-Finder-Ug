@@ -1,0 +1,15 @@
+{
+  "name": "Online Teacher Finder Uganda",
+  "short_name": "TeacherFinder UG",
+  "description": "Uganda's trusted marketplace of verified nursery, primary, secondary and university educators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c211a",
+  "theme_color": "#0c211a",
+  "orientation": "portrait-primary",
+  "lang": "en-UG",
+  "categories": ["education", "business"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
