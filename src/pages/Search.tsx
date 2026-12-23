@@ -211,7 +211,7 @@ export default function SearchPage() {
             <div className="flex h-14 items-center overflow-hidden rounded-2xl border border-white/15 bg-night-soft focus-within:border-amber-glow">
               <Search size={20} className="ml-4 shrink-0 text-amber-glow" />
               <label className="sr-only" htmlFor="search-q">Search {LEVEL_META[level].short} educators</label>
-              <input id="search-q" ref={searchRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder={`Search ${LEVEL_META[level].short.toLowerCase()} educators, subjects, districts…  (⌘K)`} className="h-full w-full bg-transparent px-3 text-[15px] text-paper outline-none placeholder:text-pine-300" autoFocus />
+              <input id="search-q" ref={searchRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder={`Search ${LEVEL_META[level].short.toLowerCase()} educators, subjects, districts…`} className="h-full min-w-0 flex-1 bg-transparent px-3 text-[15px] text-paper outline-none placeholder:text-pine-300" />
               {input && <button type="button" onClick={() => { setInput(''); setParam('q', ''); }} aria-label="Clear search" className="mr-2 rounded-lg p-1.5 text-pine-300 hover:text-paper"><X size={17} /></button>}
               <button type="submit" className="mr-1.5 h-11 shrink-0 rounded-xl bg-amber-glow px-4 text-[13px] font-black text-amber-950 hover:brightness-105">Search</button>
             </div>
@@ -275,14 +275,14 @@ export default function SearchPage() {
 
           {/* boosted rail */}
           {!loading && sort === 'rank' && results.some(isBoosted) && (
-            <div className="mt-3 flex items-center gap-2 overflow-x-auto rounded-2xl border border-amber-glow/40 bg-gradient-to-r from-amber-glow/15 to-transparent px-4 py-2.5">
+            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-amber-glow/40 bg-gradient-to-r from-amber-glow/15 to-transparent px-4 py-2.5">
               <Zap size={15} className="shrink-0 text-amber-deep" />
-              <p className="whitespace-nowrap text-[11px] font-bold text-amber-950 dark:text-amber-200"><span className="font-black">{results.filter(isBoosted).length} boosted profile{results.filter(isBoosted).length > 1 ? 's' : ''}</span> — ranked top by paid visibility. Always labelled.</p>
+              <p className="text-[11px] font-bold text-amber-950 dark:text-amber-200"><span className="font-black">{results.filter(isBoosted).length} boosted profile{results.filter(isBoosted).length > 1 ? 's' : ''}</span> — ranked top by paid visibility. Always labelled.</p>
             </div>
           )}
 
           {/* grid */}
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {loading
               ? Array.from({ length: 6 }).map((_, i) => <TeacherCardSkeleton key={i} />)
               : results.slice(0, visible).map((t) => <TeacherCard key={t.id} teacher={t} />)}

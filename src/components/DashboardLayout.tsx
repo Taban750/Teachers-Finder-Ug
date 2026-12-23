@@ -30,14 +30,12 @@ export default function DashboardLayout() {
 
   return (
     <div className="mx-auto max-w-7xl px-3 py-5 sm:px-4">
-      {/* mobile tab bar */}
-      <nav className="mb-4 flex gap-1.5 overflow-x-auto pb-1 lg:hidden" aria-label="Dashboard sections">
-        {NAV.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-extrabold transition ${isActive ? 'border-pine-600 bg-pine-800 text-paper dark:border-amber-glow dark:bg-amber-glow dark:text-amber-950' : 'border-stone-900/12 text-stone-600 dark:border-white/12 dark:text-stone-300'}`}>
-            <Icon size={13} />{label}
-          </NavLink>
-        ))}
-      </nav>
+      <div className="mb-5 lg:hidden">
+        <label className="label-base" htmlFor="dashboard-section">Dashboard section</label>
+        <select id="dashboard-section" className="input-base" value={location.pathname} onChange={(e) => navigate(e.target.value)}>
+          {NAV.map(({ to, label }) => <option key={to} value={to}>{label}</option>)}
+        </select>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* sidebar */}

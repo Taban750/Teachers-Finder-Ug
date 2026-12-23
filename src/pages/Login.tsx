@@ -100,9 +100,9 @@ export default function Login() {
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
+    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:py-16">
       {/* pitch panel */}
-      <div className="relative overflow-hidden rounded-3xl bg-pine-950 p-8 text-paper lg:p-10">
+      <div className="relative hidden overflow-hidden rounded-3xl bg-pine-950 p-6 text-paper sm:block lg:p-10">
         <img src="/images/primary-school.jpg" alt="Ugandan primary school learners" className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-t from-pine-950 via-pine-950/55 to-pine-950/20" />
         <div className="relative flex h-full flex-col">
@@ -132,7 +132,7 @@ export default function Login() {
               <label className="label-base" htmlFor="login-id">Email or username</label>
               <div className="relative">
                 <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
-                <input id="login-id" className="input-base !pl-10" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="sarah.namuli@teacherfinder.ug" autoComplete="username" autoFocus />
+                <input id="login-id" className="input-base !pl-10" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="Your email or username" autoComplete="username" />
               </div>
             </div>
             <div>
@@ -149,7 +149,7 @@ export default function Login() {
 
             <button type="submit" disabled={busy || locked} className="btn-primary w-full !py-3.5 disabled:opacity-60">{busy ? <><Loader2 size={17} className="animate-spin" /> Checking credentials…</> : <>Continue <ArrowRight size={16} /></>}</button>
 
-            <div className="flex items-center justify-between text-[11.5px]">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-[12px]">
               <Link to="/forgot-password" className="font-bold text-pine-700 underline underline-offset-2 dark:text-amber-glow">Forgot password?</Link>
               <Link to="/register" className="font-bold text-stone-600 hover:text-pine-800 dark:text-stone-300">New here? Create account — UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</Link>
             </div>
@@ -174,10 +174,10 @@ export default function Login() {
         {/* demo accounts */}
         <div className="mt-7 rounded-2xl border border-dashed border-amber-glow/60 bg-amber-glow/8 p-4">
           <p className="flex items-center gap-1.5 font-mono text-[9.5px] font-black uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><Sparkles size={12} /> One-click demo accounts</p>
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {DEMO_ACCOUNTS.slice(0, 3).map((a) => (
-              <button key={a.email} onClick={() => fillDemo(a)} className="rounded-xl border border-stone-900/10 bg-white px-2.5 py-2 text-left text-[10px] font-bold leading-tight transition hover:border-amber-deep hover:shadow dark:border-white/12 dark:bg-night-card">
-                {a.label}<span className="block font-mono text-[8.5px] font-medium text-stone-500">{a.email}</span>
+              <button key={a.email} onClick={() => fillDemo(a)} className="rounded-xl border border-stone-900/10 bg-white px-3 py-2.5 text-left text-[13px] font-bold leading-tight transition hover:border-amber-deep hover:shadow dark:border-white/12 dark:bg-night-card">
+                {a.label}<span className="mt-1 block break-all font-mono text-[11px] font-medium text-stone-500">{a.email}</span>
               </button>
             ))}
           </div>
@@ -189,7 +189,7 @@ export default function Login() {
             <option value="">Choose a tutor to fill sign-in details</option>
             {DEMO_ACCOUNTS.slice(3).map((a) => <option key={a.email} value={a.email}>{a.label}</option>)}
           </select>
-          <p className="mt-2 text-[9.5px] text-stone-500">Password for all demos: <code className="font-mono font-bold">Teacher2026!</code></p>
+          <p className="mt-3 text-[12px] text-stone-500">Demo password <code className="font-mono font-bold">Teacher2026!</code> · Demo code <code className="font-mono font-bold">123456</code></p>
         </div>
       </div>
     </div>

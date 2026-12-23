@@ -13,9 +13,9 @@ export default function TeacherCard({ teacher }: { teacher: Teacher }) {
   const fav = favorites.includes(teacher.id);
 
   return (
-    <article className="card-surface group relative flex flex-col rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
+    <article className="card-surface group relative flex min-w-0 flex-col rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
       {boosted && (
-        <div className="absolute -right-2 -top-2.5 flex rotate-2 items-center gap-1 rounded-full border border-amber-700/30 bg-amber-glow px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-950 shadow-md">
+        <div className="absolute right-2 -top-2.5 flex rotate-2 items-center gap-1 rounded-full border border-amber-700/30 bg-amber-glow px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-950 shadow-md">
           <Zap size={11} strokeWidth={3} /> Boosted
         </div>
       )}
@@ -51,7 +51,7 @@ export default function TeacherCard({ teacher }: { teacher: Teacher }) {
         {teacher.subjects.length > 3 && <span className="chip border-dashed">+{teacher.subjects.length - 3}</span>}
       </div>
 
-      <div className="mt-4 flex flex-1 items-end justify-between gap-3 border-t border-stone-900/10 pt-4 dark:border-white/10">
+      <div className="mt-4 flex flex-1 flex-wrap items-end justify-between gap-3 border-t border-stone-900/10 pt-4 dark:border-white/10">
         <div>
           <div className="flex items-center gap-1.5">
             <Star size={14} className="fill-amber-400 text-amber-500" />

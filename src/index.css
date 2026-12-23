@@ -236,6 +236,35 @@ h2.font-display {
 
 .tabular { font-variant-numeric: tabular-nums; }
 
+@media (max-width: 767px) {
+  .input-base, input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    font-size: 16px !important;
+  }
+  .input-base, .btn-primary, .btn-amber, .btn-ghost {
+    min-height: 44px;
+  }
+  .input-base { min-width: 0; }
+  [role="dialog"] {
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  [role="group"][aria-label="One-time password"] {
+    gap: 0.35rem;
+  }
+  [role="group"][aria-label="One-time password"] input {
+    min-width: 0;
+    max-width: 3.25rem;
+    flex: 1 1 0;
+  }
+  .label-base { font-size: 0.75rem; }
+}
+
+@media (max-width: 374px) {
+  header .drop-shadow { width: 2rem; height: 2rem; }
+  header .font-display { font-size: 0.9rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

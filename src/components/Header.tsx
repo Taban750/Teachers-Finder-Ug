@@ -74,7 +74,7 @@ export default function Header() {
           </form>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="rounded-xl border border-stone-900/12 p-2.5 transition hover:bg-stone-100 dark:border-white/12 dark:hover:bg-white/5">
+            <button onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="hidden rounded-xl border border-stone-900/12 p-2.5 transition hover:bg-stone-100 min-[480px]:block dark:border-white/12 dark:hover:bg-white/5">
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
@@ -101,18 +101,18 @@ export default function Header() {
             ) : (
               <>
                 <Link to="/login" className="hidden rounded-xl px-3 py-2.5 text-[12.5px] font-bold text-pine-800 transition hover:bg-pine-50 sm:block dark:text-pine-100 dark:hover:bg-white/5">Sign in</Link>
-                <Link to="/register" className="btn-amber !px-3 !py-2.5 !text-[12px] sm:!px-4"><GraduationCap size={15} /> Join · UGX 10,000</Link>
+                <Link to="/register" className="btn-amber !px-3 !py-2.5 !text-[12px] sm:!px-4"><GraduationCap size={15} /> Join <span className="hidden sm:inline">· UGX 10,000</span></Link>
               </>
             )}
 
-            <button className="rounded-xl border border-stone-900/12 p-2.5 md:hidden dark:border-white/12" onClick={() => setMobileOpen((o) => !o)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
+            <button className="rounded-xl border border-stone-900/12 p-2.5 lg:hidden dark:border-white/12" onClick={() => setMobileOpen((o) => !o)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
 
         {/* desktop nav row */}
-        <nav className="relative hidden h-12 items-center justify-center gap-1 border-t border-stone-900/8 md:flex dark:border-white/8" aria-label="Primary">
+        <nav className="relative hidden h-12 items-center justify-center gap-1 border-t border-stone-900/8 lg:flex dark:border-white/8" aria-label="Primary">
           <div className="flex items-center gap-1">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-lg px-3.5 py-1.5 text-[12px] font-bold transition ${isActive ? 'bg-pine-800 text-paper dark:bg-amber-glow dark:text-amber-950' : 'text-pine-900 hover:bg-pine-50 dark:text-pine-100 dark:hover:bg-white/5'}`}>
@@ -127,7 +127,7 @@ export default function Header() {
 
         {/* mobile nav */}
         {mobileOpen && (
-          <div className="border-t border-stone-900/10 py-3 md:hidden dark:border-white/10">
+          <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-stone-900/10 py-3 lg:hidden dark:border-white/10">
             <form onSubmit={submitQuick} className="mb-2 flex h-11 items-center overflow-hidden rounded-xl border border-stone-900/15 bg-white dark:border-white/12 dark:bg-night-soft" role="search">
               <Search size={16} className="ml-3 text-stone-400" />
               <input value={quick} onChange={(e) => setQuick(e.target.value)} placeholder="Search subject, name, district…" aria-label="Quick search teachers" className="h-full w-full bg-transparent px-2 text-[14px] outline-none" />
@@ -138,6 +138,9 @@ export default function Header() {
                   {n.label}
                 </NavLink>
               ))}
+              <button onClick={toggleTheme} className="rounded-xl border border-stone-900/10 px-3 py-3 text-left text-[13px] font-bold dark:border-white/10">
+                {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              </button>
             </nav>
           </div>
         )}
