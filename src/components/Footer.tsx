@@ -7,14 +7,10 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-3">
-            <div className="flex items-center gap-2.5">
-              <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
-                <rect width="64" height="64" rx="14" fill="#f2b53a" />
-                <path d="M32 10 L54 22 L32 34 L10 22 Z" fill="#0c211a" />
-                <path d="M18 27.5 L18 39 C18 42.5 24 46 32 46 C40 46 46 42.5 46 39 L46 27.5 L32 35.5 Z" fill="#0c211a" opacity="0.85" />
-              </svg>
-              <p className="font-display text-lg font-black text-paper">Teacher Finder <span className="text-amber-glow">UG</span></p>
-            </div>
+            <Link to="/" className="inline-block">
+              <img src="/images/teacher-finder-logo.jpeg" alt="Teachers Finder UG — Search. Locate. Learn."
+                className="h-auto w-52 max-w-full rounded-xl" width="1555" height="640" loading="lazy" />
+            </Link>
             <p className="mt-3 max-w-[34ch] text-[12px] leading-relaxed text-pine-200">Uganda's trusted marketplace connecting schools, parents and students with verified nursery, primary, secondary and university educators — since 2019.</p>
             <div className="mt-4 flex items-center gap-2 rounded-xl border border-amber-glow/30 bg-amber-glow/10 px-3 py-2 text-[10.5px] font-semibold text-amber-glow">
               <ShieldCheck size={14} /> Data Protection & Privacy Act, 2019 compliant

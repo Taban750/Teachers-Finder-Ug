@@ -52,18 +52,9 @@ export default function Header() {
       <div className="mx-auto max-w-7xl px-3 sm:px-4">
         <div className="flex h-16 items-center gap-2 sm:gap-4">
           {/* logo */}
-          <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Online Teacher Finder Uganda — home">
-            <svg viewBox="0 0 64 64" className="h-10 w-10 drop-shadow" aria-hidden="true">
-              <rect width="64" height="64" rx="14" fill="#0c211a" />
-              <path d="M32 10 L54 22 L32 34 L10 22 Z" fill="#f2b53a" />
-              <path d="M18 27.5 L18 39 C18 42.5 24 46 32 46 C40 46 46 42.5 46 39 L46 27.5 L32 35.5 Z" fill="#f6f1e7" />
-              <path d="M50 24 L50 36" stroke="#f2b53a" strokeWidth="2.6" strokeLinecap="round" />
-              <circle cx="50" cy="40.5" r="2.6" fill="#f2b53a" />
-            </svg>
-            <span className="leading-tight">
-              <span className="block font-display text-[17px] font-black tracking-tight text-pine-950 dark:text-paper sm:text-lg">Teacher Finder <span className="text-amber-deep dark:text-amber-glow">UG</span></span>
-              <span className="hidden text-[9px] font-bold uppercase tracking-[0.18em] text-pine-600 dark:text-pine-300 sm:block">Verified educators · Uganda</span>
-            </span>
+          <Link to="/" className="flex shrink-0 items-center" aria-label="Teacher Finder UG — home">
+            <img src="/images/teacher-finder-logo.jpeg" alt="Teachers Finder UG — Search. Locate. Learn."
+              className="h-14 w-[136px] rounded-lg object-contain sm:w-[170px]" width="1555" height="640" />
           </Link>
 
           {/* quick search */}
