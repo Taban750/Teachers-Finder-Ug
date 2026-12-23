@@ -15,13 +15,15 @@ import { useApp } from '../lib/store';
 export default function TeacherProfile() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { allTeachers, unlocked, favorites, toggleFavorite, unlockContact, feeSettings, toast, user, sendMessage, messages, meetings, reviewsGiven, boosts } = useApp();
+  const { allTeachers, unlocked, favorites, toggleFavorite, unlockContact, feeSettings, toast, user, sendMessage, messages, meetings, reviewsGiven, boosts, buyBoost, boostPackages } = useApp();
   const [loading, setLoading] = useState(true);
   const [payOpen, setPayOpen] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [copied, setCopied] = useState(false);
   const [boostOpen, setBoostOpen] = useState(false);
+  const [boostId, setBoostId] = useState('boost-7');
+  const selectedBoost = boostPackages.find((p) => p.id === boostId) ?? boostPackages[0];
 
   const teacher = allTeachers.find((t) => t.id === id);
   const isUnlocked = !!teacher && unlocked.includes(teacher.id);
@@ -321,12 +323,16 @@ export default function TeacherProfile() {
           )}
 
           {/* boost CTA (educators) */}
-          <div className="overflow-hidden rounded-3xl border border-amber-glow/40 bg-gradient-to-br from-amber-glow/20 via-amber-glow/5 to-transparent p-5">
+          {user?.email.toLowerCase() === teacher.email.toLowerCase() && selectedBoost && <div className="overflow-hidden rounded-3xl border border-amber-glow/40 bg-gradient-to-br from-amber-glow/20 via-amber-glow/5 to-transparent p-5">
             <p className="flex items-center gap-1.5 font-mono text-[9.5px] font-black uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><Zap size={12} /> Are you this educator?</p>
-            <p className="mt-1.5 font-display text-[15px] font-black leading-snug">Rank above everyone at {teacher.district} {teacher.level} level.</p>
+            <p className="mt-1.5 font-display text-[15px] font-black leading-snug">Get featured in {teacher.level} search results.</p>
             <p className="mt-1 text-[11px] leading-snug text-stone-600 dark:text-stone-300">Boosts make your profile more visible to employers and people seeking vacancies, but do not guarantee employment.</p>
+            <label className="label-base mt-3" htmlFor="boost-package">Boost duration</label>
+            <select id="boost-package" className="input-base" value={selectedBoost.id} onChange={(e) => setBoostId(e.target.value)}>
+              {boostPackages.map((p) => <option key={p.id} value={p.id}>{p.name} · {fmtUGX(p.price)}</option>)}
+            </select>
             <button onClick={() => setBoostOpen(true)} className="btn-primary mt-3 !py-2.5 text-[11.5px]">Boost my profile</button>
-          </div>
+          </div>}
 
           {/* ranking explainer */}
           <div className="rounded-3xl border border-stone-900/8 p-4 text-[10.5px] leading-relaxed text-stone-500 dark:border-white/8 dark:text-stone-400">
@@ -347,10 +353,10 @@ export default function TeacherProfile() {
       <PaymentModal
         open={boostOpen}
         title="Boost your profile"
-        lines={[{ label: 'Spotlight · 7 days', detail: 'More profile visibility; employment is not guaranteed', amountUgx: 11100 }]}
-        ctaLabel="Pay UGX 11,100 · Activate Spotlight"
+        lines={selectedBoost ? [{ label: selectedBoost.name, detail: 'Featured placement in your category', amountUgx: selectedBoost.price }] : []}
+        ctaLabel="Simulate boost activation"
         onClose={() => setBoostOpen(false)}
-        onPaid={() => toast('success', 'Spotlight activated', 'Your profile now leads search results for 7 days. Manage it from My Dashboard.')}
+        onPaid={(method) => { if (selectedBoost) buyBoost(teacher.id, selectedBoost.id, method); }}
       />
       <BookingModal teacher={teacher} open={bookOpen} onClose={() => setBookOpen(false)} />
     </div>

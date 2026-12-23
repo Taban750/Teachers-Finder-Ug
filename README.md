@@ -4,6 +4,22 @@ React, TypeScript and Vite marketplace prototype for finding educators and sched
 
 ## Current implementation
 
+### Education categories and boosts
+
+Search and online tutoring have separate nursery, primary, secondary, technical,
+vocational (VOC), tertiary college and university categories. Each profile has
+one category. Search first applies the selected category and other filters,
+then places active boosts ahead of ordinary profiles in every sort mode.
+Profiles within each group use the selected sort and a stable ID tie-breaker.
+
+Educators can open their profile from the dashboard and select a boost package.
+The demo checkout records the package duration locally. Renewals extend an
+active boost from its current expiry. Expired boosts lose priority.
+
+These are browser-local demonstrations. Live paid placement requires shared
+profile and boost records and payment confirmation from a payment provider.
+Run the ranking tests with `npm test` using Node 22 or newer.
+
 - Registration and educator contact unlock are each UGX 10,000.
 - Video meetings are UGX 35,000 each. The meeting form accepts a participant name and email, date, time in EAT and topic.
 - A meeting can be scheduled with a manually supplied Google Meet link. The demo checkout reveals the link in the local interface.

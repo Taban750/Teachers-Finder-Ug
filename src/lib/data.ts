@@ -2,7 +2,7 @@
    Online Teacher Finder UG — domain data & seed dataset
    ───────────────────────────────────────────────────────────── */
 
-export type Level = 'nursery' | 'primary' | 'secondary' | 'university';
+export type Level = 'nursery' | 'primary' | 'secondary' | 'technical' | 'vocational' | 'tertiary' | 'university';
 export type Region = 'Central' | 'Eastern' | 'Northern' | 'Western';
 export type TeachMode = 'In-person' | 'Online' | 'Both';
 export type AvailStatus = 'available' | 'open' | 'unavailable';
@@ -59,10 +59,31 @@ export const LEVEL_META: Record<Level, { label: string; short: string; blurb: st
     image: '/images/secondary.jpg',
     accent: '#3a6ee2',
   },
+  technical: {
+    label: 'Technical Institutions',
+    short: 'Technical',
+    blurb: 'Technical instructors for engineering, construction and applied technology.',
+    image: '/images/secondary.jpg',
+    accent: '#397a98',
+  },
+  vocational: {
+    label: 'Vocational Institutions (VOCs)',
+    short: 'VOCs',
+    blurb: 'Vocational trainers for trades, hospitality and practical skills.',
+    image: '/images/primary-school.jpg',
+    accent: '#b36a32',
+  },
+  tertiary: {
+    label: 'Tertiary Colleges',
+    short: 'Tertiary',
+    blurb: 'Tutors and lecturers at non-university colleges and institutes.',
+    image: '/images/university.jpg',
+    accent: '#397c69',
+  },
   university: {
-    label: 'University & Tertiary',
+    label: 'Universities',
     short: 'University',
-    blurb: 'Lecturers and tutorial assistants for universities and tertiary institutions.',
+    blurb: 'Lecturers and tutorial assistants at universities.',
     image: '/images/university.jpg',
     accent: '#8b3ae2',
   },
@@ -85,6 +106,9 @@ export const SUBJECTS: Record<Level, string[]> = {
   nursery: ['Early Literacy', 'Numeracy', 'Music & Movement', 'Creative Art', 'Hygiene & Health', 'Storytelling', 'Social Skills', 'Outdoor Play', 'Religious Education'],
   primary: ['English', 'Mathematics', 'Science & Technology', 'Social Studies', 'Religious Education', 'Local Language (Luganda/Runyankole)', 'Arts & Crafts', 'Agriculture', 'Literacy I', 'Health Education'],
   secondary: ['Mathematics', 'English Language', 'Biology', 'Chemistry', 'Physics', 'Geography', 'History', 'Economics', 'Entrepreneurship', 'Literature in English', 'Agriculture', 'Computer Studies', 'Physical Education', 'Subsidiary Mathematics', 'French', 'Fine Art'],
+  technical: ['Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Building Construction', 'Welding', 'Automotive Engineering', 'Computer Systems', 'Surveying'],
+  vocational: ['Carpentry', 'Plumbing', 'Tailoring & Fashion', 'Cosmetology', 'Catering & Hospitality', 'Hairdressing', 'Motor Vehicle Repair', 'Agricultural Skills'],
+  tertiary: ['Teacher Education', 'Nursing & Midwifery', 'Business Administration', 'Accounting & Finance', 'Information Technology', 'Public Administration', 'Agriculture'],
   university: ['Business & Entrepreneurship', 'Accounting & Finance', 'Law', 'Nursing & Midwifery', 'Education (B.Ed)', 'Computer Science & IT', 'Engineering', 'Public Administration', 'Economics', 'Agriculture & Vet', 'Mass Communication', 'Medicine & Surgery'],
 };
 
@@ -130,13 +154,32 @@ export const SEED_TEACHERS: Teacher[] = [
   { id: 't-028', name: 'Ivan Muwanguzi', role: 'teacher', level: 'nursery', title: 'ECD Teacher · Inclusive Classrooms', subjects: ['Early Literacy', 'Numeracy', 'Social Skills'], district: 'Wakiso', region: 'Central', experience: 5, mode: 'In-person', status: 'available', rating: 4.5, reviews: 37, completeness: 79, verified: true, boostedUntil: null, lastActiveDays: 2, currentSchool: 'Inclusive ECD, Wakiso', bio: 'Early-years teacher with extra training in inclusive classrooms — supporting children with autism and speech delays using TEACCH-style visual schedules and sensory play.', qualifications: ['Diploma in ECD — Kyambogo University', 'Certificate in Inclusive Education — Kyambogo University'], languages: ['English', 'Luganda'], email: 'i.muwanguzi@mail.com', phone: '+256 701 237 589', joined: 2020, hue: 60 },
 ];
 
-/* ── Ranking engine (Phase 3 rules) ─────────────────────────── */
-export function isBoosted(t: Teacher): boolean {
-  return !!t.boostedUntil && new Date(t.boostedUntil).getTime() > Date.now();
+// Separate demonstration profiles for the post-secondary categories.
+SEED_TEACHERS.push(
+  { ...SEED_TEACHERS[0], id: 't-029', name: 'Alex Byaruhanga', role: 'teacher',
+    level: 'technical', title: 'Technical Instructor', subjects: ['Electrical Engineering', 'Building Construction'],
+    district: 'Kampala', school: undefined, currentSchool: undefined, qualifications: [], languages: ['English'],
+    phone: '+256 700 000 029', email: 'alex.technical@example.com', boostedUntil: d(7), bio: 'Technical instructor for practical engineering courses.' },
+  { ...SEED_TEACHERS[0], id: 't-030', name: 'Beatrice Akello', role: 'teacher',
+    level: 'vocational', title: 'Vocational Trainer', subjects: ['Tailoring & Fashion', 'Cosmetology'],
+    district: 'Gulu', region: 'Northern', school: undefined, currentSchool: undefined, qualifications: [], languages: ['English'],
+    phone: '+256 700 000 030', email: 'beatrice.voc@example.com', boostedUntil: null, bio: 'Trainer in practical vocational skills.' },
+  { ...SEED_TEACHERS[0], id: 't-031', name: 'Daniel Kiyingi', role: 'lecturer',
+    level: 'tertiary', title: 'College Lecturer', subjects: ['Teacher Education', 'Business Administration'],
+    district: 'Wakiso', school: undefined, currentSchool: undefined, qualifications: [], languages: ['English'],
+    phone: '+256 700 000 031', email: 'daniel.college@example.com', boostedUntil: null, bio: 'College lecturer in teacher education.' },
+);
+
+/* ── Ranking engine ─────────────────────────── */
+function isBoostedAt(t: Teacher, now: number): boolean {
+  return !!t.boostedUntil && new Date(t.boostedUntil).getTime() > now;
 }
-export function rankScore(t: Teacher): number {
+export function isBoosted(t: Teacher): boolean {
+  return isBoostedAt(t, Date.now());
+}
+export function rankScore(t: Teacher, now = Date.now()): number {
   let score = 0;
-  if (isBoosted(t)) score += 1000;
+  if (isBoostedAt(t, now)) score += 1000;
   score += t.status === 'available' ? 240 : t.status === 'open' ? 130 : 0;
   score += t.completeness * 1.6;
   score += t.rating * 34;
@@ -144,8 +187,27 @@ export function rankScore(t: Teacher): number {
   score += Math.max(0, 40 - t.lastActiveDays * 4);
   return Math.round(score);
 }
-export function rankTeachers(list: Teacher[]): Teacher[] {
-  return [...list].sort((a, b) => rankScore(b) - rankScore(a));
+export type TeacherSort = 'rank' | 'rating' | 'experience' | 'reviews' | 'newest';
+
+// Paid placement takes precedence within the already-filtered category.
+export function rankTeachers(list: Teacher[], sort: TeacherSort = 'rank', now = Date.now()): Teacher[] {
+  const compare = (a: Teacher, b: Teacher) => {
+    switch (sort) {
+      case 'rating': return b.rating - a.rating || b.reviews - a.reviews;
+      case 'experience': return b.experience - a.experience;
+      case 'reviews': return b.reviews - a.reviews;
+      case 'newest': return a.lastActiveDays - b.lastActiveDays;
+      default: return rankScore(b, now) - rankScore(a, now);
+    }
+  };
+  return [...list].sort((a, b) =>
+    Number(isBoostedAt(b, now)) - Number(isBoostedAt(a, now)) ||
+    compare(a, b) || a.id.localeCompare(b.id)
+  );
+}
+
+export function isLevel(value: string | null): value is Level {
+  return value !== null && Object.prototype.hasOwnProperty.call(LEVEL_META, value);
 }
 export function roleLabel(r: Teacher['role']): string {
   switch (r) {

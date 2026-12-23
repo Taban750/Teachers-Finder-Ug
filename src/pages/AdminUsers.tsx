@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Users, Search, Ban, CheckCircle2, ShieldCheck, BadgeCheck, GraduationCap } from 'lucide-react';
 import { useApp } from '../lib/store';
+import { LEVEL_META } from '../lib/data';
 import Avatar from '../components/Avatar';
 import { roleLabel } from '../lib/data';
 
@@ -52,7 +53,7 @@ export default function AdminUsers() {
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name, district, email, subject…" aria-label="Search users" className="input-base !pl-10" />
         </div>
         <div className="flex gap-1.5">
-          {['all', 'nursery', 'primary', 'secondary', 'university'].map((l) => <button key={l} onClick={() => setLevelFilter(l)} aria-pressed={levelFilter === l} className={`rounded-lg border px-3 py-2 text-[11px] font-bold capitalize transition ${levelFilter === l ? 'border-amber-glow bg-amber-glow text-amber-950' : 'border-stone-900/12 text-stone-600 dark:border-white/12 dark:text-stone-300'}`}>{l}</button>)}
+          {['all', ...Object.keys(LEVEL_META)].map((l) => <button key={l} onClick={() => setLevelFilter(l)} aria-pressed={levelFilter === l} className={`rounded-lg border px-3 py-2 text-[11px] font-bold capitalize transition ${levelFilter === l ? 'border-amber-glow bg-amber-glow text-amber-950' : 'border-stone-900/12 text-stone-600 dark:border-white/12 dark:text-stone-300'}`}>{l}</button>)}
         </div>
       </div>
 

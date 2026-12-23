@@ -2,7 +2,7 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode,
 } from 'react';
 import {
-  BOOST_PACKAGES, SEED_AUDIT, SEED_MEETINGS, SEED_PAYMENTS, SEED_TEACHERS,
+  BOOST_PACKAGES, DISTRICT_REGION, isLevel, LEVEL_META, SEED_AUDIT, SEED_MEETINGS, SEED_PAYMENTS, SEED_TEACHERS, SUBJECTS,
   type AuditRow, type Meeting, type PaymentRow, type Teacher,
 } from './data';
 
@@ -23,6 +23,7 @@ export interface SessionUser {
   level?: string;
   district?: string;
   organisation?: string;
+  subjects?: string[];
 }
 
 export interface ChatMsg {
@@ -165,7 +166,9 @@ function reducer(state: AppState, action: Action): AppState {
         lastReceipt: action.payment,
       };
     case 'BOOST': {
-      const expiry = new Date(Date.now() + action.days * 864e5).toISOString();
+      const existing = state.boosts[action.teacherId] ??
+        [...state.registeredTeachers, ...SEED_TEACHERS].find((t) => t.id === action.teacherId)?.boostedUntil;
+      const expiry = new Date(Math.max(Date.now(), existing ? new Date(existing).getTime() || 0 : 0) + action.days * 864e5).toISOString();
       return {
         ...state,
         boosts: { ...state.boosts, [action.teacherId]: expiry },
@@ -308,8 +311,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const fee = state.feeSettings.registrationFee;
     const payment = makePayment(state.user, 'Registration · account activation', fee, method);
     dispatch({ type: 'ACTIVATE', payment });
+    const user = state.user;
+    if (user && ['teacher', 'private_tutor', 'intern_volunteer'].includes(user.role) && isLevel(user.level ?? null) &&
+      ![...state.registeredTeachers, ...SEED_TEACHERS].some((t) => t.email.toLowerCase() === user.email.toLowerCase())) {
+      const level = user.level ?? '';
+      if (isLevel(level)) {
+        const district = user.district || 'Kampala';
+        dispatch({ type: 'ADD_TEACHER', teacher: {
+          id: 'member-' + crypto.randomUUID(), name: user.name,
+          role: user.role as Teacher['role'], level, title: LEVEL_META[level].label + ' educator',
+          subjects: user.subjects?.length ? user.subjects : [SUBJECTS[level][0]],
+          district, region: DISTRICT_REGION[district] ?? 'Central', experience: 0,
+          mode: 'In-person', status: 'open', rating: 0, reviews: 0, completeness: 40,
+          verified: false, boostedUntil: null, lastActiveDays: 0, bio: '',
+          qualifications: [], languages: [], email: user.email, phone: user.phone,
+          joined: new Date().getFullYear(), hue: 160,
+        } });
+      }
+    }
     toast('success', 'Account activated', `Registration fee of $${fee.toFixed(2)} received via ${method}. Welcome aboard!`);
-  }, [state.feeSettings.registrationFee, state.user, toast]);
+  }, [state.feeSettings.registrationFee, state.user, state.registeredTeachers, toast]);
 
   const unlockContact = useCallback((teacher: Teacher, method: string): boolean => {
     if (state.unlocked.includes(teacher.id)) {
@@ -429,6 +450,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const registered = state.registeredTeachers.map((teacher) => ({
       ...teacher,
       verified: state.verificationOverrides[teacher.id] ?? teacher.verified,
+      boostedUntil: state.boosts[teacher.id] ?? teacher.boostedUntil,
     }));
     return [...registered, ...boosted];
   }, [state.boosts, state.registeredTeachers, state.verificationOverrides]);

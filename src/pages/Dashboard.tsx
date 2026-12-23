@@ -11,7 +11,7 @@ import { StatSkeleton } from '../components/Skeletons';
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { user, activated, feeSettings, activateAccount, unlocked, favorites, meetings, payments, boosts, myProfileComplete, toast } = useApp();
+  const { user, activated, feeSettings, activateAccount, unlocked, favorites, meetings, payments, boosts, myProfileComplete, toast, allTeachers } = useApp();
   const [loading, setLoading] = useState(true);
   const [payOpen, setPayOpen] = useState(false);
 
@@ -36,6 +36,7 @@ export default function Dashboard() {
   }
 
   const isEducator = user && ['teacher', 'private_tutor', 'intern_volunteer'].includes(user.role);
+  const myProfile = user && allTeachers.find((t) => t.email.toLowerCase() === user.email.toLowerCase());
 
   return (
     <div>
@@ -64,6 +65,7 @@ export default function Dashboard() {
               <span className="chip">{user?.district}</span>
               {user?.organisation && <span className="chip">{user.organisation}</span>}
             </div>
+            {myProfile && <Link className="btn-primary mt-3" to={'/teacher/' + myProfile.id}>View profile and boost</Link>}
           </div>
           <CompletenessRing value={myProfileComplete} size={84} stroke={8} label="CV complete" />
         </div>

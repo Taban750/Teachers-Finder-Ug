@@ -68,7 +68,7 @@ export default function AdminBroadcast() {
         <fieldset className="mt-4">
           <legend className="label-base">Narrow to level</legend>
           <div className="flex flex-wrap gap-1.5">
-            {(['all', 'nursery', 'primary', 'secondary', 'university'] as const).map((l) => (
+            {(['all', ...Object.keys(LEVEL_META) as Level[]] as const).map((l) => (
               <button key={l} onClick={() => setLevel(l)} aria-pressed={level === l} className={`rounded-lg border px-3 py-2 text-[11px] font-bold capitalize transition ${level === l ? 'border-pine-600 bg-pine-800 text-paper dark:border-amber-glow dark:bg-amber-glow dark:text-amber-950' : 'border-stone-900/12 text-stone-600 dark:border-white/12 dark:text-stone-300'}`}>{l === 'all' ? 'All levels' : LEVEL_META[l].short}</button>
             ))}
           </div>

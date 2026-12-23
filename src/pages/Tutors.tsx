@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BookOpen, Video } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { requestTutoring } from '../lib/tutoring';
-import { LEVEL_META, type Teacher } from '../lib/data';
+import { LEVEL_META, rankTeachers, type Level, type Teacher } from '../lib/data';
 
 function BookingForm({ teacher, onClose }: { teacher: Teacher; onClose: () => void }) {
   const { user, toast } = useApp();
@@ -63,21 +63,20 @@ export default function Tutors() {
   const { allTeachers, user } = useApp();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
-  const [level, setLevel] = useState('');
+  const [level, setLevel] = useState<Level>('secondary');
   const selected = allTeachers.find((t) => t.id === params.get('teacher'));
-  const tutors = allTeachers.filter((t) =>
+  const tutors = rankTeachers(allTeachers.filter((t) =>
     (t.mode === 'Online' || t.mode === 'Both') && t.status !== 'unavailable' &&
-    (!level || t.level === level) &&
+    t.level === level &&
     [t.name, t.title, t.district, ...t.subjects].join(' ').toLowerCase().includes(query.trim().toLowerCase())
-  );
+  ));
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
       <h1 className="flex items-center gap-2 font-display text-3xl font-black"><BookOpen size={26} /> Find an online tutor</h1>
       <p className="mt-2 max-w-2xl text-sm text-stone-500">Search teachers offering online lessons and request a session at a time that works for you.</p>
       <div className="card-surface mt-6 grid gap-3 rounded-2xl p-4 sm:grid-cols-2">
         <label className="text-sm">Teacher or subject<input className="input-base mt-1" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. Mathematics" /></label>
-        <label className="text-sm">Education level<select className="input-base mt-1" value={level} onChange={(e) => setLevel(e.target.value)}>
-          <option value="">All levels</option>
+        <label className="text-sm">Education level<select className="input-base mt-1" value={level} onChange={(e) => setLevel(e.target.value as Level)}>
           {Object.entries(LEVEL_META).map(([key, meta]) => <option key={key} value={key}>{meta.label}</option>)}
         </select></label>
       </div>

@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Briefcase, MapPin, Clock, Banknote, Building2, ArrowRight, Send, CheckCircle2, Filter, X } from 'lucide-react';
 import { useApp } from '../lib/store';
+import { LEVEL_META, type Level } from '../lib/data';
 
 interface Vacancy {
   id: string;
   title: string;
   org: string;
   district: string;
-  level: 'nursery' | 'primary' | 'secondary' | 'university';
+  level: Level;
   type: 'Full-time' | 'Part-time' | 'Internship' | 'Volunteer';
   salary: string;
   posted: string;
@@ -16,6 +17,9 @@ interface Vacancy {
 }
 
 const VACANCIES: Vacancy[] = [
+  { id: 'v-211', title: 'Electrical Engineering Instructor', org: 'Technical Training Centre', district: 'Kampala', level: 'technical', type: 'Full-time', salary: 'UGX 1.8M/month', posted: 'Today', applicants: 0 },
+  { id: 'v-212', title: 'Tailoring Trainer', org: 'Vocational Skills Centre', district: 'Gulu', level: 'vocational', type: 'Part-time', salary: 'UGX 80,000/session', posted: 'Today', applicants: 0 },
+  { id: 'v-213', title: 'Teacher Education Lecturer', org: 'Teacher Training College', district: 'Wakiso', level: 'tertiary', type: 'Full-time', salary: 'UGX 2M/month', posted: 'Today', applicants: 0 },
   { id: 'v-201', title: 'A-Level Physics & Mathematics Teacher', org: 'Greenhill Academy', district: 'Kampala', level: 'secondary', type: 'Full-time', salary: 'UGX 2.4M–3.2M/month', posted: '2 days ago', applicants: 34 },
   { id: 'v-202', title: 'Nursery Teacher — Baby to Top Class', org: 'Bright Horizons Nursery, Ntinda', district: 'Kampala', level: 'nursery', type: 'Full-time', salary: 'UGX 1.2M–1.6M/month', posted: '3 days ago', applicants: 51 },
   { id: 'v-203', title: 'PLE Science & Maths Tutor (weekends)', org: 'St. Noa Covenant Primary', district: 'Wakiso', level: 'primary', type: 'Part-time', salary: 'UGX 250,000/weekend', posted: '4 days ago', applicants: 27 },
@@ -62,7 +66,7 @@ export default function Opportunities() {
       <div className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-stone-900/10 bg-paper-dim p-3 dark:border-white/10 dark:bg-night-soft">
         <Filter size={15} className="text-stone-400" />
         <div className="flex flex-wrap gap-1.5">
-          {(['all', 'nursery', 'primary', 'secondary', 'university'] as const).map((l) => (
+          {(['all', ...Object.keys(LEVEL_META) as Level[]] as const).map((l) => (
             <button key={l} onClick={() => setLevel(l)} aria-pressed={level === l} className={`rounded-lg px-3 py-1.5 text-[11px] font-bold capitalize transition ${level === l ? 'bg-pine-800 text-paper dark:bg-amber-glow dark:text-amber-950' : 'text-stone-600 hover:bg-white dark:text-stone-300 dark:hover:bg-white/5'}`}>{l === 'all' ? 'All levels' : l}</button>
           ))}
         </div>

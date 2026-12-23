@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, SlidersHorizontal, X, ChevronDown, Info, Check, Zap, Baby, BookOpen, Microscope, GraduationCap, BadgeCheck, Star, MapPin } from 'lucide-react';
-import { ALL_DISTRICTS, LEVEL_META, SUBJECTS, isBoosted, rankTeachers, type Level, type Teacher } from '../lib/data';
+import { Search, SlidersHorizontal, X, ChevronDown, Info, Check, Zap, BadgeCheck, Star, MapPin } from 'lucide-react';
+import { ALL_DISTRICTS, LEVEL_META, SUBJECTS, isBoosted, isLevel, rankTeachers, type Level, type TeacherSort } from '../lib/data';
+import { LEVEL_ICONS } from '../lib/levelIcons';
 import { useApp } from '../lib/store';
 import TeacherCard from '../components/TeacherCard';
 import { TeacherCardSkeleton } from '../components/Skeletons';
 
-const LEVEL_ICONS: Record<Level, typeof Baby> = { nursery: Baby, primary: BookOpen, secondary: Microscope, university: GraduationCap };
 const SORTS = [
   { id: 'rank', label: 'Best match (ranked)' },
   { id: 'rating', label: 'Highest rated' },
@@ -19,7 +19,8 @@ const SORTS = [
 export default function SearchPage() {
   const { allTeachers } = useApp();
   const [params, setParams] = useSearchParams();
-  const level = (params.get('level') as Level) || 'secondary';
+  const requestedLevel = params.get('level');
+  const level: Level = isLevel(requestedLevel) ? requestedLevel : 'secondary';
   const q = params.get('q') ?? '';
   const district = params.get('district') ?? '';
   const role = params.get('role') ?? '';
@@ -29,14 +30,25 @@ export default function SearchPage() {
   const minRating = Number(params.get('rating') ?? 0);
   const minExp = Number(params.get('exp') ?? 0);
   const boostedOnly = params.get('boosted') === '1';
-  const sort = (params.get('sort') as (typeof SORTS)[number]['id']) || 'rank';
+  const requestedSort = params.get('sort');
+  const sort: TeacherSort = SORTS.find((s) => s.id === requestedSort)?.id ?? 'rank';
 
   const [input, setInput] = useState(q);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [rankTip, setRankTip] = useState(false);
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(9);
+  const [rankingTime, setRankingTime] = useState(() => Date.now());
   const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const expiries = allTeachers.map((t) => t.boostedUntil ? Date.parse(t.boostedUntil) : 0)
+      .filter((time) => time > rankingTime);
+    if (!expiries.length) return;
+    const delay = Math.min(Math.min(...expiries) - Date.now() + 25, 2147483647);
+    const timer = window.setTimeout(() => setRankingTime(Date.now()), Math.max(0, delay));
+    return () => window.clearTimeout(timer);
+  }, [allTeachers, rankingTime]);
 
   // skeleton loaders on param change (Phase 1 requirement: skeletons everywhere)
   useEffect(() => {
@@ -97,14 +109,8 @@ export default function SearchPage() {
     if (minExp > 0) list = list.filter((t) => t.experience >= minExp);
     if (boostedOnly) list = list.filter(isBoosted);
 
-    switch (sort) {
-      case 'rating': return [...list].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
-      case 'experience': return [...list].sort((a, b) => b.experience - a.experience);
-      case 'reviews': return [...list].sort((a, b) => b.reviews - a.reviews);
-      case 'newest': return [...list].sort((a, b) => a.lastActiveDays - b.lastActiveDays);
-      default: return rankTeachers(list);
-    }
-  }, [allTeachers, level, q, district, subject, role, mode, status, minRating, minExp, boostedOnly, sort]);
+    return rankTeachers(list, sort, rankingTime);
+  }, [allTeachers, level, q, district, subject, role, mode, status, minRating, minExp, boostedOnly, sort, rankingTime]);
 
   const activeFilterCount = [district, subject, role, mode, status, minRating > 0 ? '1' : '', minExp > 0 ? '1' : '', boostedOnly ? '1' : ''].filter(Boolean).length;
   const clearAll = () => setParams({ level }, { replace: true });

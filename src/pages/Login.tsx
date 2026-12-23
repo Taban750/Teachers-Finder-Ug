@@ -5,7 +5,7 @@ import { useApp, type Role } from '../lib/store';
 import { SEED_TEACHERS } from '../lib/data';
 
 const DEMO_ACCOUNTS: { label: string; email: string; role: Role; level?: string; district?: string; organisation?: string; name: string }[] = [
-  { label: 'Teacher · Sarah Namuli', email: 'sarah.namuli@teacherfinder.ug', role: 'teacher', level: 'nursery', district: 'Kampala', name: 'Sarah Namuli' },
+  { label: 'Teacher · Sarah Namuli', email: 's.namuli@mail.com', role: 'teacher', level: 'nursery', district: 'Kampala', name: 'Sarah Namuli' },
   { label: 'Employer · Greenhill Academy', email: 'recruit@greenhill.ac.ug', role: 'employer', district: 'Kampala', organisation: 'Greenhill Academy', name: 'Greenhill Academy HR' },
   { label: 'Student / Parent', email: 'parent@nakato.family', role: 'student_parent', district: 'Wakiso', name: 'Maureen Nakato' },
   ...SEED_TEACHERS.filter((t) => t.mode !== 'In-person' && t.status !== 'unavailable').map((t) => ({

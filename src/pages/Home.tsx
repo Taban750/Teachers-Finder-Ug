@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Search, MapPin, ShieldCheck, Users, Star, BadgeCheck, ArrowRight, CheckCircle2, Quote, Sparkles, CreditCard, Video, FileText, TrendingUp, Zap, Baby, BookOpen, Microscope, GraduationCap } from 'lucide-react';
+import { Search, MapPin, ShieldCheck, Users, Star, BadgeCheck, ArrowRight, CheckCircle2, Quote, Sparkles, CreditCard, Video, FileText, TrendingUp, Zap } from 'lucide-react';
+import { LEVEL_ICONS } from '../lib/levelIcons';
 import { ALL_DISTRICTS, LEVEL_META, SCHOOLS, SEED_TEACHERS, TESTIMONIALS, type Level, fmtUGX } from '../lib/data';
 import { useApp } from '../lib/store';
 import TeacherCard from '../components/TeacherCard';
 import { getVerifiedEducatorCount } from '../lib/supabase';
 
-const LEVEL_ICONS: Record<Level, typeof Baby> = { nursery: Baby, primary: BookOpen, secondary: Microscope, university: GraduationCap };
 
 export default function Home() {
   const { feeSettings } = useApp();

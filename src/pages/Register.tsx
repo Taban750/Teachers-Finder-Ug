@@ -3,9 +3,10 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   School, User, HeartHandshake, Briefcase, GraduationCap, FileText, ShieldCheck,
-  Check, ArrowRight, ArrowLeft, Loader2, Smartphone, Baby, BookOpen, Microscope, Landmark, Ticket,
+  Check, ArrowRight, ArrowLeft, Loader2, Smartphone, Landmark, Ticket,
 } from 'lucide-react';
-import { ALL_DISTRICTS } from '../lib/data';
+import { ALL_DISTRICTS, LEVEL_META, type Level } from '../lib/data';
+import { LEVEL_ICONS } from '../lib/levelIcons';
 import { useApp, type Role } from '../lib/store';
 import PaymentModal from '../components/PaymentModal';
 
@@ -19,12 +20,9 @@ const ROLES: { id: Role; label: string; desc: string; icon: typeof GraduationCap
   { id: 'intern_volunteer', label: 'Intern / Volunteer', desc: 'Education graduates seeking placement or volunteering', icon: Briefcase, audience: 'For educators' },
   { id: 'teacher', label: 'University Lecturer', desc: 'Lecturer or academic educator seeking teaching opportunities', icon: Landmark, audience: 'For educators' },
 ];
-const TEACHING_LEVELS = [
-  { value: 'nursery', label: 'Nursery', icon: Baby },
-  { value: 'primary', label: 'Primary', icon: BookOpen },
-  { value: 'secondary', label: 'Secondary', icon: Microscope },
-  { value: 'university', label: 'University', icon: Landmark },
-];
+const TEACHING_LEVELS = (Object.keys(LEVEL_META) as Level[]).map((value) => ({
+  value, label: LEVEL_META[value].short, icon: LEVEL_ICONS[value],
+}));
 
 const TNC: Record<string, string[]> = {
   educator: [
@@ -110,6 +108,7 @@ export default function Register() {
         name: form.name.trim(), email: form.email.trim().toLowerCase(), phone: form.phone.trim(),
         username: form.username.trim().toLowerCase(), role,
         level: isEducator ? form.level : undefined,
+        subjects: isEducator ? form.subjects.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
         district: form.district,
         organisation: role === 'employer' ? form.organisation.trim() : undefined,
       });
@@ -279,6 +278,8 @@ export default function Register() {
                           <button key={value} type="button" onClick={() => setForm({ ...form, level: value })} aria-pressed={form.level === value} className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-[10.5px] font-bold transition ${form.level === value ? 'border-pine-600 bg-pine-800 text-paper dark:border-amber-glow dark:bg-amber-glow dark:text-amber-950' : 'border-stone-900/12 dark:border-white/12'}`}><Icon size={16} />{label}</button>
                         ))}
                       </div>
+                      <label className="label-base mt-3" htmlFor="r-subjects">Subjects or skills</label>
+                      <input id="r-subjects" required className="input-base" value={form.subjects} onChange={(e) => setForm({ ...form, subjects: e.target.value })} placeholder="Separate subjects with commas" />
                     </div>
                   )}
                   <div className="sm:col-span-2">
