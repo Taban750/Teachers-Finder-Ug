@@ -6,16 +6,16 @@ import { fmtUGX } from '../lib/data';
 export default function HowItWorks() {
   const { feeSettings } = useApp();
   const employerSteps = [
-    { icon: Search, title: 'Search by level & subject', text: 'Pick Nursery, Primary, Secondary or University — search is isolated per level, so results are never mixed. Filter by district, subject, experience, mode, availability and rating.' },
-    { icon: SlidersHorizontal, title: 'Shortlist verified educators', text: 'Every profile carries verified badges, completeness scores and ranked reviews. Tap the heart to build your shortlist — schools average 4.2 shortlisted candidates per vacancy.' },
-    { icon: Video, title: 'Meet on a recorded call', text: 'Propose a slot in-platform. The educator confirms, you both join the recorded room, and the recording stays private between you, them and platform admins.' },
+    { icon: Search, title: 'Search by level & subject', text: "Pick Nursery, Primary, Secondary or University, search is isolated per level, so results are never mixed. Filter by district, subject, experience, mode, availability and rating." },
+    { icon: SlidersHorizontal, title: 'Shortlist verified educators', text: "Every profile carries verified badges, completeness scores and ranked reviews. Tap the heart to build your shortlist, schools average 4.2 shortlisted candidates per vacancy." },
+    { icon: Video, title: 'Meet on a recorded call', text: "Propose a slot in platform. The educator confirms, you both join the recorded room, and the recording stays private between you, them and platform admins." },
     { icon: LockKeyhole, title: 'Unlock & appoint', text: `Pay ${fmtUGX(feeSettings.unlockFee)} to permanently unlock their phone and email. Interview, check references, appoint — that's it.` },
   ];
   const educatorSteps = [
-    { icon: FileText, title: 'Register for UGX 10,000', text: 'Choose Teacher, Private Tutor or Intern — verify your phone by OTP, pay the one-time fee, and your account activates instantly.' },
-    { icon: ShieldCheck, title: 'Build & verify', text: 'Upload your ID and certificates, complete the multi-step profile with autosave, and let our Kampala desk verify you within 24–48 hours for the blue badge.' },
+    { icon: FileText, title: 'Register for UGX 10,000', text: "Choose Teacher, Private Tutor or Intern, verify your phone by OTP, pay the one time fee, and your account activates instantly." },
+    { icon: ShieldCheck, title: 'Build & verify', text: "Upload your ID and certificates, complete the multi step profile with autosave, and let our Kampala desk verify you within 24,48 hours for the blue badge." },
     { icon: Star, title: 'Get discovered', text: 'Strong completeness, ratings and fresh activity move you up the ranking. Want the top spot? Boost your profile from UGX 11,100 for a full week of visibility.' },
-    { icon: MessageSquare, title: 'Interview, get hired', text: 'Receive recorded-interview requests from real schools and parents, chat in-platform, and get reviewed after every completed engagement.' },
+    { icon: MessageSquare, title: 'Interview, get hired', text: "Receive recorded interview requests from real schools and parents, chat in platform, and get reviewed after every completed engagement." },
   ];
   const flow = (steps: typeof employerSteps, label: string) => (
     <div>
@@ -38,7 +38,7 @@ export default function HowItWorks() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">How it works</p>
-      <h1 className="mt-2 max-w-2xl font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">Hire with evidence,<br />in about a week.</h1>
+      <h1 className="mt-2 max-w-2xl font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">From first search to a great connection</h1>
       <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-stone-600 dark:text-stone-300">No blind hiring. No lost phone numbers in WhatsApp groups. A structured, recorded, affordable path from “we need a teacher” to “welcome to the department.”</p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
@@ -50,7 +50,7 @@ export default function HowItWorks() {
       <div className="mt-12 grid gap-6 lg:grid-cols-12">
         <div className="card-surface rounded-3xl p-6 lg:col-span-7">
           <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><Zap size={12} /> Transparent ranking</p>
-          <h2 className="mt-2 font-display text-2xl font-black">The five signals that order search results</h2>
+          <h2 className="mt-2 font-display text-2xl font-black">How search results are ranked</h2>
           <ol className="mt-4 space-y-2 text-[12.5px]">
             {[['Active visibility boost', 'Paid Spotlight / Momentum / Term Pass — always labelled Boosted, never hidden. Boosts do not guarantee employment; they simply surface your profile to more schools, parents and employers actively searching for vacancies.', '1000'], ['Availability status', 'Available now beats open-to-offers beats not seeking', '240 / 130 / 0'], ['Profile completeness', 'Photo, bio, certificates, subjects, current school, languages', '×1.6 per %'], ['Rating & reputation', 'Average star rating plus review volume, anti-gaming weighted', '×34 per star'], ['Recent activity', 'Signed in today ranks above dormant profiles', 'up to +40']].map(([signal, desc, weight], i) => (
               <li key={signal as string} className="flex items-center gap-3 rounded-xl border border-stone-900/8 bg-paper p-3 dark:border-white/8 dark:bg-night-soft">
@@ -65,7 +65,7 @@ export default function HowItWorks() {
           <div className="card-surface rounded-3xl p-6">
             <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><CreditCard size={12} /> Simple fees</p>
             <ul className="mt-3 space-y-2 text-[12.5px]">
-              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Registration (one-time)</span><strong className="font-mono">UGX {feeSettings.registrationFee.toLocaleString('en-UG')} one-time fee</strong></li>
+              <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Registration (one time)</span><strong className="font-mono">UGX {feeSettings.registrationFee.toLocaleString('en-UG')} one time fee</strong></li>
               <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Contact unlock (per educator, forever)</span><strong className="font-mono">UGX {feeSettings.unlockFee.toLocaleString('en-UG')} per educator</strong></li>
               <li className="flex items-center justify-between border-b border-stone-900/8 pb-2 dark:border-white/8"><span>Visibility boost · 7 / 30 / 90 days</span><strong className="font-mono">UGX 11,100 · UGX 37,000 · UGX 92,500</strong></li>
               <li className="flex items-center justify-between"><span>Browsing and reviewing</span><strong className="font-mono text-emerald-600 dark:text-emerald-400">FREE</strong></li>
@@ -74,7 +74,7 @@ export default function HowItWorks() {
           </div>
           <div className="rounded-3xl border border-sky-600/25 bg-sky-50 p-5 text-[12px] leading-relaxed text-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
             <p className="flex items-center gap-2 font-black"><ShieldCheck size={15} /> Why recorded interviews?</p>
-            <p className="mt-1">Uganda's Education ministry encourages due diligence in hiring. Our recorded room means panels can re-watch answers, boards can ratify remotely, and both sides know exactly what was said — stored privately for 180 days, then permanently auto-deleted.</p>
+            <p className="mt-1">Uganda's Education ministry encourages due diligence in hiring. Our recorded room means panels can re watch answers, boards can ratify remotely, and both sides know exactly what was said, stored privately for 180 days, then permanently auto deleted.</p>
           </div>
         </div>
       </div>

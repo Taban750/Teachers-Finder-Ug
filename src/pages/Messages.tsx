@@ -52,7 +52,7 @@ export default function Messages() {
             })}
             {threads.length === 0 && (
               <div className="p-8 text-center">
-                <p className="text-[12px] text-stone-500">No conversations yet. Message an educator from their profile — unlocking a contact isn't required to chat, only scheduling text is allowed.</p>
+                <p className="text-[12px] text-stone-500">No conversations yet. Message an educator from their profile, unlocking a contact isn't required to chat, only scheduling text is allowed.</p>
                 <Link to="/search" className="btn-primary mt-4 !py-2.5 text-[11.5px]">Find educators</Link>
               </div>
             )}
@@ -80,7 +80,7 @@ export default function Messages() {
                 ))}
               </div>
               <div className="border-t border-stone-900/8 bg-white px-4 py-3 dark:border-white/8 dark:bg-night-card">
-                <p className="flex items-center justify-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-stone-400"><ShieldCheck size={10} /> Send contact details from an unlocked profile — not in this thread</p>
+                <p className="flex items-center justify-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-stone-400"><ShieldCheck size={10} /> Send contact details from an unlocked profile, not in this thread</p>
                 <Link to={`/teacher/${activeTeacher.id}`} className="btn-primary mt-2 w-full !py-2.5 text-[12px]">Continue on {activeTeacher.name.split(' ')[0]}'s profile</Link>
               </div>
             </div>
@@ -91,7 +91,7 @@ export default function Messages() {
       </div>
 
       {/* retention note */}
-      <p className="mt-4 flex items-center gap-2 text-[10px] font-semibold text-stone-400"><Trash2 size={11} /> Threads older than 180 days are auto-purged with interview recordings · Messages are never used for advertising · Reports reviewed by the trust & safety desk within 24h</p>
+      <p className="mt-4 flex items-center gap-2 text-[10px] font-semibold text-stone-400"><Trash2 size={11} /> Threads older than 180 days are auto purged with interview recordings · Messages are never used for advertising · Reports reviewed by the trust & safety desk within 24h</p>
     </div>
   );
 }

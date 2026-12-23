@@ -90,7 +90,7 @@ const DEFAULT_STATE: AppState = {
   messages: {
     't-005': [
       { id: 'm1', from: 'teacher', text: 'Hello! Thanks for your interest. I saw your interview request for the Mathematics position at your school.', ts: new Date(Date.now() - 864e5).toISOString() },
-      { id: 'm2', from: 'me', text: 'Hi David, yes — the panel is keen. Are you free to propose a slot for next week?', ts: new Date(Date.now() - 860e5).toISOString() },
+      { id: 'm2', from: 'me', text: "Hi David, yes, the panel is keen. Are you free to propose a slot for next week?", ts: new Date(Date.now() - 860e5).toISOString() },
       { id: 'm3', from: 'teacher', text: 'I have proposed Thursday 10:00 and Friday 14:30. Both are fine for me. Looking forward to meeting the panel.', ts: new Date(Date.now() - 800e5).toISOString() },
     ],
   },
@@ -340,7 +340,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const fee = state.feeSettings.unlockFee;
     const payment = makePayment(state.user, `Contact unlock · ${teacher.name}`, fee, method);
     dispatch({ type: 'UNLOCK', teacherId: teacher.id, payment });
-    toast('success', 'Contact unlocked — forever', `${teacher.name}'s phone and email are now visible on their profile.`);
+    toast('success', "Contact unlocked, forever", `${teacher.name}'s phone and email are now visible on their profile.`);
     return true;
   }, [state.feeSettings.unlockFee, state.unlocked, state.user, toast]);
 
@@ -405,7 +405,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const reviewMeeting = useCallback((id: string, teacherId: string, rating: number, text: string) => {
     dispatch({ type: 'ADD_REVIEW', teacherId, rating, text });
     dispatch({ type: 'UPDATE_MEETING', id, patch: { status: 'reviewed' } });
-    toast('success', 'Review published', 'Thank you — your review helps other schools and parents hire with confidence.');
+    toast('success', 'Review published', "Thank you, your review helps other schools and parents hire with confidence.");
   }, [toast]);
 
   // Messaging guard: scheduling only — no emails, phones, or URLs (Phase 5)

@@ -25,17 +25,17 @@ export default function About() {
         <div className="absolute inset-0 bg-gradient-to-r from-pine-950/90 to-pine-950/20" />
         <div className="relative mx-auto max-w-7xl px-4">
           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-glow">About us</p>
-          <h1 className="mt-2 max-w-3xl font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">We believe every Ugandan learner deserves a verified, caring teacher.</h1>
-          <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-pine-100">Online Teacher Finder UG is Uganda's most trusted educator marketplace — connecting nursery, primary, secondary and university classrooms with ID-verified teachers, tutors and lecturers since 2019.</p>
+          <h1 className="mt-2 max-w-3xl font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">Connecting Uganda with educators who care</h1>
+          <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-pine-100">Online Teacher Finder UG is Uganda's most trusted educator marketplace, connecting nursery, primary, secondary and university classrooms with ID verified teachers, tutors and lecturers since 2019.</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14">
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { icon: Target, title: 'Our mission', text: 'Make excellent teaching talent visible and hireable everywhere in Uganda — from Kampala classrooms to Kasese community schools.' },
-            { icon: Eye, title: 'Our vision', text: 'A Uganda where no school or parent ever has to hire a teacher blind — where every hire starts with evidence: verified documents, recorded interviews and real reviews.' },
-            { icon: ShieldCheck, title: 'Our promise', text: 'Every educator ID-checked. Every contact unlock permanent. Every interview recorded and private. Every shilling accounted for.' },
+            { icon: Target, title: 'Our mission', text: "Make excellent teaching talent visible and hireable everywhere in Uganda, from Kampala classrooms to Kasese community schools." },
+            { icon: Eye, title: 'Our vision', text: "A Uganda where no school or parent ever has to hire a teacher blind, where every hire starts with evidence: verified documents, recorded interviews and real reviews." },
+            { icon: ShieldCheck, title: 'Our promise', text: "Every educator ID checked. Every contact unlock permanent. Every interview recorded and private. Every shilling accounted for." },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="card-surface rounded-3xl p-6">
               <Icon size={26} className="text-pine-600 dark:text-amber-glow" />
@@ -47,7 +47,7 @@ export default function About() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-3xl font-black tracking-tight">The numbers behind the mission</h2>
+            <h2 className="font-display text-3xl font-black tracking-tight">Our community at a glance</h2>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[['9,800+', 'verified educators'], ['1,687', 'schools & organisations'], ['30,000+', 'lifetime connections'], ['134', 'districts covered'], ['4.8★', 'average educator rating'], ['92%', 'schools re-hire through us']].map(([n, l]) => (
                 <div key={l} className="rounded-2xl border border-stone-900/10 bg-paper-dim p-4 dark:border-white/10 dark:bg-night-soft">
@@ -56,16 +56,16 @@ export default function About() {
                 </div>
               ))}
             </div>
-            <h2 className="mt-8 font-display text-xl font-bold">Our journey</h2>
+            <h2 className="mt-8 font-display text-xl font-bold">Our story</h2>
             <ol className="mt-3 border-l-2 border-pine-200 pl-5 dark:border-pine-800">
               {MILESTONES.map((m) => (
-                <li key={m.y} className="relative pb-4 text-[12.5px]"><span className="absolute -left-[26.5px] top-1 h-3 w-3 rounded-full border-2 border-pine-600 bg-paper dark:bg-night" /><strong className="font-mono text-[11px] text-pine-700 dark:text-amber-glow">{m.y}</strong> — {m.t}</li>
+                <li key={m.y} className="relative pb-4 text-[12.5px]"><span className="absolute -left-[26.5px] top-1 h-3 w-3 rounded-full border-2 border-pine-600 bg-paper dark:bg-night" /><strong className="font-mono text-[11px] text-pine-700 dark:text-amber-glow">{m.y}</strong>, {m.t}</li>
               ))}
             </ol>
           </div>
 
           <div>
-            <h2 className="font-display text-3xl font-black tracking-tight">The team</h2>
+            <h2 className="font-display text-3xl font-black tracking-tight">Meet the team</h2>
             <div className="mt-5 space-y-3">
               {TEAM.map((p) => (
                 <div key={p.name} className="flex items-start gap-4 rounded-2xl border border-stone-900/10 bg-white p-4 dark:border-white/10 dark:bg-night-card">
@@ -80,7 +80,7 @@ export default function About() {
             </div>
             <div className="mt-5 rounded-2xl border border-amber-glow/40 bg-amber-glow/10 p-5">
               <p className="flex items-center gap-2 font-display text-base font-bold"><HeartHandshake size={18} /> Partner with us</p>
-              <p className="mt-1 text-[12px] leading-relaxed">District education offices, teacher colleges and education NGOs — let's put your educators in front of every school in your district.</p>
+              <p className="mt-1 text-[12px] leading-relaxed">District education offices, teacher colleges and education NGOs, let's put your educators in front of every school in your district.</p>
               <Link to="/contact" className="btn-primary mt-3 !py-2 text-[11.5px]">Talk to partnerships <ArrowRight size={13} /></Link>
             </div>
           </div>
@@ -88,11 +88,11 @@ export default function About() {
 
         <div className="mt-12 flex flex-col items-center rounded-3xl border border-stone-900/10 bg-pine-950 px-6 py-12 text-center text-paper dark:border-white/10">
           <Users size={30} className="text-amber-glow" />
-          <h2 className="mt-3 font-display text-3xl font-black">Ready to meet your next educator?</h2>
+          <h2 className="mt-3 font-display text-3xl font-black">Find your next teaching connection</h2>
           <p className="mt-2 max-w-md text-[13px] text-pine-200">Join free to browse, register for UGX 10,000 to get listed or unlock interview leads, and hire with evidence.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link to="/search" className="btn-amber">Browse educators <ArrowRight size={15} /></Link>
-            <Link to="/register" className="rounded-xl border border-white/30 px-5 py-3 text-[13px] font-bold text-paper hover:bg-white/10"><BadgeCheck size={15} className="mr-1.5 inline" />Register — UGX 10,000</Link>
+            <Link to="/register" className="rounded-xl border border-white/30 px-5 py-3 text-[13px] font-bold text-paper hover:bg-white/10"><BadgeCheck size={15} className="mr-1.5 inline" />Register, UGX 10,000</Link>
           </div>
           <p className="mt-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-pine-300"><MapPin size={11} /> Plot 14 Ntinda Complex · Kampala · Uganda</p>
         </div>

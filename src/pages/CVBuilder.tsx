@@ -102,7 +102,7 @@ export default function CVBuilder() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 font-display text-2xl font-black tracking-tight"><FileText size={22} /> CV & Profile Builder</h1>
-          <p className="mt-1 text-[12px] text-stone-500">Phase 2 · Multi-step · autosaves as you type · completeness drives your search ranking.</p>
+          <p className="mt-1 text-[12px] text-stone-500">Phase 2 · Multi step · autosaves as you type · completeness drives your search ranking.</p>
         </div>
         <div className="flex items-center gap-2">
           {savedAt && <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400"><Save size={12} /> Autosaved {savedAt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span>}
@@ -138,8 +138,8 @@ export default function CVBuilder() {
             {tab === 'personal' && (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2"><label className="label-base" htmlFor="cv-name">Full name *</label><input id="cv-name" className="input-base" value={form.fullName} onChange={(e) => set('fullName', e.target.value)} placeholder="Sarah Namuli" /></div>
-                <div className="sm:col-span-2"><label className="label-base" htmlFor="cv-head">Professional headline *</label><input id="cv-head" className="input-base" value={form.headline} onChange={(e) => set('headline', e.target.value)} placeholder="Lead ECD Teacher · Phonics & play-led learning · 8 yrs" /></div>
-                <div className="sm:col-span-2"><label className="label-base" htmlFor="cv-bio">Professional bio * <span className="font-normal normal-case text-stone-400">({form.bio.trim().length}/40 min chars)</span></label><textarea id="cv-bio" className="input-base min-h-[96px] resize-y" value={form.bio} onChange={(e) => set('bio', e.target.value)} placeholder="3–4 sentences: your teaching philosophy, age groups, signature results, and what makes learners love your lessons…" /></div>
+                <div className="sm:col-span-2"><label className="label-base" htmlFor="cv-head">Professional headline *</label><input id="cv-head" className="input-base" value={form.headline} onChange={(e) => set('headline', e.target.value)} placeholder="Lead ECD Teacher · Phonics & play led learning · 8 yrs" /></div>
+                <div className="sm:col-span-2"><label className="label-base" htmlFor="cv-bio">Professional bio * <span className="font-normal normal-case text-stone-400">({form.bio.trim().length}/40 min chars)</span></label><textarea id="cv-bio" className="input-base min-h-[96px] resize-y" value={form.bio} onChange={(e) => set('bio', e.target.value)} placeholder="3,4 sentences: your teaching philosophy, age groups, signature results, and what makes learners love your lessons…" /></div>
                 <div>
                   <label className="label-base" htmlFor="cv-level">Level you teach *</label>
                   <select id="cv-level" className="input-base" value={form.level} onChange={(e) => set('level', e.target.value as Level)}>
@@ -154,7 +154,7 @@ export default function CVBuilder() {
                 </div>
                 <div>
                   <label className="label-base" htmlFor="cv-exp">Experience *</label>
-                  <input id="cv-exp" className="input-base" value={form.experience} onChange={(e) => set('experience', e.target.value)} placeholder="8 years — 3 schools in Kampala" />
+                  <input id="cv-exp" className="input-base" value={form.experience} onChange={(e) => set('experience', e.target.value)} placeholder="8 years, 3 schools in Kampala" />
                 </div>
                 <div>
                   <span className="label-base">Teaching mode</span>
@@ -172,28 +172,28 @@ export default function CVBuilder() {
             )}
             {tab === 'education' && (
               <div className="grid gap-4">
-                <div><label className="label-base" htmlFor="cv-edu1">Highest qualification *</label><input id="cv-edu1" className="input-base" value={form.education1} onChange={(e) => set('education1', e.target.value)} placeholder="Bachelor of Science with Education — Makerere University" /></div>
+                <div><label className="label-base" htmlFor="cv-edu1">Highest qualification *</label><input id="cv-edu1" className="input-base" value={form.education1} onChange={(e) => set('education1', e.target.value)} placeholder="Bachelor of Science with Education, Makerere University" /></div>
                 <div><label className="label-base" htmlFor="cv-inst">Institution & year</label><div className="grid grid-cols-3 gap-3"><input className="input-base col-span-2" value={form.institution} onChange={(e) => set('institution', e.target.value)} placeholder="Kyambogo University" aria-label="Institution" /><input id="cv-year" className="input-base" value={form.year1} onChange={(e) => set('year1', e.target.value)} placeholder="2018" aria-label="Year graduated" inputMode="numeric" /></div></div>
-                <div><label className="label-base" htmlFor="cv-edu2">Second qualification / training</label><input id="cv-edu2" className="input-base" value={form.education2} onChange={(e) => set('education2', e.target.value)} placeholder="Diploma in Primary Teacher Education — NTC Kakoba" /></div>
-                <div className="rounded-2xl border border-sky-600/25 bg-sky-50 p-4 text-[11px] leading-relaxed text-sky-900 dark:bg-sky-950/30 dark:text-sky-200"><p className="font-black">Verification pipeline (Phase 2)</p><p className="mt-0.5">Save & publish, then a Kampala desk officer verifies your certificates against UNEB/NCHE records within 24–48h. Verified profiles get the blue badge and rank above unverified ones.</p></div>
+                <div><label className="label-base" htmlFor="cv-edu2">Second qualification / training</label><input id="cv-edu2" className="input-base" value={form.education2} onChange={(e) => set('education2', e.target.value)} placeholder="Diploma in Primary Teacher Education, NTC Kakoba" /></div>
+                <div className="rounded-2xl border border-sky-600/25 bg-sky-50 p-4 text-[11px] leading-relaxed text-sky-900 dark:bg-sky-950/30 dark:text-sky-200"><p className="font-black">Verification pipeline (Phase 2)</p><p className="mt-0.5">Save & publish, then a Kampala desk officer verifies your certificates against UNEB/NCHE records within 24,48h. Verified profiles get the blue badge and rank above unverified ones.</p></div>
               </div>
             )}
             {tab === 'experience' && (
               <div className="grid gap-4">
-                <div><label className="label-base" htmlFor="cv-role1">Most recent role *</label><input id="cv-role1" className="input-base" value={form.role1} onChange={(e) => set('role1', e.target.value)} placeholder="Senior Primary Teacher · P5–P7" /></div>
+                <div><label className="label-base" htmlFor="cv-role1">Most recent role *</label><input id="cv-role1" className="input-base" value={form.role1} onChange={(e) => set('role1', e.target.value)} placeholder="Senior Primary Teacher · P5,P7" /></div>
                 <div><label className="label-base" htmlFor="cv-school1">Previous school / institution</label><input id="cv-school1" className="input-base" value={form.school1} onChange={(e) => set('school1', e.target.value)} placeholder="St. Mary's Combined, Namirembe" /></div>
-                <div><label className="label-base" htmlFor="cv-ach">Signature achievement *</label><input id="cv-ach" className="input-base" value={form.achievement1} onChange={(e) => set('achievement1', e.target.value)} placeholder="14 learners under my care sat PLE aggregate 4 or better (2023–2025)" /></div>
+                <div><label className="label-base" htmlFor="cv-ach">Signature achievement *</label><input id="cv-ach" className="input-base" value={form.achievement1} onChange={(e) => set('achievement1', e.target.value)} placeholder="14 learners under my care sat PLE aggregate 4 or better (2023,2025)" /></div>
                 <div><label className="label-base" htmlFor="cv-avail">Availability & notice period</label><input id="cv-avail" className="input-base" value={form.availability} onChange={(e) => set('availability', e.target.value)} placeholder="Available from January 2027 · 30 days notice" /></div>
                 <div><label className="label-base" htmlFor="cv-current-school">Current school taught <span className="font-normal text-stone-500">(optional)</span></label><input id="cv-current-school" className="input-base" value={form.currentSchool} onChange={(e) => set('currentSchool', e.target.value)} placeholder="Enter your current school or institution" /></div>
               </div>
             )}
             {tab === 'skills' && (
               <div className="grid gap-4">
-                <div><label className="label-base" htmlFor="cv-skills">Skills & tools</label><input id="cv-skills" className="input-base" value={form.skills} onChange={(e) => set('skills', e.target.value)} placeholder="Phonics-based literacy, activity-based science, classroom management, Google Classroom, Excel-based record keeping" /></div>
+                <div><label className="label-base" htmlFor="cv-skills">Skills & tools</label><input id="cv-skills" className="input-base" value={form.skills} onChange={(e) => set('skills', e.target.value)} placeholder="Phonics based literacy, activity based science, classroom management, Google Classroom, Excel based record keeping" /></div>
                 <div><label className="label-base" htmlFor="cv-ref">Referee (name, role, phone)</label><input id="cv-ref" className="input-base" value={form.reference} onChange={(e) => set('reference', e.target.value)} placeholder="Headteacher Robinah Kintu · St. Mary's Namirembe · 0772 000 111" /></div>
                 <div className="rounded-2xl border border-stone-900/10 bg-paper-dim p-4 text-[11px] leading-relaxed text-stone-600 dark:border-white/10 dark:bg-night-soft dark:text-stone-300">
                   <p className="font-black uppercase tracking-wide text-stone-500">Your private contact stays private</p>
-                  <p className="mt-1">These details live in your private contact table (Phase 2) — only schools and parents who pay the UGX 10,000 unlock fee ever see your phone and email. Your CV public view always shows "Contact unlocked via Teacher Finder UG".</p>
+                  <p className="mt-1">These details live in your private contact table (Phase 2), only schools and parents who pay the UGX 10,000 unlock fee ever see your phone and email. Your CV public view always shows "Contact unlocked via Teacher Finder UG".</p>
                 </div>
               </div>
             )}
@@ -266,7 +266,7 @@ export default function CVBuilder() {
                   <p className="mt-3 text-center text-[9px] text-stone-600">{form.district}, Uganda · {form.languages.join(' · ')} · {form.experience}</p>
                   <p className="mt-4 font-serif text-[10.5px] font-bold uppercase tracking-[0.14em]">Research Interest & Profile</p><p className="mt-1 text-[9.5px] leading-relaxed">{form.bio || 'Bio preview…'}</p>
                   <p className="mt-4 font-serif text-[10.5px] font-bold uppercase tracking-[0.14em]">Education</p><ul className="mt-1 list-disc pl-5 text-[9.5px]"><li>{form.education1}</li>{form.education2 && <li>{form.education2}</li>}</ul>
-                  <p className="mt-4 font-serif text-[10.5px] font-bold uppercase tracking-[0.14em]">Teaching Experience</p><p className="mt-1 text-[9.5px] font-semibold">{form.role1 || 'Role'} — {form.school1 || 'Institution'}</p><p className="text-[9px] text-stone-600">{form.experience}</p>{form.currentSchool && <p className="mt-1 text-[9px] text-stone-600">Currently teaching at: {form.currentSchool}</p>}{form.achievement1 && <p className="mt-1 text-[9px]">{form.achievement1}</p>}
+                  <p className="mt-4 font-serif text-[10.5px] font-bold uppercase tracking-[0.14em]">Teaching Experience</p><p className="mt-1 text-[9.5px] font-semibold">{form.role1 || 'Role'}, {form.school1 || 'Institution'}</p><p className="text-[9px] text-stone-600">{form.experience}</p>{form.currentSchool && <p className="mt-1 text-[9px] text-stone-600">Currently teaching at: {form.currentSchool}</p>}{form.achievement1 && <p className="mt-1 text-[9px]">{form.achievement1}</p>}
                   <p className="mt-4 font-serif text-[10.5px] font-bold uppercase tracking-[0.14em]">Subjects & Methods</p><p className="mt-1 text-[9.5px]">{form.subjects.join(' · ')}</p>
                   {form.reference && <><p className="mt-4 font-serif text-[10.5px] font-bold uppercase tracking-[0.14em]">Reference</p><p className="mt-1 text-[9px]">{form.reference}</p></>}
                 </div>

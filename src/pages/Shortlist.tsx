@@ -84,7 +84,7 @@ export default function Shortlist() {
         onPaid={(method) => unlockFor && unlockContact(unlockFor, method)}
       />
       {!activated && (
-        <p className="mt-4 flex items-center gap-1.5 text-[10.5px] font-semibold text-amber-700 dark:text-amber-400"><Lock size={12} /> Unlocks require an activated account — complete registration from the Overview tab.</p>
+        <p className="mt-4 flex items-center gap-1.5 text-[10.5px] font-semibold text-amber-700 dark:text-amber-400"><Lock size={12} /> Unlocks require an activated account, complete registration from the Overview tab.</p>
       )}
     </div>
   );

@@ -33,7 +33,7 @@ export default function AdminLayout() {
       timer = window.setTimeout(() => {
         sessionStorage.removeItem('otf-admin-gate');
         setUnlocked(false);
-        toast('warning', 'Admin portal locked', 'Idle for 10 minutes — re-authenticate to continue.');
+        toast('warning', 'Admin portal locked', "Idle for 10 minutes, re authenticate to continue.");
       }, 10 * 60 * 1000);
     };
     ['mousemove', 'keydown', 'click', 'scroll'].forEach((e) => window.addEventListener(e, reset, { passive: true }));
@@ -74,7 +74,7 @@ export default function AdminLayout() {
         <div className="card-surface w-full max-w-md rounded-3xl p-8">
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-pine-950 text-amber-glow"><ShieldCheck size={30} /></span>
           <h1 className="mt-4 text-center font-display text-2xl font-black tracking-tight">Admin Portal</h1>
-          <p className="mt-1 text-center font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-stone-500">Hidden route · /admin · IP-logged</p>
+          <p className="mt-1 text-center font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-stone-500">Hidden route · /admin · IP logged</p>
           {stage === 'password' ? (
             <form onSubmit={submitPassword} className="mt-6">
               <label className="label-base" htmlFor="admin-pass">Admin password</label>

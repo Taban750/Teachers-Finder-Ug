@@ -97,7 +97,7 @@ export default function Settings() {
       {/* DPPA rights */}
       <section className="mt-4 rounded-3xl border border-sky-600/30 bg-sky-50 p-6 dark:bg-sky-950/25" aria-labelledby="set-dppa">
         <h2 id="set-dppa" className="flex items-center gap-2 font-display text-[16px] font-bold text-sky-900 dark:text-sky-300"><Globe size={17} /> Your DPPA 2019 rights</h2>
-        <p className="mt-1.5 text-[11.5px] leading-relaxed text-sky-900/90 dark:text-sky-200/90">You control your data. Export a machine-readable archive, or delete your account entirely — both free of charge.</p>
+        <p className="mt-1.5 text-[11.5px] leading-relaxed text-sky-900/90 dark:text-sky-200/90">You control your data. Export a machine readable archive, or delete your account entirely, both free of charge.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <a href="mailto:dataprivacy@teacherfinder.ug?subject=Data%20export" className="flex items-center gap-1.5 rounded-xl border border-sky-700/40 bg-white px-4 py-2.5 text-[11.5px] font-bold text-sky-900 transition hover:shadow dark:bg-sky-950 dark:text-sky-200"><Download size={14} /> Export my data</a>
           <a href="mailto:dataprivacy@teacherfinder.ug?subject=Account%20deletion" className="flex items-center gap-1.5 rounded-xl border border-red-400/50 bg-white px-4 py-2.5 text-[11.5px] font-bold text-red-700 transition hover:shadow dark:bg-red-950/60 dark:text-red-300"><Trash2 size={14} /> Delete my account</a>

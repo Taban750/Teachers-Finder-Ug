@@ -45,8 +45,8 @@ export default function Dashboard() {
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex flex-col items-start gap-3 rounded-3xl border-2 border-amber-glow bg-amber-glow/15 p-5 sm:flex-row sm:items-center">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-glow text-amber-950"><Lock size={22} /></span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-[16px] font-black">Activate your account — one-time UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</p>
-            <p className="text-[11.5px] leading-snug text-stone-600 dark:text-stone-300">Your OTP is verified but payment hasn't landed yet. Full access — search results, contact unlocks, interviews — unlocks the moment your MTN/Airtel or card payment clears.</p>
+            <p className="font-display text-[16px] font-black">Activate your account, one time UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</p>
+            <p className="text-[11.5px] leading-snug text-stone-600 dark:text-stone-300">Your OTP is verified but payment hasn't landed yet. Full access, search results, contact unlocks, interviews, unlocks the moment your MTN/Airtel or card payment clears.</p>
           </div>
           <button onClick={() => setPayOpen(true)} className="btn-amber shrink-0 !py-3"><CreditCard size={16} /> Pay UGX {feeSettings.registrationFee.toLocaleString('en-UG')} now</button>
         </motion.div>
@@ -58,7 +58,7 @@ export default function Dashboard() {
         <div className="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-7">
           <Avatar name={user?.name ?? 'You'} hue={200} size={72} />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-black tracking-tight">Jambo, {user?.name.split(' ')[0]} 👋</h1>
+            <h1 className="font-display text-2xl font-black tracking-tight">Welcome, {user?.name.split(' ')[0]} 👋</h1>
             <p className="mt-1 text-[12px] text-stone-600 dark:text-stone-300">{activated ? 'Your account is fully active. Here is what is happening across your hiring pipeline.' : 'Almost there — complete activation to go live.'}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               <span className="chip capitalize">{user?.role.replace('_', ' ')}</span>
@@ -91,7 +91,7 @@ export default function Dashboard() {
       <div className="mt-5 grid gap-5 xl:grid-cols-2">
         {/* pipeline / next steps */}
         <section className="card-surface rounded-3xl p-6" aria-labelledby="steps-h">
-          <h2 id="steps-h" className="flex items-center gap-2 font-display text-lg font-bold"><TrendingUp size={18} className="text-pine-600 dark:text-amber-glow" /> Your hiring pipeline</h2>
+          <h2 id="steps-h" className="flex items-center gap-2 font-display text-lg font-bold"><TrendingUp size={18} className="text-pine-600 dark:text-amber-glow" /> Your activity at a glance</h2>
           <ol className="mt-4 space-y-0">
             {[
               { label: 'Account created & OTP verified', done: true },
@@ -116,7 +116,7 @@ export default function Dashboard() {
             <h2 id="notif-h" className="flex items-center gap-2 font-display text-lg font-bold"><Bell size={18} className="text-pine-600 dark:text-amber-glow" /> Recent notifications</h2>
             <ul className="mt-3 divide-y divide-stone-900/8 text-[11.5px] dark:divide-white/8">
               {[
-                { icon: '⭐', text: 'Sophia Nabirye (A-Level Chemistry) confirmed your proposed interview slot for Friday 14:30', time: '2h ago' },
+                { icon: '⭐', text: "Sophia Nabirye (A Level Chemistry) confirmed your proposed interview slot for Friday 14:30", time: '2h ago' },
                 { icon: '🔓', text: `Unlock receipt — TXN-${payments[1]?.id.slice(4)} · ${fmtUGX(5)} via Airtel Money`, time: 'Yesterday' },
                 { icon: '🛡️', text: 'Your shortlist PDF export from 12 Oct is ready (DPPA data export)', time: '2 days ago' },
                 { icon: '📣', text: 'Boost expiry reminder: “Term Pass” for Sarah Namuli ends in 11 days', time: '3 days ago' },
@@ -149,7 +149,7 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <button onClick={() => toast('info', 'DPPA export', 'A machine-readable archive of everything we hold about you has been queued. Check support@teacherfinder.ug — delivered within 14 days.')} className="mt-4 w-full rounded-2xl border border-dashed border-stone-300 py-3 text-[11px] font-bold text-stone-500 transition hover:border-pine-500 hover:text-pine-800 dark:border-white/15 dark:hover:text-pine-200">Download my data (DPPA 2019 right to access)</button>
+      <button onClick={() => toast('info', 'DPPA export', "A machine readable archive of everything we hold about you has been queued. Check support@teacherfinder.ug, delivered within 14 days.")} className="mt-4 w-full rounded-2xl border border-dashed border-stone-300 py-3 text-[11px] font-bold text-stone-500 transition hover:border-pine-500 hover:text-pine-800 dark:border-white/15 dark:hover:text-pine-200">Download my data (DPPA 2019 right to access)</button>
 
       <PaymentModal
         open={payOpen}

@@ -35,7 +35,7 @@ export default function AdminBroadcast() {
       <div className="flex flex-col items-center py-16 text-center">
         <CheckCircle2 size={64} className="text-emerald-500" strokeWidth={1.5} />
         <h1 className="mt-4 font-display text-2xl font-black">Broadcast delivered to {sent.segment}</h1>
-        <p className="mt-1.5 text-[13px] text-stone-500">{sent.count} recipients · delivery receipts aggregated over the next 15 minutes · opt-outs honoured automatically (DPPA lawful basis: legitimate interest, soft opt-in).</p>
+        <p className="mt-1.5 text-[13px] text-stone-500">{sent.count} recipients · delivery receipts aggregated over the next 15 minutes · opt outs honoured automatically (DPPA lawful basis: legitimate interest, soft opt in).</p>
         <button onClick={() => setSent(null)} className="btn-primary mt-6">Send another broadcast</button>
       </div>
     );
@@ -44,7 +44,7 @@ export default function AdminBroadcast() {
   return (
     <div className="max-w-3xl">
       <h1 className="flex items-center gap-2 font-display text-2xl font-black tracking-tight"><Megaphone size={22} /> Broadcasts & notifications</h1>
-      <p className="mt-1 text-[11.5px] text-stone-500">Reach the whole platform or one segment. Delivery, opens and opt-outs are tracked and audit-logged.</p>
+      <p className="mt-1 text-[11.5px] text-stone-500">Reach the whole platform or one segment. Delivery, opens and opt outs are tracked and audit logged.</p>
 
       {/* segment */}
       <fieldset className="mt-5">
@@ -86,13 +86,13 @@ export default function AdminBroadcast() {
             );
           })}
         </div>
-        {channels.sms && <p className="mt-1.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">SMS costs ≈UGX 52 per recipient — billed to the platform SMS wallet. Broadcasts &gt;5,000 need CFO sign-off.</p>}
+        {channels.sms && <p className="mt-1.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">SMS costs ≈UGX 52 per recipient, billed to the platform SMS wallet. Broadcasts &gt;5,000 need CFO sign off.</p>}
       </fieldset>
 
       {/* message */}
       <div className="mt-4">
         <label className="label-base" htmlFor="bc-subject">Subject line</label>
-        <input id="bc-subject" className="input-base font-semibold" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={90} placeholder="Short, useful, non-spammy…" />
+        <input id="bc-subject" className="input-base font-semibold" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={90} placeholder="Short, useful, non spammy…" />
       </div>
       <div className="mt-3">
         <label className="label-base" htmlFor="bc-body">Message <span className="font-normal normal-case text-stone-400">({body.trim().length} chars)</span></label>

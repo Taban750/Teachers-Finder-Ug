@@ -238,14 +238,14 @@ export default function SearchPage() {
         <aside className="hidden lg:col-span-3 lg:block xl:col-span-3" aria-label="Filters">
           <div className="card-surface sticky top-[7.5rem] rounded-2xl p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-base font-bold">Refine results</h2>
+              <h2 className="font-display text-base font-bold">Refine your search</h2>
               <button onClick={() => setRankTip((v) => !v)} aria-expanded={rankTip} className="flex items-center gap-1 text-[10.5px] font-bold text-pine-600 hover:text-pine-800 dark:text-pine-300"><Info size={12} /> How ranking works</button>
             </div>
             {rankTip && (
               <div className="mb-4 rounded-xl border border-amber-glow/50 bg-amber-glow/10 p-3 text-[10.5px] leading-relaxed text-amber-950 dark:text-amber-200">
                 <p className="font-black uppercase tracking-wide">Ranking order</p>
-                <ol className="mt-1 list-decimal pl-4"><li>Active visibility boost</li><li>Available & open-to-offers status</li><li>Profile completeness</li><li>Average rating & review count</li><li>Recent activity on the platform</li></ol>
-                <p className="mt-1 opacity-80">Cross-level results are never shown. Boosts are labelled Boosted.</p>
+                <ol className="mt-1 list-decimal pl-4"><li>Active visibility boost</li><li>Available & open to offers status</li><li>Profile completeness</li><li>Average rating & review count</li><li>Recent activity on the platform</li></ol>
+                <p className="mt-1 opacity-80">Cross level results are never shown. Boosts are labelled Boosted.</p>
               </div>
             )}
             {FilterPanel}
@@ -277,7 +277,7 @@ export default function SearchPage() {
           {!loading && sort === 'rank' && results.some(isBoosted) && (
             <div className="mt-3 flex items-center gap-2 rounded-2xl border border-amber-glow/40 bg-gradient-to-r from-amber-glow/15 to-transparent px-4 py-2.5">
               <Zap size={15} className="shrink-0 text-amber-deep" />
-              <p className="text-[11px] font-bold text-amber-950 dark:text-amber-200"><span className="font-black">{results.filter(isBoosted).length} boosted profile{results.filter(isBoosted).length > 1 ? 's' : ''}</span> — ranked top by paid visibility. Always labelled.</p>
+              <p className="text-[11px] font-bold text-amber-950 dark:text-amber-200"><span className="font-black">{results.filter(isBoosted).length} boosted profile{results.filter(isBoosted).length > 1 ? 's' : ''}</span>, ranked top by paid visibility. Always labelled.</p>
             </div>
           )}
 
@@ -292,7 +292,7 @@ export default function SearchPage() {
           {!loading && results.length === 0 && (
             <div className="mt-8 flex flex-col items-center rounded-3xl border border-dashed border-stone-300 px-6 py-16 text-center dark:border-white/15">
               <MapPin size={40} className="text-stone-300 dark:text-stone-600" />
-              <h3 className="mt-4 font-display text-xl font-bold">No educators match — yet</h3>
+              <h3 className="mt-4 font-display text-xl font-bold">No matching educators yet</h3>
               <p className="mt-1.5 max-w-sm text-[12.5px] text-stone-500 dark:text-stone-400">Try widening the district, removing the subject filter, or clearing the minimum rating. New educators are verified daily across all four levels.</p>
               <button onClick={clearAll} className="btn-primary mt-5 !py-2.5 text-[12px]">Clear all filters</button>
             </div>

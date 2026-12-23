@@ -163,7 +163,7 @@ export default function TeacherProfile() {
           <section className="card-surface overflow-hidden rounded-3xl" aria-labelledby="cv-h">
             <div className="flex items-center justify-between border-b border-stone-900/8 bg-paper-dim px-6 py-3 dark:border-white/8 dark:bg-night-soft">
               <h2 id="cv-h" className="flex items-center gap-2 font-display text-[15px] font-bold"><FileText size={16} /> {teacher.name.split(' ')[0]}'s CV <span className="font-sans text-[10px] font-bold text-stone-500">· Classic Ledger template</span></h2>
-              <button onClick={() => toast('info', 'Full CV', 'Unlock this contact to download the complete CV as PDF — generated from the educator\'s live profile.')} className="text-[11px] font-black text-pine-700 underline underline-offset-2 hover:text-pine-900 dark:text-amber-glow">Download PDF</button>
+              <button onClick={() => toast('info', 'Full CV', "Unlock this contact to download the complete CV as PDF, generated from the educator's live profile.")} className="text-[11px] font-black text-pine-700 underline underline-offset-2 hover:text-pine-900 dark:text-amber-glow">Download PDF</button>
             </div>
             <div className="grid gap-4 p-6 sm:grid-cols-12">
               <div className="sm:col-span-4">
@@ -251,7 +251,7 @@ export default function TeacherProfile() {
               <span className="chip"><Info size={11} /> Scheduling only · no contacts or links</span>
             </div>
             <div className="mt-3 max-h-64 space-y-2 overflow-y-auto rounded-2xl border border-stone-900/8 bg-paper p-3 dark:border-white/8 dark:bg-night-soft" aria-live="polite">
-              {thread.length === 0 && <p className="py-6 text-center text-[12px] text-stone-500">No messages yet. Ask about availability, subjects or interview slots — but keep contact details out of here until you unlock this profile.</p>}
+              {thread.length === 0 && <p className="py-6 text-center text-[12px] text-stone-500">No messages yet. Ask about availability, subjects or interview slots, but keep contact details out of here until you unlock this profile.</p>}
               {thread.map((m) => (
                 <div key={m.id} className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-[12px] leading-snug ${m.from === 'me' ? 'ml-auto rounded-br-md bg-pine-800 text-paper dark:bg-amber-glow dark:text-amber-950' : 'mr-auto rounded-bl-md border border-stone-900/10 bg-white dark:border-white/10 dark:bg-night-card'}`}>
                   {m.text}
@@ -300,7 +300,7 @@ export default function TeacherProfile() {
                   <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-white/35 p-4 text-center backdrop-blur-[1px] dark:bg-night-card/40">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-pine-900 text-amber-glow shadow-lg"><Lock size={24} /></span>
                     <p className="mt-2.5 font-display text-[15px] font-black">Contact hidden</p>
-                    <p className="max-w-[26ch] text-[10.5px] leading-snug text-stone-600 dark:text-stone-300">Pay a one-time unlock fee and this educator's phone & email are yours <strong>forever</strong>.</p>
+                    <p className="max-w-[26ch] text-[10.5px] leading-snug text-stone-600 dark:text-stone-300">Pay a one time unlock fee and this educator's phone & email are yours <strong>forever</strong>.</p>
                     <button onClick={() => setPayOpen(true)} className="btn-amber mt-3 w-full !py-3 text-[13px]"><Lock size={15} /> Unlock contact · {fmtUGX(feeSettings.unlockFee)}</button>
                     <p className="mt-1.5 font-mono text-[9px] text-stone-500">UGX {feeSettings.unlockFee.toLocaleString('en-UG')} per educator · MTN MoMo · Airtel · Card</p>
                   </div>
@@ -337,7 +337,7 @@ export default function TeacherProfile() {
           {/* ranking explainer */}
           <div className="rounded-3xl border border-stone-900/8 p-4 text-[10.5px] leading-relaxed text-stone-500 dark:border-white/8 dark:text-stone-400">
             <p className="flex items-center gap-1.5 font-black uppercase tracking-wide text-stone-600 dark:text-stone-300"><Info size={12} /> Why this ranking</p>
-            <p className="mt-1">Profile score: <strong className="tabular">{rankScore(teacher)}</strong> — boost {boosted ? 'active (+1000)' : 'none'} · status {st.label.toLowerCase()} · completeness {teacher.completeness}% · {teacher.rating}★ across {teacher.reviews} reviews · active {teacher.lastActiveDays === 0 ? 'today' : `${teacher.lastActiveDays}d ago`}.</p>
+            <p className="mt-1">Profile score: <strong className="tabular">{rankScore(teacher)}</strong>, boost {boosted ? 'active (+1000)' : 'none'} · status {st.label.toLowerCase()} · completeness {teacher.completeness}% · {teacher.rating}★ across {teacher.reviews} reviews · active {teacher.lastActiveDays === 0 ? 'today' : `${teacher.lastActiveDays}d ago`}.</p>
           </div>
         </div>
       </div>

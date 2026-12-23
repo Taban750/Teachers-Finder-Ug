@@ -40,7 +40,7 @@ export default function Header() {
       {/* utility strip */}
       <div className="hidden border-b border-stone-900/10 bg-pine-950 text-[10.5px] text-pine-100 lg:block dark:border-white/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
-          <p className="flex items-center gap-2 font-medium"><span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />9,800+ verified educators · 134 districts covered · UNEB-season support line open</p>
+          <p className="flex items-center gap-2 font-medium"><span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />9,800+ verified educators · 134 districts covered · UNEB season support line open</p>
           <div className="flex items-center gap-4 font-mono">
             <a href="tel:+256414660660" className="transition hover:text-amber-glow">+256 414 660 660</a>
             <a href="mailto:hello@teacherfinder.ug" className="transition hover:text-amber-glow">hello@teacherfinder.ug</a>
@@ -52,8 +52,8 @@ export default function Header() {
       <div className="mx-auto max-w-7xl px-3 sm:px-4">
         <div className="flex h-16 items-center gap-2 sm:gap-4">
           {/* logo */}
-          <Link to="/" className="flex shrink-0 items-center" aria-label="Teacher Finder UG — home">
-            <img src="/images/teacher-finder-logo.jpeg" alt="Teachers Finder UG — Search. Locate. Learn."
+          <Link to="/" className="flex shrink-0 items-center" aria-label="Teacher Finder UG, home">
+            <img src="/images/teacher-finder-logo.jpeg" alt="Teachers Finder UG, Search. Locate. Learn."
               className="h-14 w-[136px] rounded-lg object-contain sm:w-[170px]" width="1555" height="640" />
           </Link>
 

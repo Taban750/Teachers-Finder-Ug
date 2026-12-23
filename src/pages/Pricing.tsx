@@ -10,7 +10,7 @@ export default function Pricing() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-center font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Pricing & fees</p>
-      <h1 className="mt-2 text-center font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">Honest fees.<br />No subscriptions.</h1>
+      <h1 className="mt-2 text-center font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">Simple, clear pricing</h1>
       <p className="mx-auto mt-3 max-w-lg text-center text-[13px] text-stone-600 dark:text-stone-300">All prices are in Uganda shillings (UGX). Payment providers are pending selection.</p>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -18,7 +18,7 @@ export default function Pricing() {
         <div className="card-surface flex flex-col rounded-3xl p-7">
           <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-pine-600 dark:text-pine-300">Everyone</p>
           <h2 className="mt-1.5 font-display text-2xl font-black">Registration</h2>
-          <p className="mt-3 font-display text-5xl font-black tabular">UGX {feeSettings.registrationFee.toLocaleString('en-UG')}<span className="block font-sans text-[11px] font-bold text-stone-500">one-time · one-time fee</span></p>
+          <p className="mt-3 font-display text-5xl font-black tabular">UGX {feeSettings.registrationFee.toLocaleString('en-UG')}<span className="block font-sans text-[11px] font-bold text-stone-500">one time · one time fee</span></p>
           <ul className="mt-5 flex-1 space-y-2.5 text-[12.5px]">
             {['OTP-verified account (SMS + email)', 'Role-specific dashboard', 'CV builder — 3 PDF templates', 'Shortlisting & recorded interviews', 'Reviews & ratings', 'Priority support during PLE/UCE/UACE season'].map((f) => <li key={f} className="flex items-start gap-2"><Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />{f}</li>)}
           </ul>
@@ -68,18 +68,18 @@ export default function Pricing() {
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         <div className="rounded-2xl border border-stone-900/10 p-5 text-[12px] leading-relaxed dark:border-white/10">
           <CreditCard size={18} className="text-pine-600 dark:text-amber-glow" />
-          <p className="mt-2 font-extrabold">What payment methods?</p>
+          <p className="mt-2 font-extrabold">Payment options</p>
           <p className="mt-1 text-stone-600 dark:text-stone-300">Planned methods are MTN MoMo, Airtel Money and bank cards. Payments will be available after a provider is connected.</p>
         </div>
         <div className="rounded-2xl border border-stone-900/10 p-5 text-[12px] leading-relaxed dark:border-white/10">
           <ShieldCheck size={18} className="text-pine-600 dark:text-amber-glow" />
           <p className="mt-2 font-extrabold">Refund policy</p>
-          <p className="mt-1 text-stone-600 dark:text-stone-300">Contact unlocks refundable for 14 days if the educator is unreachable or credentials were misrepresented. Boosts are non-refundable once activated. Registration is non-refundable after account activation.</p>
+          <p className="mt-1 text-stone-600 dark:text-stone-300">Contact unlocks refundable for 14 days if the educator is unreachable or credentials were misrepresented. Boosts are non refundable once activated. Registration is non refundable after account activation.</p>
         </div>
         <div className="rounded-2xl border border-stone-900/10 p-5 text-[12px] leading-relaxed dark:border-white/10">
           <HelpCircle size={18} className="text-pine-600 dark:text-amber-glow" />
-          <p className="mt-2 font-extrabold">Need an invoice?</p>
-          <p className="mt-1 text-stone-600 dark:text-stone-300">Schools and NGOs can get VAT invoices and pay by LPO. Email <a className="font-bold text-pine-700 underline dark:text-amber-glow" href="mailto:accounts@teacherfinder.ug">accounts@teacherfinder.ug</a> with your LPO number — we respond within one business day.</p>
+          <p className="mt-2 font-extrabold">Need an invoice for your school?</p>
+          <p className="mt-1 text-stone-600 dark:text-stone-300">Schools and NGOs can get VAT invoices and pay by LPO. Email <a className="font-bold text-pine-700 underline dark:text-amber-glow" href="mailto:accounts@teacherfinder.ug">accounts@teacherfinder.ug</a> with your LPO number, we respond within one business day.</p>
         </div>
       </div>
 

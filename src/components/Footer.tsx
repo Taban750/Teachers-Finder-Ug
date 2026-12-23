@@ -8,10 +8,10 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-3">
             <Link to="/" className="inline-block">
-              <img src="/images/teacher-finder-logo.jpeg" alt="Teachers Finder UG — Search. Locate. Learn."
+              <img src="/images/teacher-finder-logo.jpeg" alt="Teachers Finder UG, Search. Locate. Learn."
                 className="h-auto w-52 max-w-full rounded-xl" width="1555" height="640" loading="lazy" />
             </Link>
-            <p className="mt-3 max-w-[34ch] text-[12px] leading-relaxed text-pine-200">Uganda's trusted marketplace connecting schools, parents and students with verified nursery, primary, secondary and university educators — since 2019.</p>
+            <p className="mt-3 max-w-[34ch] text-[12px] leading-relaxed text-pine-200">Discover educators, explore online tutoring and make teaching connections across Uganda.</p>
             <div className="mt-4 flex items-center gap-2 rounded-xl border border-amber-glow/30 bg-amber-glow/10 px-3 py-2 text-[10.5px] font-semibold text-amber-glow">
               <ShieldCheck size={14} /> Data Protection & Privacy Act, 2019 compliant
             </div>
@@ -39,7 +39,7 @@ export default function Footer() {
               <li><Link to="/pricing" className="hover:text-amber-glow">Pricing & Fees</Link></li>
               <li><Link to="/faq" className="hover:text-amber-glow">FAQ</Link></li>
               <li><Link to="/contact" className="hover:text-amber-glow">Contact</Link></li>
-              <li><Link to="/register" className="hover:text-amber-glow">Register — UGX 10,000</Link></li>
+              <li><Link to="/register" className="hover:text-amber-glow">Register, UGX 10,000</Link></li>
             </ul>
           </nav>
 

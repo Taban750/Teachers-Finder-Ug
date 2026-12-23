@@ -49,7 +49,7 @@ export default function AdminOverview() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-black tracking-tight">Platform overview</h1>
-          <p className="text-[11.5px] text-stone-500">Wednesday 28 October 2026 · All figures UGX-settled · last sync 09:12 EAT</p>
+          <p className="text-[11.5px] text-stone-500">Wednesday 28 October 2026 · All figures UGX settled · last sync 09:12 EAT</p>
         </div>
         <Link to="/admin/audit" className="btn-ghost !py-2 text-[11.5px]">View audit ledger</Link>
       </div>

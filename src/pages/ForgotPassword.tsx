@@ -73,7 +73,7 @@ export default function ForgotPassword() {
         <>
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-pine-800 text-amber-glow dark:bg-amber-glow dark:text-amber-950"><KeyRound size={24} /></span>
           <h1 className="mt-4 font-display text-3xl font-black tracking-tight">Reset your password</h1>
-          <p className="mt-1.5 flex items-center gap-1.5 text-center text-[11px] font-semibold text-stone-500"><ShieldCheck size={12} /> We never email your password — only a one-time code.</p>
+          <p className="mt-1.5 flex items-center gap-1.5 text-center text-[11px] font-semibold text-stone-500"><ShieldCheck size={12} /> We never email your password, only a one time code.</p>
 
           {stage === 'request' && (
             <form onSubmit={sendReset} className="mt-6 w-full space-y-4">

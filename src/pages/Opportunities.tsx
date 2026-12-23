@@ -20,16 +20,16 @@ const VACANCIES: Vacancy[] = [
   { id: 'v-211', title: 'Electrical Engineering Instructor', org: 'Technical Training Centre', district: 'Kampala', level: 'technical', type: 'Full-time', salary: 'UGX 1.8M/month', posted: 'Today', applicants: 0 },
   { id: 'v-212', title: 'Tailoring Trainer', org: 'Vocational Skills Centre', district: 'Gulu', level: 'vocational', type: 'Part-time', salary: 'UGX 80,000/session', posted: 'Today', applicants: 0 },
   { id: 'v-213', title: 'Teacher Education Lecturer', org: 'Teacher Training College', district: 'Wakiso', level: 'tertiary', type: 'Full-time', salary: 'UGX 2M/month', posted: 'Today', applicants: 0 },
-  { id: 'v-201', title: 'A-Level Physics & Mathematics Teacher', org: 'Greenhill Academy', district: 'Kampala', level: 'secondary', type: 'Full-time', salary: 'UGX 2.4M–3.2M/month', posted: '2 days ago', applicants: 34 },
-  { id: 'v-202', title: 'Nursery Teacher — Baby to Top Class', org: 'Bright Horizons Nursery, Ntinda', district: 'Kampala', level: 'nursery', type: 'Full-time', salary: 'UGX 1.2M–1.6M/month', posted: '3 days ago', applicants: 51 },
+  { id: 'v-201', title: "A Level Physics & Mathematics Teacher", org: 'Greenhill Academy', district: 'Kampala', level: 'secondary', type: 'Full-time', salary: 'UGX 2.4M–3.2M/month', posted: '2 days ago', applicants: 34 },
+  { id: 'v-202', title: "Nursery Teacher, Baby to Top Class", org: 'Bright Horizons Nursery, Ntinda', district: 'Kampala', level: 'nursery', type: 'Full-time', salary: 'UGX 1.2M–1.6M/month', posted: '3 days ago', applicants: 51 },
   { id: 'v-203', title: 'PLE Science & Maths Tutor (weekends)', org: 'St. Noa Covenant Primary', district: 'Wakiso', level: 'primary', type: 'Part-time', salary: 'UGX 250,000/weekend', posted: '4 days ago', applicants: 27 },
   { id: 'v-204', title: 'Biology & Chemistry Teacher (O & A Level)', org: 'Kawempe Christian Secondary School', district: 'Kampala', level: 'secondary', type: 'Full-time', salary: 'UGX 1.8M–2.5M/month', posted: '5 days ago', applicants: 43 },
-  { id: 'v-205', title: 'Tutorial Assistant — Computer Science', org: 'Makerere University Business School', district: 'Kampala', level: 'university', type: 'Full-time', salary: 'UGX 2.8M/month', posted: '1 week ago', applicants: 19 },
-  { id: 'v-206', title: 'ECD Internship Placement — 6 Months', org: 'Kampala Kindergarten Foundation', district: 'Kampala', level: 'nursery', type: 'Internship', salary: 'UGX 400,000 stipend/month', posted: '1 week ago', applicants: 38 },
-  { id: 'v-207', title: 'English & Literature Teacher (A-Level)', org: 'Busoga College Mwiri', district: 'Jinja', level: 'secondary', type: 'Full-time', salary: 'UGX 1.7M–2.3M/month', posted: '1 week ago', applicants: 66 },
-  { id: 'v-208', title: 'Mathematics Teacher (P5–P7)', org: 'Adego Primary School, Lira', district: 'Lira', level: 'primary', type: 'Full-time', salary: 'UGX 950,000 + housing', posted: '1 week ago', applicants: 22 },
-  { id: 'v-209', title: 'Volunteer Literacy Coach — Rural Outreach', org: 'Uganda Reads NGO', district: 'Kayunga', level: 'primary', type: 'Volunteer', salary: 'Allowance + transport', posted: '2 weeks ago', applicants: 15 },
-  { id: 'v-210', title: 'Lecturer — Nursing & Midwifery (Part-time)', org: 'Mbarara University of Science & Technology', district: 'Mbarara', level: 'university', type: 'Part-time', salary: 'UGX 90,000/session', posted: '2 weeks ago', applicants: 12 },
+  { id: 'v-205', title: "Tutorial Assistant, Computer Science", org: 'Makerere University Business School', district: 'Kampala', level: 'university', type: 'Full-time', salary: 'UGX 2.8M/month', posted: '1 week ago', applicants: 19 },
+  { id: 'v-206', title: "ECD Internship Placement, 6 Months", org: 'Kampala Kindergarten Foundation', district: 'Kampala', level: 'nursery', type: 'Internship', salary: 'UGX 400,000 stipend/month', posted: '1 week ago', applicants: 38 },
+  { id: 'v-207', title: "English & Literature Teacher (A Level)", org: 'Busoga College Mwiri', district: 'Jinja', level: 'secondary', type: 'Full-time', salary: 'UGX 1.7M–2.3M/month', posted: '1 week ago', applicants: 66 },
+  { id: 'v-208', title: "Mathematics Teacher (P5,P7)", org: 'Adego Primary School, Lira', district: 'Lira', level: 'primary', type: 'Full-time', salary: 'UGX 950,000 + housing', posted: '1 week ago', applicants: 22 },
+  { id: 'v-209', title: "Volunteer Literacy Coach, Rural Outreach", org: 'Uganda Reads NGO', district: 'Kayunga', level: 'primary', type: 'Volunteer', salary: 'Allowance + transport', posted: '2 weeks ago', applicants: 15 },
+  { id: 'v-210', title: "Lecturer, Nursing & Midwifery (Part time)", org: 'Mbarara University of Science & Technology', district: 'Mbarara', level: 'university', type: 'Part-time', salary: 'UGX 90,000/session', posted: '2 weeks ago', applicants: 12 },
 ];
 
 export default function Opportunities() {
@@ -56,8 +56,8 @@ export default function Opportunities() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow"><Briefcase size={13} /> Vacancies & internships</p>
-          <h1 className="mt-2 font-display text-4xl font-black tracking-tight">The Opportunities Board</h1>
-          <p className="mt-2 max-w-md text-[13px] text-stone-600 dark:text-stone-300">Fresh vacancies from verified schools, universities and NGOs — updated daily. One click to apply with your Teacher Finder profile.</p>
+          <h1 className="mt-2 font-display text-4xl font-black tracking-tight">Explore teaching opportunities</h1>
+          <p className="mt-2 max-w-md text-[13px] text-stone-600 dark:text-stone-300">Fresh vacancies from verified schools, universities and NGOs, updated daily. One click to apply with your Teacher Finder profile.</p>
         </div>
         <Link to="/register" className="btn-amber">Post a vacancy <ArrowRight size={15} /></Link>
       </div>
@@ -123,7 +123,7 @@ export default function Opportunities() {
               <button onClick={() => setApplyFor(null)} aria-label="Close" className="rounded-lg p-2 hover:bg-stone-100 dark:hover:bg-white/5"><X size={18} /></button>
             </div>
             <label className="label-base mt-4" htmlFor="cover">Why are you the right educator? (min 30 chars)</label>
-            <textarea id="cover" className="input-base min-h-[110px] resize-y" value={cover} onChange={(e) => setCover(e.target.value)} placeholder="I hold a Diploma in Primary Teacher Education and 6 years at St. Noa Covenant… My PLE results from 2024–2026 average aggregate 28…" autoFocus />
+            <textarea id="cover" className="input-base min-h-[110px] resize-y" value={cover} onChange={(e) => setCover(e.target.value)} placeholder="I hold a Diploma in Primary Teacher Education and 6 years at St. Noa Covenant… My PLE results from 2024,2026 average aggregate 28…" autoFocus />
             <p className="mt-1 text-right font-mono text-[9.5px] text-stone-500">{cover.trim().length} / 30 chars</p>
             <button onClick={submitApplication} className="btn-primary mt-1 w-full !py-3.5">Submit application {user ? `as ${user.name.split(' ')[0]}` : ''}</button>
             <p className="mt-2 text-center text-[10px] text-stone-500">Your Teacher Finder profile and verified badge are attached automatically.</p>

@@ -72,8 +72,8 @@ export default function Tutors() {
   ));
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
-      <h1 className="flex items-center gap-2 font-display text-3xl font-black"><BookOpen size={26} /> Find an online tutor</h1>
-      <p className="mt-2 max-w-2xl text-sm text-stone-500">Search teachers offering online lessons and request a session at a time that works for you.</p>
+      <h1 className="flex items-center gap-2 font-display text-3xl font-black"><BookOpen size={26} /> Find a tutor for your next lesson</h1>
+      <p className="mt-2 max-w-2xl text-sm text-stone-500">Explore online tutors by subject and level, then request a lesson at a time that works for you.</p>
       <div className="card-surface mt-6 grid gap-3 rounded-2xl p-4 sm:grid-cols-2">
         <label className="text-sm">Teacher or subject<input className="input-base mt-1" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. Mathematics" /></label>
         <label className="text-sm">Education level<select className="input-base mt-1" value={level} onChange={(e) => setLevel(e.target.value as Level)}>

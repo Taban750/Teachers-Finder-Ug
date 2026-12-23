@@ -15,7 +15,7 @@ type Step = 'role' | 'terms' | 'details' | 'otp';
 const ROLES: { id: Role; label: string; desc: string; icon: typeof GraduationCap; audience: string }[] = [
   { id: 'student_parent', label: 'Student / Parent', desc: 'Find tutors, teachers & lecturers for your learner', icon: User, audience: 'For families & learners' },
   { id: 'employer', label: 'School / Employer', desc: 'Schools, NGOs, tutoring centres & companies hiring educators', icon: School, audience: 'Institutions hiring' },
-  { id: 'teacher', label: 'Teacher', desc: 'Qualified classroom teacher — nursery, primary or secondary', icon: GraduationCap, audience: 'For educators' },
+  { id: 'teacher', label: 'Teacher', desc: "Qualified classroom teacher, nursery, primary or secondary", icon: GraduationCap, audience: 'For educators' },
   { id: 'private_tutor', label: 'Private Tutor', desc: 'Independent tutor offering home or online lessons', icon: HeartHandshake, audience: 'For educators' },
   { id: 'intern_volunteer', label: 'Intern / Volunteer', desc: 'Education graduates seeking placement or volunteering', icon: Briefcase, audience: 'For educators' },
   { id: 'teacher', label: 'University Lecturer', desc: 'Lecturer or academic educator seeking teaching opportunities', icon: Landmark, audience: 'For educators' },
@@ -143,7 +143,7 @@ export default function Register() {
   const steps: { id: Step; label: string }[] = [
     { id: 'role', label: 'Account type' },
     { id: 'terms', label: 'Terms & Conditions' },
-    { id: 'details', label: 'Your details' },
+    { id: 'details', label: 'Tell us about yourself' },
     { id: 'otp', label: 'Verify phone' },
   ];
   const stepIndex = steps.findIndex((s) => s.id === step);
@@ -153,8 +153,8 @@ export default function Register() {
       {/* left rail */}
       <aside className="hidden lg:col-span-4 lg:flex lg:flex-col">
         <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Registration · Phase 1</p>
-        <h1 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight">Join 9,800+ educators & 1,600 schools.</h1>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-stone-600 dark:text-stone-300">One UGX 10,000 registration unlocks the marketplace — profiles, recorded interviews, reviews and the CV builder. Educator contacts are UGX 10,000 to unlock, permanently.</p>
+        <h1 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight">Create your Teacher Finder profile</h1>
+        <p className="mt-3 text-[13.5px] leading-relaxed text-stone-600 dark:text-stone-300">One UGX 10,000 registration unlocks the marketplace, profiles, recorded interviews, reviews and the CV builder. Educator contacts are UGX 10,000 to unlock, permanently.</p>
         <ol className="mt-8 space-y-0">
           {steps.map((s, i) => {
             const done = i < stepIndex;
@@ -170,7 +170,7 @@ export default function Register() {
         </ol>
         <div className="mt-auto space-y-2 rounded-2xl border border-stone-900/10 bg-paper-dim p-4 text-[10.5px] text-stone-600 dark:border-white/10 dark:bg-night-soft dark:text-stone-400">
           <p className="flex items-center gap-1.5 font-black text-pine-800 dark:text-pine-200"><ShieldCheck size={13} /> Security & compliance</p>
-          <p>Argon2id password hashing · HIBP breach screening · OTP via SMS & email · rotating refresh tokens · role-based access control · full audit trail · DPPA 2019 compliant.</p>
+          <p>Argon2id password hashing · HIBP breach screening · OTP via SMS & email · rotating refresh tokens · role based access control · full audit trail · DPPA 2019 compliant.</p>
         </div>
       </aside>
 
@@ -181,7 +181,7 @@ export default function Register() {
             {/* ───────── STEP 1 · ROLE ───────── */}
             {step === 'role' && (
               <motion.section key="role" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} aria-labelledby="step-role">
-                <h2 id="step-role" className="font-display text-2xl font-black tracking-tight">Who are you registering as?</h2>
+                <h2 id="step-role" className="font-display text-2xl font-black tracking-tight">How will you use Teacher Finder?</h2>
                 <p className="mt-1 text-[12.5px] text-stone-500">Your account type determines your dashboard, permissions and the Terms that apply to you.</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Account type">
                   {ROLES.map(({ id, label, desc, icon: Icon, audience }) => {
@@ -210,7 +210,7 @@ export default function Register() {
             {step === 'terms' && role && (
               <motion.section key="terms" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} aria-labelledby="step-terms">
                 <h2 id="step-terms" className="font-display text-2xl font-black tracking-tight">Terms & Conditions</h2>
-                <p className="mt-1 text-[12.5px] text-stone-500">Role-specific agreement for <strong>{ROLES.find((r) => r.id === role)?.label}</strong> accounts. Read each clause and tick it — the Create Account button unlocks when all five are accepted.</p>
+                <p className="mt-1 text-[12.5px] text-stone-500">Role specific agreement for <strong>{ROLES.find((r) => r.id === role)?.label}</strong> accounts. Read each clause and tick it, the Create Account button unlocks when all five are accepted.</p>
                 <div className="mt-5 max-h-[46vh] space-y-2.5 overflow-y-auto pr-1" role="group" aria-label="Terms clauses">
                   {tnc.map((clause, i) => (
                     <label key={i} className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${accepted[i] ? 'border-pine-600/50 bg-pine-50 dark:border-amber-glow/50 dark:bg-amber-glow/5' : 'border-stone-900/12 hover:border-pine-400 dark:border-white/12'}`}>
@@ -234,7 +234,7 @@ export default function Register() {
             {/* ───────── STEP 3 · DETAILS ───────── */}
             {step === 'details' && role && (
               <motion.section key="details" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} aria-labelledby="step-details">
-                <h2 id="step-details" className="font-display text-2xl font-black tracking-tight">Your details</h2>
+                <h2 id="step-details" className="font-display text-2xl font-black tracking-tight">Tell us about yourself</h2>
                 <p className="mt-1 text-[12.5px] text-stone-500">We verify by SMS OTP before your account is created. Password is checked against 800M+ breached credentials (HIBP).</p>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <div className="sm:col-span-2">
@@ -284,7 +284,7 @@ export default function Register() {
                   )}
                   <div className="sm:col-span-2">
                     <label className="label-base" htmlFor="r-pass">Password *</label>
-                    <input id="r-pass" type="password" className="input-base" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} onBlur={() => setTouched(true)} placeholder="At least 8 characters — mix cases & numbers" autoComplete="new-password" />
+                    <input id="r-pass" type="password" className="input-base" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} onBlur={() => setTouched(true)} placeholder="At least 8 characters, mix cases & numbers" autoComplete="new-password" />
                     <div className="mt-1.5 flex items-center gap-1.5" aria-hidden="true">
                       {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i < passwordStrength ? (passwordStrength <= 2 ? 'bg-red-400' : passwordStrength === 3 ? 'bg-amber-400' : 'bg-emerald-500') : 'bg-stone-200 dark:bg-white/10'}`} />)}
                       <span className="ml-2 font-mono text-[9px] font-bold uppercase text-stone-500">{['weak', 'weak', 'fair', 'good', 'strong', 'excellent'][passwordStrength]}</span>
@@ -304,8 +304,8 @@ export default function Register() {
               <motion.section key="otp" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} className="text-center" aria-labelledby="step-otp">
                 <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-pine-800 text-amber-glow dark:bg-amber-glow dark:text-amber-950"><Smartphone size={28} /></span>
                 <h2 id="step-otp" className="mt-4 font-display text-2xl font-black tracking-tight">Enter your 6-digit OTP</h2>
-                <p className="mx-auto mt-1 max-w-sm text-[12.5px] text-stone-500">We sent a one-time code to <strong>{form.phone}</strong> and <strong>{form.email}</strong>. It expires in 10 minutes. <span className="font-semibold">Demo: any 6 digits.</span></p>
-                <div className="mt-6 flex justify-center gap-2 sm:gap-3" role="group" aria-label="One-time password">
+                <p className="mx-auto mt-1 max-w-sm text-[12.5px] text-stone-500">We sent a one time code to <strong>{form.phone}</strong> and <strong>{form.email}</strong>. It expires in 10 minutes. <span className="font-semibold">Demo: any 6 digits.</span></p>
+                <div className="mt-6 flex justify-center gap-2 sm:gap-3" role="group" aria-label="One time password">
                   {otp.map((digit, i) => (
                     <input key={i} id={`otp-${i}`} value={digit} onChange={(e) => otpInput(i, e.target.value)} onKeyDown={(e) => { if (e.key === 'Backspace' && !otp[i] && i > 0) (document.getElementById(`otp-${i - 1}`) as HTMLInputElement | null)?.focus(); }} inputMode="numeric" autoComplete={i === 0 ? 'one-time-code' : 'off'} maxLength={1} aria-label={`Digit ${i + 1}`} className="h-14 w-11 rounded-2xl border-2 border-stone-900/15 bg-white text-center font-mono text-2xl font-bold outline-none transition focus:border-pine-600 focus:ring-2 focus:ring-pine-600/30 sm:h-16 sm:w-14 dark:border-white/15 dark:bg-night-soft" />
                   ))}

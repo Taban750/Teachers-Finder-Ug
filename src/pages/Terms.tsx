@@ -25,7 +25,7 @@ export default function Terms() {
             <p className="mt-1">{body as string}</p>
           </section>
         ))}
-        <p id="refunds" className="rounded-2xl border border-amber-glow/40 bg-amber-glow/10 p-4 text-[11.5px] font-semibold text-amber-950 dark:text-amber-200">Refund & Fee Disputes: accounts@teacherfinder.ug · 30-day window · UGX-settled refunds return to the original payment method within 7 business days.</p>
+        <p id="refunds" className="rounded-2xl border border-amber-glow/40 bg-amber-glow/10 p-4 text-[11.5px] font-semibold text-amber-950 dark:text-amber-200">Refund & Fee Disputes: accounts@teacherfinder.ug · 30-day window · UGX settled refunds return to the original payment method within 7 business days.</p>
       </div>
     </div>
   );

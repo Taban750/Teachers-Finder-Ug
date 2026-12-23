@@ -34,7 +34,7 @@ export default function AdminAudit() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 font-display text-2xl font-black tracking-tight"><ScrollText size={22} /> Audit ledger</h1>
-          <p className="mt-1 text-[11.5px] text-stone-500">Append-only · immutable · 5-year retention · every privileged action attributed to a human or the system.</p>
+          <p className="mt-1 text-[11.5px] text-stone-500">Append only · immutable · 5-year retention · every privileged action attributed to a human or the system.</p>
         </div>
         <button onClick={exportCsv} className="btn-primary !py-2.5 text-[12px]"><Download size={14} /> Export CSV ({rows.length})</button>
       </div>

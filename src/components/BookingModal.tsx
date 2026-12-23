@@ -85,7 +85,7 @@ export default function BookingModal({ teacher, open, onClose }: { teacher: Teac
 
                 <div>
                   <label className="label-base" htmlFor="bk-topic">What is this interview about?</label>
-                  <textarea id="bk-topic" className="input-base min-h-[72px] resize-y" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. P.7 Mathematics & Science position — panel of 3, practical lesson demonstration required…" />
+                  <textarea id="bk-topic" className="input-base min-h-[72px] resize-y" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. P.7 Mathematics & Science position, panel of 3, practical lesson demonstration required…" />
                 </div>
 
                 {error && <p role="alert" className="rounded-lg border border-red-400/40 bg-red-50 px-3 py-2 text-[11.5px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{error}</p>}

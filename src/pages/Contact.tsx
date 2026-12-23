@@ -20,8 +20,8 @@ export default function Contact() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14">
       <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Contact</p>
-      <h1 className="mt-2 font-display text-4xl font-black tracking-tight">Talk to the Kampala desk</h1>
-      <p className="mt-2 max-w-lg text-[13px] text-stone-600 dark:text-stone-300">Recruitment season or not — we answer. Schools, parents, educators, partners and press.</p>
+      <h1 className="mt-2 font-display text-4xl font-black tracking-tight">Get in touch with our team</h1>
+      <p className="mt-2 max-w-lg text-[13px] text-stone-600 dark:text-stone-300">Recruitment season or not, we answer. Schools, parents, educators, partners and press.</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-2">
@@ -46,13 +46,13 @@ export default function Contact() {
           {sent ? (
             <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-emerald-600/30 bg-emerald-50 p-10 text-center dark:bg-emerald-950/30">
               <CheckCircle2 size={56} className="text-emerald-500" strokeWidth={1.6} />
-              <h2 className="mt-4 font-display text-2xl font-black">Message received!</h2>
-              <p className="mt-1.5 max-w-sm text-[13px] text-stone-600 dark:text-stone-300">Reference <code className="font-mono font-bold">{ref}</code>. We typically reply within the business hour — check {form.email}.</p>
+              <h2 className="mt-4 font-display text-2xl font-black">Thanks for reaching out</h2>
+              <p className="mt-1.5 max-w-sm text-[13px] text-stone-600 dark:text-stone-300">Reference <code className="font-mono font-bold">{ref}</code>. We typically reply within the business hour, check {form.email}.</p>
               <button onClick={() => { setSent(false); setForm({ name: '', email: '', subject: 'General enquiry', message: '' }); }} className="btn-ghost mt-6">Send another message</button>
             </div>
           ) : (
             <form onSubmit={submit} className="card-surface rounded-3xl p-6 sm:p-8">
-              <h2 className="font-display text-xl font-bold">Send us a message</h2>
+              <h2 className="font-display text-xl font-bold">How can we help?</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div><label className="label-base" htmlFor="c-name">Your name *</label><input id="c-name" className="input-base" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Sarah Namuli" /></div>
                 <div><label className="label-base" htmlFor="c-email">Email *</label><input id="c-email" type="email" className="input-base" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></div>

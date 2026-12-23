@@ -107,13 +107,13 @@ export default function Login() {
         <div className="absolute inset-0 bg-gradient-to-t from-pine-950 via-pine-950/55 to-pine-950/20" />
         <div className="relative flex h-full flex-col">
           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-glow">Welcome back</p>
-          <h1 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight">Your classroom<br />is waiting.</h1>
+          <h1 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight">Welcome back to Teacher Finder</h1>
           <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-pine-100">Sign in to revisit shortlists, continue interviews, download CVs and manage your educator profile.</p>
           <div className="mt-auto hidden space-y-3 pt-10 lg:block">
             {[
-              { icon: ShieldCheck, text: 'OTP on every sign-in — even on your own device' },
+              { icon: ShieldCheck, text: "OTP on every sign in, even on your own device" },
               { icon: LockKeyhole, text: 'Argon2id hashing, HIBP screening, rotating refresh tokens' },
-              { icon: KeyRound, text: 'Logout-all-devices and reuse detection built in' },
+              { icon: KeyRound, text: "Logout all devices and reuse detection built in" },
             ].map(({ icon: Icon, text }) => (
               <p key={text} className="flex items-center gap-2.5 text-[11.5px] font-semibold text-pine-100"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-glow/15 text-amber-glow"><Icon size={15} /></span>{text}</p>
             ))}
@@ -145,22 +145,22 @@ export default function Login() {
               {capsOn && <p className="mt-1 text-[10.5px] font-bold text-amber-700 dark:text-amber-400">Caps Lock is on</p>}
             </div>
 
-            {error && <p role="alert" className="rounded-xl border border-red-400/40 bg-red-50 px-4 py-2.5 text-[11.5px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{locked ? <>Account locked — try again in <span className="font-mono tabular">{lockSeconds}s</span></> : error}</p>}
+            {error && <p role="alert" className="rounded-xl border border-red-400/40 bg-red-50 px-4 py-2.5 text-[11.5px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{locked ? <>Account locked, try again in <span className="font-mono tabular">{lockSeconds}s</span></> : error}</p>}
 
             <button type="submit" disabled={busy || locked} className="btn-primary w-full !py-3.5 disabled:opacity-60">{busy ? <><Loader2 size={17} className="animate-spin" /> Checking credentials…</> : <>Continue <ArrowRight size={16} /></>}</button>
 
             <div className="flex flex-wrap items-center justify-between gap-3 text-[12px]">
               <Link to="/forgot-password" className="font-bold text-pine-700 underline underline-offset-2 dark:text-amber-glow">Forgot password?</Link>
-              <Link to="/register" className="font-bold text-stone-600 hover:text-pine-800 dark:text-stone-300">New here? Create account — UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</Link>
+              <Link to="/register" className="font-bold text-stone-600 hover:text-pine-800 dark:text-stone-300">New here? Create account, UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</Link>
             </div>
           </form>
         ) : (
           <form onSubmit={submitOtp} className="mt-6">
             <div className="rounded-2xl border border-sky-600/25 bg-sky-50 p-4 text-[11.5px] text-sky-900 dark:bg-sky-950/40 dark:text-sky-200">
               <p className="flex items-center gap-1.5 font-extrabold"><Info size={13} /> OTP sent to 0772 ••• 660</p>
-              <p className="mt-0.5">Enter the 6-digit code to finish signing in. <span className="font-bold">Demo: any 6 digits work.</span> Type <code className="font-mono">000000</code> five times to see brute-force lockout.</p>
+              <p className="mt-0.5">Enter the 6-digit code to finish signing in. <span className="font-bold">Demo: any 6 digits work.</span> Type <code className="font-mono">000000</code> five times to see brute force lockout.</p>
             </div>
-            <div className="mt-5 flex justify-center gap-2" role="group" aria-label="One-time password">
+            <div className="mt-5 flex justify-center gap-2" role="group" aria-label="One time password">
               {otp.map((digit, i) => (
                 <input key={i} id={`login-otp-${i}`} value={digit} onChange={(e) => otpInput(i, e.target.value)} inputMode="numeric" maxLength={1} autoComplete={i === 0 ? 'one-time-code' : 'off'} aria-label={`Digit ${i + 1}`} className="h-14 w-11 rounded-2xl border-2 border-stone-900/15 bg-white text-center font-mono text-2xl font-bold outline-none focus:border-pine-600 focus:ring-2 focus:ring-pine-600/30 sm:h-16 sm:w-13 dark:border-white/15 dark:bg-night-soft" autoFocus={i === 0} />
               ))}
@@ -173,7 +173,7 @@ export default function Login() {
 
         {/* demo accounts */}
         <div className="mt-7 rounded-2xl border border-dashed border-amber-glow/60 bg-amber-glow/8 p-4">
-          <p className="flex items-center gap-1.5 font-mono text-[9.5px] font-black uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><Sparkles size={12} /> One-click demo accounts</p>
+          <p className="flex items-center gap-1.5 font-mono text-[9.5px] font-black uppercase tracking-[0.2em] text-amber-deep dark:text-amber-glow"><Sparkles size={12} /> One click demo accounts</p>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {DEMO_ACCOUNTS.slice(0, 3).map((a) => (
               <button key={a.email} onClick={() => fillDemo(a)} className="rounded-xl border border-stone-900/10 bg-white px-3 py-2.5 text-left text-[13px] font-bold leading-tight transition hover:border-amber-deep hover:shadow dark:border-white/12 dark:bg-night-card">
@@ -186,7 +186,7 @@ export default function Login() {
             const account = DEMO_ACCOUNTS.find((a) => a.email === event.target.value);
             if (account) fillDemo(account);
           }}>
-            <option value="">Choose a tutor to fill sign-in details</option>
+            <option value="">Choose a tutor to fill sign in details</option>
             {DEMO_ACCOUNTS.slice(3).map((a) => <option key={a.email} value={a.email}>{a.label}</option>)}
           </select>
           <p className="mt-3 text-[12px] text-stone-500">Demo password <code className="font-mono font-bold">Teacher2026!</code> · Demo code <code className="font-mono font-bold">123456</code></p>

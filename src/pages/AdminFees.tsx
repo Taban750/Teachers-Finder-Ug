@@ -37,7 +37,7 @@ export default function AdminFees() {
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         {[
           { label: 'Registration fee (one-time)', val: reg, setter: setRegVal, desc: 'Paid after OTP verification; account activates on confirmed payment.' },
-          { label: 'Contact unlock fee (permanent)', val: unlock, setter: setUnlockVal, desc: 'Per educator profile. Non-transferable; refundable 14 days if unreachable.' },
+          { label: 'Contact unlock fee (permanent)', val: unlock, setter: setUnlockVal, desc: "Per educator profile. Non transferable; refundable 14 days if unreachable." },
           { label: 'Video meeting fee', val: meeting, setter: (v: number) => { setMeeting(v); setDirty(computeDirty(reg, unlock, packages, v)); }, desc: 'Per scheduled Google Meet meeting.' },
         ].map((f) => (
           <div key={f.label} className="card-surface rounded-3xl p-6">

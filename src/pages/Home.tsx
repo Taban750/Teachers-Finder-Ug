@@ -47,15 +47,14 @@ export default function Home() {
           <div className="lg:col-span-7">
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-glow/40 bg-amber-glow/10 px-3.5 py-1.5 text-[10.5px] font-black uppercase tracking-[0.16em] text-amber-glow">
-                <Sparkles size={12} /> Uganda's #1 educator marketplace
+                <Sparkles size={12} /> Discover Uganda's educators
               </span>
               <h1 className="mt-5 font-display text-[2.6rem] font-black leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.2rem]">
-                Find the right<br />
-                <span className="relative inline-block text-amber-glow">teacher<svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 14" fill="none" aria-hidden="true"><path d="M4 9c60-5 130-6 292 0" stroke="#f2b53a" strokeWidth="5" strokeLinecap="round" opacity="0.55"/></svg></span>,<br />
-                not just any teacher.
+                Find an educator<br />
+                <span className="relative inline-block text-amber-glow">who inspires<svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 14" fill="none" aria-hidden="true"><path d="M4 9c60-5 130-6 292 0" stroke="#f2b53a" strokeWidth="5" strokeLinecap="round" opacity="0.55"/></svg></span>.
               </h1>
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-pine-100 sm:text-lg">
-                Search educators across Uganda, from nursery to university. Request video meetings and unlock contact details for {fmtUGX(feeSettings.unlockFee)}.
+                Explore educators across Uganda, from nursery to university. Meet online and unlock contact details for {fmtUGX(feeSettings.unlockFee)}.
               </p>
             </motion.div>
 
@@ -125,9 +124,9 @@ export default function Home() {
             <div className="mt-3 rounded-2xl border border-amber-glow/30 bg-gradient-to-br from-amber-glow/15 to-transparent p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-glow">Example placements</p>
               <ul className="mt-2 space-y-1.5 text-[11.5px] font-medium text-pine-100">
-                <li>• Greenhill Academy appointed 2 A-Level Physics teachers — Ntinda</li>
-                <li>• St. Noa Covenant PS shortlisted 4 PLE Math tutors — Wakiso</li>
-                <li>• 214 parents booked PLE crash-course tutors ahead of PLE 2026</li>
+                <li>• Greenhill Academy appointed 2 A Level Physics teachers, Ntinda</li>
+                <li>• St. Noa Covenant PS shortlisted 4 PLE Math tutors, Wakiso</li>
+                <li>• 214 parents booked PLE crash course tutors ahead of PLE 2026</li>
               </ul>
             </div>
           </div>
@@ -150,7 +149,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Browse by level</p>
-            <h2 id="cat-heading" className="mt-1.5 font-display text-3xl font-black tracking-tight sm:text-4xl">Four levels. Every classroom.</h2>
+            <h2 id="cat-heading" className="mt-1.5 font-display text-3xl font-black tracking-tight sm:text-4xl">Explore every learning level</h2>
           </div>
           <Link to="/search" className="btn-ghost !py-2.5 text-[12px]">View all educators <ArrowRight size={14} /></Link>
         </div>
@@ -180,10 +179,10 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow"><Zap size={12} /> Highest-rated this term</p>
-              <h2 id="feat-heading" className="mt-1.5 font-display text-3xl font-black tracking-tight sm:text-4xl">Educators schools love</h2>
+              <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow"><Zap size={12} /> Highest rated this term</p>
+              <h2 id="feat-heading" className="mt-1.5 font-display text-3xl font-black tracking-tight sm:text-4xl">Meet standout educators</h2>
             </div>
-            <Link to="/search" className="btn-ghost !py-2.5 text-[12px]">Search all 9,800+ <ArrowRight size={14} /></Link>
+            <Link to="/search" className="btn-ghost !py-2.5 text-[12px]">Explore educators <ArrowRight size={14} /></Link>
           </div>
           <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {featured.map((t) => <TeacherCard key={t.id} teacher={t} />)}
@@ -194,13 +193,13 @@ export default function Home() {
       {/* ══════════ HOW IT WORKS ══════════ */}
       <section className="mx-auto max-w-7xl px-4 py-16" aria-labelledby="hiw-heading">
         <p className="text-center font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Three steps</p>
-        <h2 id="hiw-heading" className="mt-2 text-center font-display text-3xl font-black tracking-tight sm:text-4xl">Hire in a week, not a term</h2>
+        <h2 id="hiw-heading" className="mt-2 text-center font-display text-3xl font-black tracking-tight sm:text-4xl">Your next hire in three steps</h2>
         <div className="relative mt-12 grid gap-6 md:grid-cols-3">
           <div className="absolute left-[16%] right-[16%] top-7 hidden border-t-2 border-dashed border-pine-300 md:block dark:border-pine-700" aria-hidden="true" />
           {[
-            { n: '01', icon: Search, title: 'Search & shortlist', text: 'Filter 9,800+ verified educators by level, subject, district, experience, mode and rating. Shortlist with one tap.' },
-            { n: '02', icon: Video, title: 'Interview on record', text: 'Propose a slot, meet on our recorded platform call, and both sides review the recording privately before deciding.' },
-            { n: '03', icon: BadgeCheck, title: 'Unlock & appoint', text: `Pay ${fmtUGX(feeSettings.unlockFee)} to permanently unlock their phone and email. Yours forever. Go hire them.` },
+            { n: '01', icon: Search, title: 'Search and shortlist', text: 'Explore educators by level, subject, district and experience. Save your favourites as you browse.' },
+            { n: '02', icon: Video, title: 'Meet your shortlist', text: 'Suggest a time to meet and discuss experience, subjects and your classroom needs.' },
+            { n: '03', icon: BadgeCheck, title: 'Unlock and connect', text: `Pay ${fmtUGX(feeSettings.unlockFee)} to unlock their phone and email and take the next step.` },
           ].map(({ n, icon: Icon, title, text }) => (
             <div key={n} className="relative rounded-3xl border border-stone-900/10 bg-white p-6 text-center shadow-[var(--shadow-card)] dark:border-white/10 dark:bg-night-card">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pine-800 font-display text-lg font-black text-amber-glow dark:bg-amber-glow dark:text-amber-950">{n}</div>
@@ -217,14 +216,14 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-glow">Transparent pricing</p>
-            <h2 id="price-heading" className="mt-2 font-display text-3xl font-black tracking-tight sm:text-4xl">Cheaper than<br />one bad hire.</h2>
-            <p className="mt-3 text-[13px] leading-relaxed text-pine-200">One UGX 10,000 registration, UGX 10,000 per permanent contact unlock, and optional boosts for educators who want to rank first. No subscriptions, no hidden fees.</p>
+            <h2 id="price-heading" className="mt-2 font-display text-3xl font-black tracking-tight sm:text-4xl">Clear pricing for every connection</h2>
+            <p className="mt-3 text-[13px] leading-relaxed text-pine-200">Register for UGX 10,000, unlock a contact for UGX 10,000, or explore optional profile boosts. See each fee before you choose.</p>
             <Link to="/pricing" className="btn-amber mt-5">See full pricing <ArrowRight size={15} /></Link>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:col-span-8 lg:mt-0">
             {[
-              { tag: 'Everyone', price: feeSettings.registrationFee, name: 'Registration', desc: 'One-time account fee. Includes OTP-verified mobile, profile & CV builder, recorded interviews, reviews.', cta: 'Register now', to: '/register' },
-              { tag: 'Per educator', price: feeSettings.unlockFee, name: 'Contact Unlock', desc: 'Permanent phone + email access for one educator profile. Yours forever, re-viewable anytime.', cta: 'Find teachers', to: '/search', hot: true },
+              { tag: 'Everyone', price: feeSettings.registrationFee, name: 'Registration', desc: "One time account fee. Includes OTP verified mobile, profile & CV builder, recorded interviews, reviews.", cta: 'Register now', to: '/register' },
+              { tag: 'Per educator', price: feeSettings.unlockFee, name: 'Contact Unlock', desc: "Permanent phone + email access for one educator profile. Yours forever, re viewable anytime.", cta: 'Find teachers', to: '/search', hot: true },
               { tag: 'Educators', price: 11100, name: 'Visibility Boost', desc: 'Rank above everyone at your level & district. Spotlight 7 days UGX 11,100 · Momentum 30 days UGX 37,000 · Term Pass $25.', cta: 'Boost your profile', to: '/register' },
             ].map((p) => (
               <div key={p.name} className={`relative flex flex-col rounded-3xl border p-5 ${p.hot ? 'border-amber-glow/60 bg-gradient-to-b from-amber-glow/15 to-transparent shadow-[var(--shadow-glow)]' : 'border-white/12 bg-white/5'}`}>
@@ -266,8 +265,8 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-pine-950/95 via-pine-950/70 to-pine-950/10" />
           <div className="relative max-w-lg p-7 sm:p-9">
             <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-glow"><FileText size={12} /> For educators</p>
-            <h3 className="mt-2 font-display text-2xl font-black leading-tight text-paper sm:text-3xl">Your next classroom is one profile away.</h3>
-            <p className="mt-2 text-[13px] leading-relaxed text-pine-100">Build a verified profile, auto-generate a professional CV in minutes, and get discovered by 1,600+ schools actively hiring.</p>
+            <h3 className="mt-2 font-display text-2xl font-black leading-tight text-paper sm:text-3xl">Put your teaching talent in the spotlight</h3>
+            <p className="mt-2 text-[13px] leading-relaxed text-pine-100">Create your profile, build a professional CV and help schools discover your teaching strengths.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link to="/register" className="btn-amber">Create your profile · UGX {feeSettings.registrationFee.toLocaleString('en-UG')}</Link>
               <Link to="/how-it-works" className="rounded-xl border border-white/30 px-4 py-2.5 text-[12.5px] font-bold text-paper transition hover:bg-white/10">How it works</Link>
@@ -276,7 +275,7 @@ export default function Home() {
               <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> Blue verified badge</span>
               <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> CV generator, 3 templates</span>
               <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-amber-glow" /> Boosts from UGX 11,100</span>
-              <span className="flex items-center gap-1"><TrendingUp size={12} className="text-amber-glow" /> 76% profile-view uplift</span>
+              <span className="flex items-center gap-1"><TrendingUp size={12} className="text-amber-glow" /> Choose a visibility boost</span>
             </div>
           </div>
         </div>

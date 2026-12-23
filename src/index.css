@@ -29,7 +29,7 @@
   --color-success: #1f9d63;
   --color-danger: #d64545;
 
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Public Sans", system-ui, sans-serif;
   --font-sans: "Public Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
@@ -49,9 +49,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1.font-display,
-h2.font-display {
-  font-size: 1.08em;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .dark body {

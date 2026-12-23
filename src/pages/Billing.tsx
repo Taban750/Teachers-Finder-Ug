@@ -38,7 +38,7 @@ export default function Billing() {
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="card-surface rounded-2xl p-5"><p className="font-display text-3xl font-black tabular">${total.toFixed(2)}</p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Lifetime spend</p></div>
         <div className="card-surface rounded-2xl p-5"><p className="font-display text-3xl font-black tabular">{successful.length}</p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Successful payments</p></div>
-        <div className="card-surface col-span-2 rounded-2xl p-5 sm:col-span-1"><p className="font-display text-3xl font-black tabular">UGX {feeSettings.unlockFee.toLocaleString('en-UG')}<span className="text-base">/unlock</span></p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Current contact-unlock fee</p></div>
+        <div className="card-surface col-span-2 rounded-2xl p-5 sm:col-span-1"><p className="font-display text-3xl font-black tabular">UGX {feeSettings.unlockFee.toLocaleString('en-UG')}<span className="text-base">/unlock</span></p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Current contact unlock fee</p></div>
       </div>
 
       {lastReceipt && (
@@ -85,7 +85,7 @@ export default function Billing() {
         </div>
       </div>
 
-      <p className="mt-4 flex items-center gap-2 text-[10px] font-semibold text-stone-400"><Zap size={11} /> Need an LPO invoice or bulk-hiring billing? Email <a href="mailto:accounts@teacherfinder.ug" className="font-bold text-pine-800 underline dark:text-amber-glow">accounts@teacherfinder.ug</a> — replies within one business day.</p>
+      <p className="mt-4 flex items-center gap-2 text-[10px] font-semibold text-stone-400"><Zap size={11} /> Need an LPO invoice or bulk hiring billing? Email <a href="mailto:accounts@teacherfinder.ug" className="font-bold text-pine-800 underline dark:text-amber-glow">accounts@teacherfinder.ug</a>, replies within one business day.</p>
     </div>
   );
 }
