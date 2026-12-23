@@ -236,6 +236,52 @@ h2.font-display {
 
 .tabular { font-variant-numeric: tabular-nums; }
 
+html, body { overscroll-behavior-y: contain; }
+
+.pull-refresh {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 65;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.pull-refresh.is-visible { opacity: 1; }
+.pull-refresh-curve {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 7px rgba(12, 33, 26, 0.22));
+}
+.pull-refresh-curve path {
+  fill: var(--color-pine-800);
+  stroke: var(--color-amber-glow);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.pull-refresh-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(242, 181, 58, 0.65);
+  border-radius: 999px;
+  background: var(--color-amber-glow);
+  color: var(--color-pine-950);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 14px rgba(12, 33, 26, 0.2);
+}
+.pull-refresh-badge svg { width: 1rem; height: 1rem; }
+.pull-refresh-badge.is-refreshing svg { animation: pull-spin 700ms linear infinite; }
+@keyframes pull-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pull-refresh-badge.is-refreshing svg { animation: none; }
+}
+
 @media (max-width: 767px) {
   .input-base, input:not([type="checkbox"]):not([type="radio"]), select, textarea {
     font-size: 16px !important;
