@@ -122,7 +122,7 @@ export default function Header() {
             <Link to="/about" className="rounded-lg px-3.5 py-1.5 text-[12px] font-bold text-pine-900 transition hover:bg-pine-50 dark:text-pine-100 dark:hover:bg-white/5">About Us</Link>
             <Link to="/contact" className="rounded-lg px-3.5 py-1.5 text-[12px] font-bold text-pine-900 transition hover:bg-pine-50 dark:text-pine-100 dark:hover:bg-white/5">Contact</Link>
           </div>
-          <span className="absolute right-0 hidden font-mono text-[10px] font-semibold text-stone-500 xl:block">MTN MoMo · Airtel Money · Cards · Bank</span>
+          <span className="absolute right-0 hidden font-mono text-[10px] font-semibold text-stone-500 xl:block">Payments pending</span>
         </nav>
 
         {/* mobile nav */}

@@ -73,7 +73,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-[10.5px] font-medium text-pine-300 sm:flex-row">
           <p>© {new Date().getFullYear()} Online Teacher Finder UG Ltd · Reg. No. 80020061184729 · TIN 1023456789</p>
           <div className="flex items-center gap-4 font-mono">
-            <span>MTN MoMo</span><span aria-hidden="true">·</span><span>Airtel Money</span><span aria-hidden="true">·</span><span>Visa</span><span aria-hidden="true">·</span><span>Flutterwave</span>
+            <span>Payments pending</span>
           </div>
         </div>
       </div>

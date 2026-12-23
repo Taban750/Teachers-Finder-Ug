@@ -11,7 +11,7 @@ export default function Pricing() {
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-center font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-amber-deep dark:text-amber-glow">Pricing & fees</p>
       <h1 className="mt-2 text-center font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">Honest fees.<br />No subscriptions.</h1>
-      <p className="mx-auto mt-3 max-w-lg text-center text-[13px] text-stone-600 dark:text-stone-300">All prices are in Uganda shillings (UGX). All payments via MTN MoMo, Airtel Money, Visa/Mastercard or bank transfer through Flutterwave.</p>
+      <p className="mx-auto mt-3 max-w-lg text-center text-[13px] text-stone-600 dark:text-stone-300">All prices are in Uganda shillings (UGX). Payment providers are pending selection.</p>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-3">
         {/* registration */}
@@ -69,7 +69,7 @@ export default function Pricing() {
         <div className="rounded-2xl border border-stone-900/10 p-5 text-[12px] leading-relaxed dark:border-white/10">
           <CreditCard size={18} className="text-pine-600 dark:text-amber-glow" />
           <p className="mt-2 font-extrabold">What payment methods?</p>
-          <p className="mt-1 text-stone-600 dark:text-stone-300">MTN MoMo (*165#), Airtel Money (*185#), Visa, Mastercard and direct bank transfer — all via Flutterwave. Mobile-money prompts arrive within seconds; transfers reconcile in under 5 minutes.</p>
+          <p className="mt-1 text-stone-600 dark:text-stone-300">Planned methods are MTN MoMo, Airtel Money and bank cards. Payments will be available after a provider is connected.</p>
         </div>
         <div className="rounded-2xl border border-stone-900/10 p-5 text-[12px] leading-relaxed dark:border-white/10">
           <ShieldCheck size={18} className="text-pine-600 dark:text-amber-glow" />

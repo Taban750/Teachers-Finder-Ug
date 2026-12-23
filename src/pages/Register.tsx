@@ -325,7 +325,7 @@ export default function Register() {
           lines={[{ label: 'One-time registration fee', detail: 'OTP verified · account created · awaiting activation', amountUgx: feeSettings.registrationFee }]}
           ctaLabel={`Pay UGX ${feeSettings.registrationFee.toLocaleString('en-UG')} · Activate account`}
           onClose={() => { setPayOpen(false); navigate('/dashboard'); }}
-          onPaid={() => { activateAccount('MTN MoMo'); toast('success', 'Welcome aboard!', 'Your account is live. Build your CV next — it doubles your shortlisting rate.'); afterPayment(); }}
+          onPaid={(method) => { activateAccount(method); toast('success', 'Welcome aboard!', 'Your demo account is active.'); afterPayment(); }}
         />
 
         {user && <p className="mt-4 text-center text-[12px] text-stone-500">Signed in as <strong>{user.email}</strong> · <button className="font-bold text-pine-700 underline dark:text-amber-glow" onClick={() => navigate('/dashboard')}>Go to dashboard</button></p>}

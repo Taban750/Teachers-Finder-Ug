@@ -329,7 +329,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         } });
       }
     }
-    toast('success', 'Account activated', `Registration fee of $${fee.toFixed(2)} received via ${method}. Welcome aboard!`);
+    toast('success', 'Demo account activated', `Registration of UGX ${fee.toLocaleString('en-UG')} simulated via ${method}.`);
   }, [state.feeSettings.registrationFee, state.user, state.registeredTeachers, toast]);
 
   const unlockContact = useCallback((teacher: Teacher, method: string): boolean => {

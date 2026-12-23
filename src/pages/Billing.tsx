@@ -33,7 +33,7 @@ export default function Billing() {
   return (
     <div>
       <h1 className="flex items-center gap-2 font-display text-2xl font-black tracking-tight"><Receipt size={22} /> Billing & receipts</h1>
-      <p className="mt-1 text-[12px] text-stone-500">Every payment, unlock and boost — settled in UGX via Flutterwave. VAT invoices on request for LPO schools.</p>
+      <p className="mt-1 text-[12px] text-stone-500">Payment, unlock and boost records are displayed in UGX. Payment providers are not yet connected.</p>
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="card-surface rounded-2xl p-5"><p className="font-display text-3xl font-black tabular">${total.toFixed(2)}</p><p className="mt-1 text-[10px] font-black uppercase tracking-wide text-stone-500">Lifetime spend</p></div>

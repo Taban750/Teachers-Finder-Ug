@@ -32,6 +32,16 @@ The application still uses browser-local demo state for accounts, profiles, paym
 
 ## Run locally
 
+### Payment providers
+
+MTN MoMo, Airtel Money and bank cards are planned payment methods. Provider
+fields are empty in `src/lib/payments.ts`. Live payments are unavailable.
+The checkout simulator is disabled by default. For local UI demonstrations,
+set `VITE_ENABLE_DEMO_PAYMENTS=true` in `.env.local` and restart Vite.
+For Docker, pass the same file with `docker compose --env-file .env.local up --build`.
+Simulation never transfers money. Real payment processing still requires a
+selected provider and backend payment confirmation.
+
     npm ci
     npm run dev
 

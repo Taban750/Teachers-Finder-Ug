@@ -38,7 +38,7 @@ export default function AdminOverview() {
   const health = [
     { label: 'PostgreSQL (primary)', detail: '12ms · 34 connections · RLS deny-by-default', ok: true },
     { label: 'Object storage (recordings)', detail: 'AES-256 · signed URLs · 180d lifecycle', ok: true },
-    { label: 'Flutterwave gateway', detail: 'webhook p99 212ms · last failure 2d ago', ok: true },
+    { label: 'Payment provider', detail: 'Not configured', ok: false },
     { label: 'SMS gateway (Yo! Uganda)', detail: 'OTP delivery 98.4% · 40s resend window', ok: true },
     { label: 'HIBP credential API', detail: 'k-anonymity range queries · v3', ok: true },
     { label: 'Backup (nightly pg_dump)', detail: 'Last: today 02:00 EAT · 30-day retention', ok: true },

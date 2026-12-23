@@ -102,7 +102,7 @@ export default function Home() {
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-pine-200">
               <span className="flex items-center gap-1.5"><ShieldCheck size={13} className="text-amber-glow" /> ID & certificate verified</span>
               <span className="flex items-center gap-1.5"><Video size={13} className="text-amber-glow" /> Recorded platform interviews</span>
-              <span className="flex items-center gap-1.5"><CreditCard size={13} className="text-amber-glow" /> Pay with MTN MoMo, Airtel, card</span>
+              <span className="flex items-center gap-1.5"><CreditCard size={13} className="text-amber-glow" /> Payments pending</span>
             </div>
           </div>
 
